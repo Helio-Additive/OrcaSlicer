@@ -590,13 +590,24 @@ zero.** It settled ownership with *"`grep -c -i helio` on it returns 0"*; that c
 **2** (measured on `28c48a48`). So ask the hunks, which is what Rule 15 says anyway:
 
 ```
-git diff --ignore-cr-at-eol refs/tags/v2.5.2 HEAD -- .github/workflows/build_orca.yml
+# $SYNCED is the upstream release version.inc names, derived — not typed. Rule 15 in
+# HELIO_INTEGRATION.md has the derivation, and the cases where version.inc is itself
+# the wrong baseline.
+git diff --ignore-cr-at-eol "$SYNCED" HEAD -- .github/workflows/build_orca.yml
 ```
 
-Both hunks are the macOS signing condition and nothing else — `Sign app and notary`
-extended with `vars.ENABLE_SIGNING`, and `Create DMG without notary` rewritten as its exact
-negation — each carrying a `# Helio:` comment. **Non-empty is not ownership of the whole
-file**, so this corrects the argument and leaves the conclusion standing: the
+**Naming a release in that command rather than deriving it would re-create the rot this
+paragraph exists to fix** — against a fixed `v2.5.2` the diff starts reporting upstream's
+own v2.5.2→vNext changes to this file as Helio hunks the moment a sync lands, which is the
+"makes inherited upstream changes look Helio-owned" failure the Scope section opens with.
+The `2` below is a dated measurement and may rot; the command must not. Caught by
+CodeRabbit on #192, where the first draft of this very paragraph hardcoded the tag.
+
+Measured on `28c48a48` (`version.inc`: 2.5.2), both hunks are the macOS signing condition
+and nothing else — `Sign app and notary` extended with `vars.ENABLE_SIGNING`, and
+`Create DMG without notary` rewritten as its exact negation — each carrying a `# Helio:`
+comment. **Non-empty is not ownership of the whole file**, so this corrects the argument
+and leaves the conclusion standing: the
 `orca-test-repo` clone sits outside both hunks, byte-identical to upstream, so it is still
 upstream's and still not ours to pin.
 
