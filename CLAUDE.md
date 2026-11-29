@@ -195,6 +195,43 @@ it is recorded.
 Note a cache hit hides this completely, so "CI was green yesterday" says nothing about
 the pin — only that nothing had to clone it.
 
+#### A red `Build all` whose every build leg is green is probably the macOS artifact cleanup
+
+Worth recognising on sight, because the run reports `failure` while nothing was built wrong
+and the only casualty is an artifact nobody notices is missing until they go looking for it.
+
+`build_orca.yml`'s `Delete intermediate per-arch artifacts` step removes the two
+`OrcaSlicer_Mac_bundle_{arm64,x86_64}_<sha>` bundles once the universal DMG exists. It is
+`geekyeggo/delete-artifact@v6` with `failOnError` defaulting on, so a flake in GitHub's
+artifact API fails the step. Seen on [run 45923595817](https://github.com/Helio-Additive/OrcaSlicer/actions/runs/45923595817)
+(PR #180, 27 Nov 2026) — 1 failing job out of 49:
+
+```
+Attempt 1 of 5 failed with error: Request timeout: …/ArtifactService/DeleteArtifact. Retrying…
+##[error]Failed to delete artifact: "OrcaSlicer_Mac_bundle_x86_64_…":
+         Received non-retryable error: Failed request: (404) Not Found: artifact not found
+Artifact 'OrcaSlicer_Mac_bundle_arm64_…' (ID: 15167704794) deleted
+```
+
+The first `DeleteArtifact` timed out server-side having **succeeded**; the retry's `404` is
+non-retryable, so the step fails on a deletion that already happened.
+
+**The tell:** the step runs after the build, so `Build universal mac app bundle` and
+`Create DMG without notary` are both green in the same job, as are all six build legs and
+all seven `Unit Tests` jobs. What it costs is the *next* step — `Upload artifacts mac` is
+skipped, so **the run produces no macOS universal DMG**. On a `ready-to-build` PR that is
+the whole point of the label, and nothing else in the run looks wrong.
+
+**Re-run the whole run, not the failed job.** The step's own comment explains it defers
+deletion "so a failed run keeps them available for a re-run instead of forcing a full
+rebuild" — which assumes the deletion did not happen. When it did and the step failed
+anyway, a job-level re-run finds nothing for `Download macOS app bundles` and only a full
+re-run regenerates the DMG.
+
+Upstream's, not ours: the step is byte-identical to `v2.5.2` and the file's only Helio
+hunks are the two signing-condition ones (see *External slicer regression tests* below).
+Rule 15 — record it, don't add `continue-on-error`.
+
 ### Build All (`build_all.yml`)
 - Triggers on push/PR to `main`, `release/*` and `orca-latest-parity-bambu`
 - Runs full build matrix + unit tests + Flatpak builds
@@ -543,10 +580,30 @@ no reason to change it — it builds `main`, so a main-tracking suite is correct
 The unpinned clone is a defect only for a **release-pinned fork**, which is us. Do not
 re-open "wait for upstream" on #133 without new evidence about upstream's own CI.
 
-**Do not patch `build_orca.yml`.** `grep -c -i helio` on it returns **0** and the manifest
-marks it `owner: upstream`, so pinning the clone there would be the first Helio divergence
-in a clean upstream file — the exact reasoning that produced the closed #116. See Scope /
-Rule 15 above.
+**Do not patch `build_orca.yml`.** The manifest marks it `owner: upstream` and the clone
+step is byte-identical to upstream's, so pinning it there would put a Helio divergence into
+an upstream-owned file for a problem only this fork has — the exact reasoning that produced
+the closed #116. See Scope / Rule 15 above.
+
+**The shortcut this paragraph used to take is now false: its Helio delta is two hunks, not
+zero.** It settled ownership with *"`grep -c -i helio` on it returns 0"*; that count is
+**2** (measured on `28c48a48`). So ask the hunks, which is what Rule 15 says anyway:
+
+```
+git diff --ignore-cr-at-eol refs/tags/v2.5.2 HEAD -- .github/workflows/build_orca.yml
+```
+
+Both hunks are the macOS signing condition and nothing else — `Sign app and notary`
+extended with `vars.ENABLE_SIGNING`, and `Create DMG without notary` rewritten as its exact
+negation — each carrying a `# Helio:` comment. **Non-empty is not ownership of the whole
+file**, so this corrects the argument and leaves the conclusion standing: the
+`orca-test-repo` clone sits outside both hunks, byte-identical to upstream, so it is still
+upstream's and still not ours to pin.
+
+Whether that line was wrong when written or rotted later **cannot be read off this clone**,
+and is not worth guessing: `git log -S 'vars.ENABLE_SIGNING'` on the file bottoms out at
+`8df6c510`, which is a `.git/shallow` boundary — the same graft-boundary artefact the Scope
+rule warns about for `blame`. It is wrong now, which is what the next reader needs.
 
 **A re-run means something only if both runs provably used the same suite — and today
 nothing records that.** The step clones a default branch with no ref and logs no SHA, so two
