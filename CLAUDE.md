@@ -294,17 +294,22 @@ seven `Unit Tests` jobs green. It still concluded **failure**, on exactly one jo
 `Flatpak aarch64 / Flatpak Unit Tests`, where one upstream Catch2 case **segfaulted**
 (1 failed of 3,063). That case and the whole `src/slic3r/plugin/**` subsystem it exercises
 are byte-identical to upstream v2.5.2 with zero Helio content, and the same leg passed on
-three PR runs earlier the same day (log-verified on one of the three), so a **deterministic**
-content regression from `28c48a48` is excluded. That much is measured rather than inferred: a
-PR run builds the *merge* commit, and the one whose log was read built `f844b433`, whose tree
-differs from `28c48a48` by **only** the two-line channel flip in `HelioChannel.hpp` — the
-plugin subsystem, the test and `run_unit_tests.sh` are byte-identical. **An
-environment-dependent regression is not excluded**, because the leg's sandbox is not pinned:
-`unit_tests_flatpak.yml` runs in `ghcr.io/flathub-infra/flatpak-github-actions:gnome-50`, a
-floating tag, and installs the runtimes best-effort (`|| true`), while no run records the
-resolved digest or runtime versions. So "the same test passed earlier today" is evidence about
-the content and not about the sandbox. Note that green history is only visible on **PR** runs:
-scheduled release-branch runs skip the Flatpak legs, the same trap as the paragraph below.
+three PR runs earlier the same day (log-verified on one of the three). **That makes a content
+regression from `28c48a48` unlikely but does not exclude one**, and the reason is worth keeping
+because it is easy to get wrong: a PR run builds the *merge* commit, not the head, and the two
+green comparisons each control a different variable and neither controls both.
+
+| green comparison | controls for | does **not** control for |
+|---|---|---|
+| `f844b433` (run 45954107856 — the log-verified row) | #126's content: its tree differs from `28c48a48` by **only** `HelioChannel.hpp`, with the plugin subsystem, the test and `run_unit_tests.sh` byte-identical | the channel. It was built `HELIO_EXPERIMENTAL_BUILD 1`; the failing run was `0`, so `helio_experimental_features_enabled()` differs and the test links `libslic3r_gui` either way |
+| `48695065` (run 45923595817, job-level) | the channel — also `HELIO_EXPERIMENTAL_BUILD 0`, the failing configuration | #126's content: it merged into `cade5f32`, before #126 landed |
+
+And **neither controls the environment**, which is not pinned at all: `unit_tests_flatpak.yml`
+runs in `ghcr.io/flathub-infra/flatpak-github-actions:gnome-50`, a **floating tag**, installs
+the runtimes best-effort (`|| true`), and no run records the resolved digest or runtime
+versions. So "the same test passed earlier today" is evidence about the source tree and says
+nothing about the sandbox. Note the green history is only visible on **PR** runs: scheduled
+release-branch runs skip the Flatpak legs, the same trap as the paragraph below.
 
 **Those two facts do not make it upstream's, and #193 does not claim they do.** They dispose of
 one half of the ownership question — the defect does not *sit inside* a Helio hunk — and say
