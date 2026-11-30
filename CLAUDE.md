@@ -294,10 +294,25 @@ seven `Unit Tests` jobs green. It still concluded **failure**, on exactly one jo
 `Flatpak aarch64 / Flatpak Unit Tests`, where one upstream Catch2 case **segfaulted**
 (1 failed of 3,063). That case and the whole `src/slic3r/plugin/**` subsystem it exercises
 are byte-identical to upstream v2.5.2 with zero Helio content, and the same leg passed on
-three PR runs earlier the same day (log-verified on one of the three) — so it is an
-intermittent upstream defect, filed as **#193** and not patched here. Note the green history
-is only visible on **PR** runs: scheduled release-branch runs skip the Flatpak legs, which is
-the same trap as the paragraph below. The point for this block: `unit_tests` *running* again
+three PR runs earlier the same day (log-verified on one of the three), so the crash is
+**nondeterministic and not a regression from `28c48a48`**. Note that green history is only
+visible on **PR** runs: scheduled release-branch runs skip the Flatpak legs, the same trap as
+the paragraph below.
+
+**Those two facts do not make it upstream's, and #193 does not claim they do.** They dispose of
+one half of the ownership question — the defect does not *sit inside* a Helio hunk — and say
+nothing about the other half, whether one *causes* it. `slic3rutils_tests` links
+`libslic3r_gui` and `libslic3r` (`tests/slic3rutils/CMakeLists.txt:77`), and the fork changes
+both — `Plater.cpp` is `+2416/−276` against v2.5.2, `AppConfig.cpp` `+29/−1`,
+`PrintConfig.cpp` `+21/−0` — so a Helio change elsewhere in that binary is not excluded, and
+neither is the Python runtime or the Flatpak sandbox, which no source comparison covers.
+Resolving it needs what the regression-suite analysis below prescribes for its own crashes: a
+causal trace, or a reproduction on unmodified upstream v2.5.2 in the same sandbox. Until then
+attribution is **open** on #193. Rule 15's *operational* conclusion is unaffected and does not
+depend on it — do not patch the upstream files, and do not quarantine the test — but that is a
+rule about what to change, not a finding about what caused it. Raised by CodeRabbit on #194;
+an earlier revision of this paragraph called it "an intermittent upstream defect" outright,
+which is the same conclusion-outruns-evidence move this file records six times below. The point for this block: `unit_tests` *running* again
 does not make it *reliably green*, and a red unit-test job still has to be read from the
 job log rather than assumed to be either real or this flake.
 
