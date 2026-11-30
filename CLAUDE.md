@@ -285,6 +285,49 @@ runs [44895806778](https://github.com/Helio-Additive/OrcaSlicer/actions/runs/448
 ten crashes this section attributes to *"our own binary"* — the four `transform-*`
 SIGSEGVs among them — **no longer reproduce on this tree against this suite revision.**
 
+**A fourth baseline run, on a v2.5.2 tree, carries the same reading plus one caveat.**
+Release-branch push run
+[46019235385](https://github.com/Helio-Additive/OrcaSlicer/actions/runs/46019235385)
+(27 Nov, `28c48a48`) ran both `build_linux` legs green — so `Run external slicer
+regression tests` passed on the release branch on a v2.5.2 tree as well — and six of the
+seven `Unit Tests` jobs green. It still concluded **failure**, on exactly one job:
+`Flatpak aarch64 / Flatpak Unit Tests`, where one upstream Catch2 case **segfaulted**
+(1 failed of 3,063). That case and the whole `src/slic3r/plugin/**` subsystem it exercises
+are byte-identical to upstream v2.5.2 with zero Helio content, and the same leg passed on
+three PR runs earlier the same day (log-verified on one of the three). **That makes a content
+regression from `28c48a48` unlikely but does not exclude one**, and the reason is worth keeping
+because it is easy to get wrong: a PR run builds the *merge* commit, not the head, and the two
+green comparisons each control a different variable and neither controls both.
+
+| green comparison | controls for | does **not** control for |
+|---|---|---|
+| `f844b433` (run 45954107856 — the log-verified row) | #126's content: its tree differs from `28c48a48` by **only** `HelioChannel.hpp`, with the plugin subsystem, the test and `run_unit_tests.sh` byte-identical | the channel. It was built `HELIO_EXPERIMENTAL_BUILD 1`; the failing run was `0`, so `helio_experimental_features_enabled()` differs and the test links `libslic3r_gui` either way |
+| `48695065` (run 45923595817, job-level) | the channel — also `HELIO_EXPERIMENTAL_BUILD 0`, the failing configuration | #126's content: it merged into `cade5f32`, before #126 landed |
+
+And **neither controls the environment**, which is not pinned at all: `unit_tests_flatpak.yml`
+runs in `ghcr.io/flathub-infra/flatpak-github-actions:gnome-50`, a **floating tag**, installs
+the runtimes best-effort (`|| true`), and no run records the resolved digest or runtime
+versions. So "the same test passed earlier today" is evidence about the source tree and says
+nothing about the sandbox. Note the green history is only visible on **PR** runs: scheduled
+release-branch runs skip the Flatpak legs, the same trap as the paragraph below.
+
+**Those two facts do not make it upstream's, and #193 does not claim they do.** They dispose of
+one half of the ownership question — the defect does not *sit inside* a Helio hunk — and say
+nothing about the other half, whether one *causes* it. `slic3rutils_tests` links
+`libslic3r_gui` and `libslic3r` (`tests/slic3rutils/CMakeLists.txt:77`), and the fork changes
+both — `Plater.cpp` is `+2416/−276` against v2.5.2, `AppConfig.cpp` `+29/−1`,
+`PrintConfig.cpp` `+21/−0` — so a Helio change elsewhere in that binary is not excluded, and
+neither is the Python runtime or the Flatpak sandbox, which no source comparison covers.
+Resolving it needs what the regression-suite analysis below prescribes for its own crashes: a
+causal trace, or a reproduction on unmodified upstream v2.5.2 in the same sandbox. Until then
+attribution is **open** on #193. Rule 15's *operational* conclusion is unaffected and does not
+depend on it — do not patch the upstream files, and do not quarantine the test — but that is a
+rule about what to change, not a finding about what caused it. Raised by CodeRabbit on #194;
+an earlier revision of this paragraph called it "an intermittent upstream defect" outright,
+which is the same conclusion-outruns-evidence move this file records six times below. The point for this block: `unit_tests` *running* again
+does not make it *reliably green*, and a red unit-test job still has to be read from the
+job log rather than assumed to be either real or this flake.
+
 **That is an observation, and the historical attribution stays unresolved.** It is
 tempting to read it as clearing those crashes to upstream, and an earlier revision of
 this block did exactly that. It does not follow: **both variables moved at once.** The
@@ -408,9 +451,18 @@ separate none of them.
 The measurement that separates them is a run of the suite against the **unmodified release
 branch**, and **it has never been taken.** `build_all.yml`'s scheduled trigger is gated
 `github.event_name != 'schedule' || github.repository == 'OrcaSlicer/OrcaSlicer'` (`:79`), so
-the daily cron skips on this fork — every scheduled run since has `conclusion: skipped`. The
+the daily cron builds nothing on this fork. **Do not check that by the run's conclusion — it
+reads `success`.** Since the v2.5.0 sync added `Publish Test Results` (`if: !cancelled()`), that
+one job runs while all fourteen build and test jobs skip, and it alone decides the run-level
+conclusion: runs 46215684302 (29 Nov), 46097836174 (28 Nov) and 45928169103 (27 Nov) each
+report `skipped:14 success:1` under a **green** check mark. This line previously said every
+scheduled run concludes `skipped`, which was true when written and now reads in the
+reassuring direction — a `success` on a scheduled release-branch run is **not** a baseline
+build. Ask the jobs, not the run. The
 last `build_linux` that actually executed on the release branch was **28 Aug 2026**, eleven
-days *before* the CLI suite merged to `orca-test-repo` on 8 Sep. So **all 25 failures have only
+days *before* the CLI suite merged to `orca-test-repo` on 8 Sep (superseded by the four
+release-branch runs named in the current-state block above; kept because the rest of this
+paragraph's argument rests on the gap it describes). So **all 25 failures have only
 ever been observed in PR builds**, and no baseline exists to compare them against.
 
 A **`workflow_dispatch` on `orca-latest-parity-bambu`** gets the first separation and needs no
