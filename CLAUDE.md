@@ -293,9 +293,11 @@ regression tests` passed on the release branch on a v2.5.2 tree as well — and 
 seven `Unit Tests` jobs green. It still concluded **failure**, on exactly one job:
 `Flatpak aarch64 / Flatpak Unit Tests`, where one upstream Catch2 case **segfaulted**
 (1 failed of 3,063). That case and the whole `src/slic3r/plugin/**` subsystem it exercises
-are byte-identical to upstream v2.5.2 with zero Helio content, and the same case passed on
-the same leg twice earlier the same day — so it is an intermittent upstream defect, filed
-as **#193** and not patched here. The point for this block: `unit_tests` *running* again
+are byte-identical to upstream v2.5.2 with zero Helio content, and the same leg passed on
+three PR runs earlier the same day (log-verified on one of the three) — so it is an
+intermittent upstream defect, filed as **#193** and not patched here. Note the green history
+is only visible on **PR** runs: scheduled release-branch runs skip the Flatpak legs, which is
+the same trap as the paragraph below. The point for this block: `unit_tests` *running* again
 does not make it *reliably green*, and a red unit-test job still has to be read from the
 job log rather than assumed to be either real or this flake.
 
