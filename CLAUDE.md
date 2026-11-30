@@ -285,6 +285,20 @@ runs [44895806778](https://github.com/Helio-Additive/OrcaSlicer/actions/runs/448
 ten crashes this section attributes to *"our own binary"* — the four `transform-*`
 SIGSEGVs among them — **no longer reproduce on this tree against this suite revision.**
 
+**A fourth baseline run, on a v2.5.2 tree, carries the same reading plus one caveat.**
+Release-branch push run
+[46019235385](https://github.com/Helio-Additive/OrcaSlicer/actions/runs/46019235385)
+(27 Nov, `28c48a48`) ran both `build_linux` legs green — so `Run external slicer
+regression tests` passed on the release branch on a v2.5.2 tree as well — and six of the
+seven `Unit Tests` jobs green. It still concluded **failure**, on exactly one job:
+`Flatpak aarch64 / Flatpak Unit Tests`, where one upstream Catch2 case **segfaulted**
+(1 failed of 3,063). That case and the whole `src/slic3r/plugin/**` subsystem it exercises
+are byte-identical to upstream v2.5.2 with zero Helio content, and the same case passed on
+the same leg twice earlier the same day — so it is an intermittent upstream defect, filed
+as **#193** and not patched here. The point for this block: `unit_tests` *running* again
+does not make it *reliably green*, and a red unit-test job still has to be read from the
+job log rather than assumed to be either real or this flake.
+
 **That is an observation, and the historical attribution stays unresolved.** It is
 tempting to read it as clearing those crashes to upstream, and an earlier revision of
 this block did exactly that. It does not follow: **both variables moved at once.** The
@@ -408,9 +422,18 @@ separate none of them.
 The measurement that separates them is a run of the suite against the **unmodified release
 branch**, and **it has never been taken.** `build_all.yml`'s scheduled trigger is gated
 `github.event_name != 'schedule' || github.repository == 'OrcaSlicer/OrcaSlicer'` (`:79`), so
-the daily cron skips on this fork — every scheduled run since has `conclusion: skipped`. The
+the daily cron builds nothing on this fork. **Do not check that by the run's conclusion — it
+reads `success`.** Since the v2.5.0 sync added `Publish Test Results` (`if: !cancelled()`), that
+one job runs while all fourteen build and test jobs skip, and it alone decides the run-level
+conclusion: runs 46215684302 (29 Nov), 46097836174 (28 Nov) and 45928169103 (27 Nov) each
+report `skipped:14 success:1` under a **green** check mark. This line previously said every
+scheduled run concludes `skipped`, which was true when written and now reads in the
+reassuring direction — a `success` on a scheduled release-branch run is **not** a baseline
+build. Ask the jobs, not the run. The
 last `build_linux` that actually executed on the release branch was **28 Aug 2026**, eleven
-days *before* the CLI suite merged to `orca-test-repo` on 8 Sep. So **all 25 failures have only
+days *before* the CLI suite merged to `orca-test-repo` on 8 Sep (superseded by the four
+release-branch runs named in the current-state block above; kept because the rest of this
+paragraph's argument rests on the gap it describes). So **all 25 failures have only
 ever been observed in PR builds**, and no baseline exists to compare them against.
 
 A **`workflow_dispatch` on `orca-latest-parity-bambu`** gets the first separation and needs no
