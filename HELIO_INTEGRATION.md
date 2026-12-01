@@ -329,14 +329,29 @@ here from the map instead of from the diff. Re-measure rather than trusting the 
 rots at every sync:
 
 ```bash
-# $SYNCED is the upstream release version.inc names, DERIVED, not typed -- see Rule 15.
+# $SYNCED is the baseline THIS BRANCH HOLDS, derived with Rule 15's recipe -- never a
+# tag typed in by hand, and not simply "whatever version.inc names": after a main-mode
+# sync or a local version bump version.inc is OLDER than the content, and comparing
+# against it reports inherited upstream changes as Helio hunks. Rule 15's baseline
+# caveats cover that case; if you cannot establish the baseline, the delta is not
+# measurable and the numbers below are not checkable either.
 git diff --numstat --ignore-cr-at-eol "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp
 git diff "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp | grep -c '^@@'
 ```
 
-The delta is **purely additive** in both this file and the header — no upstream line is
-modified or removed — so anything the diff reports as a deletion is a sign the measurement used
-the wrong baseline, not a sign Helio changed upstream code.
+The delta is **purely additive** in both this file and the header as measured here — no
+upstream line is modified or removed. So a deletion in a future measurement is worth stopping
+on, but **do not read it as a baseline error**: it has two causes and they want opposite
+responses.
+
+| a deletion means | what to do |
+|---|---|
+| the measurement used the wrong baseline (see the comment above) | re-derive `$SYNCED` and measure again; nothing is wrong with the tree |
+| a sync **dropped an upstream line** this file should have received | restore it — this is the `missing`-content direction the sync's own guards exist to catch, and it is the dangerous one |
+
+Rule out the second before concluding the first. Attributing every deletion to the baseline
+is how a real regression gets dismissed, and this entry said exactly that until CodeRabbit
+caught it on #198.
 
 - **In `process_G1()` (the line-based overload) and `process_G2_G3()`**: thermal index and
   inline warpage parsing blocks extract values from `;helioadditive=` comments. Both reset
