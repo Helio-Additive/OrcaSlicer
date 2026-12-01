@@ -322,17 +322,82 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - New class appended: `HelioCompletionEvent` (wxEvent subclass with thermal preview `path`,
   annotation-free `printable_path`, success, and quality metrics)
 
-#### `src/libslic3r/GCode/GCodeProcessor.cpp` (+18)
-- **In `process_G1()`**: Thermal index and inline warpage parsing blocks extract values from
-  `;helioadditive=` comments. `process_gcode_line()` also backfills the preceding extrusion
-  path from a following standalone Helio comment; omitted fields must not overwrite inline values
-- Sets `m_is_helio_gcode` flag when helio comments found
+#### `src/libslic3r/GCode/GCodeProcessor.cpp` (+175/-0 over 16 hunks — the same against both v2.5.2 and v2.5.3)
+**The size matters because this entry recorded `+18` for a long time**, which reads as "two
+bullets' worth of Helio content in an otherwise upstream file" and invites resolving a conflict
+here from the map instead of from the diff. Re-measure rather than trusting the number — it
+rots at every sync:
 
-#### `src/libslic3r/GCode/GCodeProcessor.hpp` (+4)
-- Added to `GCodeProcessorResult`: `bool is_helio_gcode`
+```bash
+# $SYNCED is the upstream release version.inc names, DERIVED, not typed -- see Rule 15.
+git diff --numstat --ignore-cr-at-eol "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp
+git diff "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp | grep -c '^@@'
+```
+
+The delta is **purely additive** in both this file and the header — no upstream line is
+modified or removed — so anything the diff reports as a deletion is a sign the measurement used
+the wrong baseline, not a sign Helio changed upstream code.
+
+- **In `process_G1()` and `process_VG1()`**: thermal index and inline warpage parsing blocks
+  extract values from `;helioadditive=` comments. Both reset `m_thermal_index_mean/min/max` to
+  `-200.0f` and `m_warpage_fields` to `NAN` **first**, so a line without the comment renders
+  grey rather than inheriting the previous move's values. `process_VG1()` mirrors
+  `process_G1()` — a resolution that restores one and drops the other compiles cleanly and
+  silently loses annotation on virtual moves
+- **In `process_gcode_line()`**: a one-line lookahead. After a move command (`G0/G1/G2/G3`)
+  adds a vertex, `m_pending_helio_gcode_id = m_line_id`; on the *next* line a standalone
+  `;helioadditive=` comment backfills every vertex sharing that G-code ID. It is keyed on the
+  **G-code ID, not a saved vector index**, because `calculate_time()` may insert speed vertices
+  while a move is processed, and it skips `Color_change` / `Pause_Print` / `Custom_GCode`
+  vertices, which borrow the following move's ID without belonging to it. Omitted fields must
+  not overwrite inline values
+- **In `process_tags()`**: ` WARPAGE_WDM_P95=` / ` WARPAGE_WHS_P95=` set the two whole-print
+  percentiles on the result
+- **In `store_move_vertex()`**: 12 positional values appended to the `MoveVertex` aggregate —
+  3 thermal index, then `m_warpage_fields[0..8]`. Same hazard as Rule 5: all 12 are floats, so
+  a wrong order compiles and corrupts the visualisation
+- **File-scope helpers**: `parse_warpage_value()` (rejects non-finite and trailing garbage,
+  leaving the previous value intact) and `parse_warpage_fields()` (the `wdm,wdx,wdy,wdz,wr,wtg,wts,whs,wls`
+  key list, whose **order defines the index of every `m_warpage_fields[]` use above**)
+- **Role-time accounting** — Helio's, and easy to mistake for upstream's when resolving, since
+  nothing in it says `helio`: `TimeMachine::reset()` clears `roles_time`,
+  `TimeMachine::calculate_time()` accumulates into it for non-prepare blocks,
+  `get_roles_times()` converts it, and `update_estimated_times_stats()` publishes it as
+  `data.roles_times`
+- Sets `m_is_helio_gcode` at each parse site
+
+**Three `reset()` sites, and this is the hunk that conflicts.** Helio appends to the end of a
+run of scalar resets, which is exactly where upstream appends too, so a conflict here is the
+*normal* outcome of a sync rather than a sign of anything wrong — and the resolution is almost
+always **keep both sides**, since each line resets a member the other side does not know about:
+
+| function | Helio's lines |
+|---|---|
+| `GCodeProcessorResult::reset()` | `is_helio_gcode = false;` and `warpage_wdm_p95 / warpage_whs_p95 = NAN;` |
+| `GCodeProcessor::reset()` | `m_is_helio_gcode = false;` and `m_pending_helio_gcode_id.reset();` |
+| `GCodeProcessor::TimeMachine::reset()` | `roles_time.fill(0.0f);` |
+
+The v2.5.3 sync (#197) is the worked example, and it was the *only* conflict in that sync:
+upstream appended `m_pressure_advance = 0.0f;` to `GCodeProcessor::reset()` where Helio had
+appended its two, both members exist in the merged header, so all three lines were kept.
+Dropping either side leaves a member unreset between slices — which does not fail to compile,
+and shows up as stale annotation or a stale pressure-advance value on the *second* slice of a
+session.
+
+#### `src/libslic3r/GCode/GCodeProcessor.hpp` (+34/-0 over 8 hunks; the old `+4` was stale — re-measure as above)
+- Added to `GCodeProcessorResult`: `bool is_helio_gcode`, `float warpage_wdm_p95`,
+  `float warpage_whs_p95` (both `NAN`-initialised; `whs` is retained for future use — the hull
+  shrinkage view currently uses a fixed 0..1 colour scale)
 - Added to `MoveVertex`: `thermal_index_mean/min/max` floats, then the 9 `warpage_*` floats
-- Added member variables: `m_thermal_index_mean/min/max`, `m_is_helio_gcode`,
-  `std::array<float, 9> m_warpage_fields`
+- Added to `PrintEstimatedStatistics`' per-mode struct: `roles_times`, cleared and
+  `shrink_to_fit()`-ed in its `reset()`
+- Added to `TimeMachine`: `std::array<float, erCount> roles_time`
+- Added member variables: `m_thermal_index_mean/min/max`,
+  `std::array<float, 9> m_warpage_fields`, `m_is_helio_gcode`,
+  `std::optional<unsigned int> m_pending_helio_gcode_id`
+- Added method: `get_roles_times(ETimeMode)`
+- `#include <cmath>` is Helio's and is load-bearing — the `NAN` initialisers above live in this
+  header, so dropping it breaks the build rather than failing quietly
 - `MoveVertex`'s members feed the positional initializers in `LibVGCodeWrapper.cpp` and the
   `store_move_vertex()` aggregate — **adding or reordering a field here means updating both**
 
@@ -1949,7 +2014,7 @@ These are upstream-owned files with Helio modifications — the sync workflow sp
 20. `src/libslic3r/AppConfig.cpp` — Low
 21. `src/libslic3r/PrintBase.hpp` — Low
 22. `src/libslic3r/PrintConfig.cpp` — Low
-23. `src/libslic3r/GCode/GCodeProcessor.cpp` — Medium
+23. `src/libslic3r/GCode/GCodeProcessor.cpp` — **High** (+175 over 16 hunks; its `reset()` hunk conflicts most syncs)
 24. `src/libslic3r/GCode/GCodeProcessor.hpp` — Medium
 25. `src/libvgcode/include/PathVertex.hpp` — Medium
 26. `src/libvgcode/include/Types.hpp` — Low
