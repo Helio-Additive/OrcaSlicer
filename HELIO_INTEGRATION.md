@@ -330,11 +330,14 @@ rots at every sync:
 
 ```bash
 # $SYNCED is the baseline THIS BRANCH HOLDS, derived with Rule 15's recipe -- never a
-# tag typed in by hand, and not simply "whatever version.inc names": after a main-mode
-# sync or a local version bump version.inc is OLDER than the content, and comparing
-# against it reports inherited upstream changes as Helio hunks. Rule 15's baseline
-# caveats cover that case; if you cannot establish the baseline, the delta is not
-# measurable and the numbers below are not checkable either.
+# tag typed in by hand, and not simply "whatever version.inc names". version.inc can
+# fail to describe the branch's upstream content in EITHER direction, so do not assume
+# one: a main-mode sync leaves the tree newer than the release it names, a local
+# version bump can name a release whose content has not arrived, and a retag leaves
+# the name resolving to a commit we never took. Rule 15 enumerates all three and says
+# to compare against the upstream COMMIT the branch holds instead. If you cannot
+# establish the baseline, the delta is not measurable and the numbers below are not
+# checkable either -- unverified, not merely approximate.
 git diff --numstat --ignore-cr-at-eol "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp
 git diff "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp | grep -c '^@@'
 ```
