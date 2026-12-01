@@ -358,7 +358,24 @@ deletions, and so does a sync that dropped them. The difference is only whether 
 was ever ours to have. (A baseline that is too **old**, the `main`-mode case, fails the other
 way — it inflates the *additions* and reads as Helio content.) This is the same asymmetry
 `scripts/helio/upstream_content.sh` is built around: it asks what is `missing` rather than what
-differs, and `first-held` walks *down* to a commit whose content is provably present.
+differs, and `first-held` walks *down* rather than rejecting a candidate outright.
+
+**Do not borrow that script's answer as `$SYNCED` without reading which form was used.** Its two
+modes make different promises, and only one of them is "the content is there":
+
+| call | predicate | promise |
+|---|---|---|
+| `first-held <ref> strict` | `holds_content` | nothing missing **and** nothing undecidable |
+| `first-held <ref>` (the default) | `base_ok` | only *"nothing definitively missing"* — an undecidable path is **tolerated** (`upstream_content.sh:438-446`) |
+
+The sync uses both: `strict` first, then the permissive form as a fallback
+(`helio-upstream-sync.yml:903` and `:905`). That fallback is correct for its own question — a
+wrong "no" there costs a weekly conflict — but it means the commit it returns may carry content
+nobody proved is present, which is precisely the kind of baseline this entry tells you not to
+measure against. Both forms also only look back a bounded window (`CONTENT_DEPTH`, default 4
+releases, and `MAX_WALK` steps), so neither is a statement about the whole history. Codex raised
+this on #198 against an earlier revision of this paragraph that called the result "provably
+present" — true of `strict` only, and the over-claim pointed at using an unverified candidate.
 
 Rule out the second before concluding the first. Attributing every deletion to the baseline
 is how a real regression gets dismissed, and this entry said exactly that until CodeRabbit
