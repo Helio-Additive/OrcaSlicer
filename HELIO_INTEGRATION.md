@@ -360,6 +360,9 @@ way — it inflates the *additions* and reads as Helio content.) This is the sam
 `scripts/helio/upstream_content.sh` is built around: it asks what is `missing` rather than what
 differs, and `first-held` walks *down* rather than rejecting a candidate outright.
 
+So rule out the dropped-line case before concluding the baseline is too new: attributing every
+deletion to the baseline is how a real regression gets dismissed (CodeRabbit, #198).
+
 **Do not borrow that script's answer as `$SYNCED` without reading which form was used.** Its two
 modes make different promises, and only one of them is "the content is there":
 
@@ -373,13 +376,7 @@ The sync uses both: `strict` first, then the permissive form as a fallback
 wrong "no" there costs a weekly conflict — but it means the commit it returns may carry content
 nobody proved is present, which is precisely the kind of baseline this entry tells you not to
 measure against. Both forms also only look back a bounded window (`CONTENT_DEPTH`, default 4
-releases, and `MAX_WALK` steps), so neither is a statement about the whole history. Codex raised
-this on #198 against an earlier revision of this paragraph that called the result "provably
-present" — true of `strict` only, and the over-claim pointed at using an unverified candidate.
-
-Rule out the second before concluding the first. Attributing every deletion to the baseline
-is how a real regression gets dismissed, and this entry said exactly that until CodeRabbit
-caught it on #198.
+releases, and `MAX_WALK` steps), so neither is a statement about the whole history (Codex, #198).
 
 - **In `process_G1()` (the line-based overload) and `process_G2_G3()`**: thermal index and
   inline warpage parsing blocks extract values from `;helioadditive=` comments. Both reset
