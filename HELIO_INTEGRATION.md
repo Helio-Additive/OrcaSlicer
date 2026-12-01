@@ -349,8 +349,16 @@ responses.
 
 | a deletion means | what to do |
 |---|---|
-| the measurement used the wrong baseline (see the comment above) | re-derive `$SYNCED` and measure again; nothing is wrong with the tree |
+| the baseline is **too new** — it names content the branch has not received (the version-bump and retag cases above) | re-derive `$SYNCED` and measure again; nothing is wrong with the tree, the comparison is just against the wrong commit |
 | a sync **dropped an upstream line** this file should have received | restore it — this is the `missing`-content direction the sync's own guards exist to catch, and it is the dangerous one |
+
+Note those two produce the *same symptom* for opposite reasons, which is why the baseline has
+to be settled first: a too-new baseline renders upstream additions the branch never got as
+deletions, and so does a sync that dropped them. The difference is only whether the content
+was ever ours to have. (A baseline that is too **old**, the `main`-mode case, fails the other
+way — it inflates the *additions* and reads as Helio content.) This is the same asymmetry
+`scripts/helio/upstream_content.sh` is built around: it asks what is `missing` rather than what
+differs, and `first-held` walks *down* to a commit whose content is provably present.
 
 Rule out the second before concluding the first. Attributing every deletion to the baseline
 is how a real regression gets dismissed, and this entry said exactly that until CodeRabbit
