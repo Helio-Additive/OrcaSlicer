@@ -338,12 +338,23 @@ The delta is **purely additive** in both this file and the header — no upstrea
 modified or removed — so anything the diff reports as a deletion is a sign the measurement used
 the wrong baseline, not a sign Helio changed upstream code.
 
-- **In `process_G1()` and `process_VG1()`**: thermal index and inline warpage parsing blocks
-  extract values from `;helioadditive=` comments. Both reset `m_thermal_index_mean/min/max` to
-  `-200.0f` and `m_warpage_fields` to `NAN` **first**, so a line without the comment renders
-  grey rather than inheriting the previous move's values. `process_VG1()` mirrors
-  `process_G1()` — a resolution that restores one and drops the other compiles cleanly and
-  silently loses annotation on virtual moves
+- **In `process_G1()` (the line-based overload) and `process_G2_G3()`**: thermal index and
+  inline warpage parsing blocks extract values from `;helioadditive=` comments. Both reset
+  `m_thermal_index_mean/min/max` to `-200.0f` and `m_warpage_fields` to `NAN` **first**, so a
+  line without the comment renders grey rather than inheriting the previous move's values.
+  `process_G2_G3()` is the arc path and carries its own copy of the block — a resolution that
+  restores one and drops the other compiles cleanly and silently loses annotation on every
+  **arc** move, which on a curved model is most of the print
+  - **Do not read the function name off `git diff`'s hunk header here.** The `process_G2_G3()`
+    block is the first thing inside that function, so git's funcname heuristic searches
+    backwards and labels the hunk
+    `@@ … void GCodeProcessor::process_VG1(const GCodeReader::GCodeLine& line)` — the
+    *preceding* function, which contains no Helio content at all (verified: `grep -i helio`
+    over its body returns nothing). An earlier revision of this entry named `process_VG1()`
+    for exactly that reason, which would have sent a resolver looking for a block that does
+    not exist while leaving the real arc touchpoint undocumented. Caught by Codex on #198.
+    Confirm the enclosing function with `grep -n '^void GCodeProcessor::process_'` and the
+    line number, not with the hunk header
 - **In `process_gcode_line()`**: a one-line lookahead. After a move command (`G0/G1/G2/G3`)
   adds a vertex, `m_pending_helio_gcode_id = m_line_id`; on the *next* line a standalone
   `;helioadditive=` comment backfills every vertex sharing that G-code ID. It is keyed on the
