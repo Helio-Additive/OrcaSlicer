@@ -1154,10 +1154,6 @@ public:
     void set_printers_invalid_from_helio();
     bool                       helio_elements_have_been_loaded();
     void set_helio_elements_have_been_loaded(bool status);
-    std::optional<std::string> get_helio_material_id_for_the_current_selection(size_t extruder_id);
-    std::optional<std::string> get_helio_printer_id_for_the_current_selection();
-    std::optional<std::string> get_material_id_from_name(std::string name);
-    std::optional<std::string> get_printer_id_from_name(std::string name);
     void                       set_helio_processing_disabled(bool status);
     bool                       get_helio_processing_disabled();
 

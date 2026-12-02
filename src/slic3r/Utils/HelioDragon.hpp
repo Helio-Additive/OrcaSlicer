@@ -314,14 +314,7 @@ public:
                                         const std::string& helio_api_key,
                                         const std::string& gcode_id, const std::atomic_bool& cancel_requested);
 
-    // V2: single material (legacy; no longer called, multi-material V3 is the only path)
-    static CreateGCodeResult  create_gcode(const std::string key,
-                                           const std::string helio_api_url,
-                                           const std::string helio_api_key,
-                                           const std::string printer_id,
-                                           const std::string filament_id, const std::atomic_bool& cancel_requested, const std::function<bool()>& wait_before_poll);
-
-    // V3: multi-material (the only Helio path)
+    // createGcodeV3: per-slot materials, the only Helio request path
     static CreateGCodeResult  create_gcode_v3(const std::string key,
                                               const std::string helio_api_url,
                                               const std::string helio_api_key,
@@ -514,13 +507,9 @@ public:
     std::string             helio_api_key;
     std::string             helio_api_url;
     std::string             printer_id;
-    // V2 path (single material)
-    std::string             filament_id;
-    // V3 path (multi-material)
     std::vector<HelioQuery::MaterialInput> materials;
     bool                    is_multi_color{false};
     bool                    is_multi_material{false};
-    bool                    use_v3{false}; // true when V3 multi-material path is active
 
     int                     action; //0-simulation 1-optimization
 
@@ -631,42 +620,7 @@ public:
 
     ~HelioBackgroundProcess() { cancel_and_wait(); }
 
-    // V2 init: single filament_id (used when feature flag is OFF)
-    void init(std::string                   api_key,
-              std::string                   api_url,
-              std::string                   printer_id,
-              std::string                   filament_id,
-              Slic3r::GCodeProcessorResult* gcode_result,
-              std::string                   input_gcode_path,
-              Slic3r::GUI::Preview*         preview,
-              std::function<void()>         function)
-    {
-        cancel_and_wait();
-        m_cancel_requested = std::make_shared<std::atomic_bool>(false);
-        m_source_gcode_path.clear();
-        current_simulation_result.reset();
-        current_optimization_result.reset();
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            m_state = STATE_STARTED;
-        }
-        m_gcode_processor.reset();
-        helio_origin_key  = api_key;
-        helio_api_key     = "Bearer " + api_key;
-        helio_api_url     = api_url;
-        this->printer_id  = printer_id;
-        this->filament_id = filament_id;
-        this->use_v3      = false;
-        this->materials.clear();
-        this->is_multi_color    = false;
-        this->is_multi_material = false;
-        m_gcode_result    = gcode_result;
-        m_input_gcode_path = std::move(input_gcode_path);
-        m_preview         = preview;
-        m_update_function = function;
-    }
-
-    // V3 init: multi-material (used when feature flag is ON)
+    // Per-slot materials (createGcodeV3)
     void init(std::string                   api_key,
               std::string                   api_url,
               std::string                   printer_id,
@@ -692,8 +646,6 @@ public:
         helio_api_key          = "Bearer " + api_key;
         helio_api_url          = api_url;
         this->printer_id       = printer_id;
-        this->filament_id.clear();
-        this->use_v3           = true;
         this->materials        = materials;
         this->is_multi_color   = is_multi_color;
         this->is_multi_material = is_multi_material;
