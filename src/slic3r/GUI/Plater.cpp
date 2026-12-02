@@ -14868,6 +14868,13 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
     //    would send the filament to the wrong nozzle, so stop instead.
     // The 12 Mar 2026 port hard-coded 0 here because OrcaSlicer had no filament_nozzle_map
     // until the v2.5.0 sync; the BambuStudio fork has read the plate map since V3 was added.
+    //
+    // The assignment is read from the current slice's nozzle group result first, not from the
+    // plate's stored map: Print::process publishes that result in every map mode, by-object
+    // (sequential) printing included, while the stored map is only written back in the auto
+    // modes. A by-object or manual-mode slice could otherwise leave a stale map that still looks
+    // valid (1 on an H2D) and send a filament to the wrong nozzle. The plate map is the fallback
+    // only when no group result exists.
     int printer_nozzle_count = 0;
     {
         const DynamicPrintConfig& printer_config = wxGetApp().preset_bundle->printers.get_edited_preset().config;
@@ -14883,7 +14890,11 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
             printer_nozzle_count += count;
         }
     }
-    const std::vector<int> nozzle_maps = q->get_partplate_list().get_curr_plate()->get_filament_nozzle_maps();
+    std::vector<int> nozzle_maps;
+    if (auto group_result = q->get_partplate_list().get_current_fff_print().get_layered_nozzle_group_result())
+        nozzle_maps = group_result->get_nozzle_map();
+    if (nozzle_maps.empty())
+        nozzle_maps = q->get_partplate_list().get_curr_plate()->get_filament_nozzle_maps();
 
     // Build materials vector — one entry per used extruder
     for (size_t i = 0; i < extruders.size(); ++i) {

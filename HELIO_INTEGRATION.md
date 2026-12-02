@@ -264,7 +264,11 @@ nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
 `>= printer.number_of_nozzles` with error 5619, with no lower-bound check. So a
 single-nozzle printer (total of `extruder_max_nozzle_count` over the extruders is 1)
 always sends 0, since `filament_nozzle_map`'s config default `{1}` would be rejected;
-a multi-nozzle printer forwards `PartPlate::get_filament_nozzle_maps()[slot]` unchanged
+a multi-nozzle printer forwards the current slice's assignment unchanged — the print's
+nozzle group result (`get_layered_nozzle_group_result()->get_nozzle_map()`), which is
+published in every map mode including by-object printing, with
+`PartPlate::get_filament_nozzle_maps()` only as the fallback, since that stored map is not
+refreshed in by-object or manual modes and can be stale while still in range —
 (H2D 0 left / 1 right; H2C nozzle-group IDs 0-6, not collapsed to 1), and a missing,
 negative or out-of-range entry stops the run with a "slice again" message rather than
 guessing 0. The original port hard-coded 0 because OrcaSlicer had no
