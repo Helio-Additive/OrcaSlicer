@@ -252,6 +252,33 @@ on 7 Jan 2026) and a plain substring rule (`11bbf1753b`, 8 Jan 2026, which loose
 the V2 copy). Which one ran depended on the experimental multi-material setting, so
 "Red-Bambu PLA" matched with it off and failed with it on.
 
+**Multi-material (V3) is the only path.** `on_helio_process()` always dispatches to
+`update_helio_background_process()`; the *"Experimental: Enable multi-material support"*
+setting (`helio_multimaterial_enabled`), its checkbox in the Helio activation page and
+its Preferences toggle were removed when V3 became mainstream.
+`update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
+overload are no longer reached and are left for a separate cleanup.
+
+**`materials[].nozzleIndex` comes from the plate's nozzle map.** It is the zero-based
+nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
+`>= printer.number_of_nozzles` with error 5619, with no lower-bound check. So a
+single-nozzle printer (total of `extruder_max_nozzle_count` over the extruders is 1)
+always sends 0, since `filament_nozzle_map`'s config default `{1}` would be rejected;
+a multi-nozzle printer forwards the current slice's assignment unchanged — the print's
+nozzle group result (`get_layered_nozzle_group_result()->get_nozzle_map()`), which is
+published in every map mode including by-object printing, with
+`PartPlate::get_filament_nozzle_maps()` only as the fallback, since that stored map is not
+refreshed in by-object or manual modes and can be stale while still in range —
+(H2D 0 left / 1 right; H2C nozzle-group IDs 0-6, not collapsed to 1), and a missing,
+negative or out-of-range entry stops the run with a "slice again" message rather than
+guessing 0. The original port hard-coded 0 because OrcaSlicer had no
+`filament_nozzle_map` until the v2.5.0 sync.
+
+**Mixed colour sublayer is blocked on stable only.** `check_helio_mixed_color_sublayer()`
+returns early when `helio_experimental_features_enabled()`, so experimental builds can
+run Helio on those plates for testing while stable builds keep the block (and the
+known-limitation note in the release notes) until support is confirmed.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice

@@ -236,6 +236,7 @@
 #include "Jobs/BoostThreadWorker.hpp"
 #include "BackgroundSlicingProcess.hpp"
 #include "PostProcessor.hpp"
+#include "libslic3r/HelioChannel.hpp"
 #include "../Utils/HelioDragon.hpp"
 #include "HelioReleaseNote.hpp"
 #include "SelectMachine.hpp"
@@ -14358,7 +14359,7 @@ private:
 
 // ===========================================================================
 // V2 PATH: Single material_id, uses HelioMixedFilamentDialog for mixed types
-// Used when helio_multimaterial_enabled feature flag is OFF
+// Legacy single-material path; no longer called (multi-material V3 is the only path)
 // ===========================================================================
 int Plater::priv::update_helio_background_process_v2(std::string& printer_id, std::string& material_id)
 {
@@ -14715,7 +14716,7 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
 
 // ===========================================================================
 // V3 PATH: Per-slot materials[], createGcodeV3
-// Used when helio_multimaterial_enabled feature flag is ON
+// The Helio path (multi-material V3)
 // ===========================================================================
 int Plater::priv::update_helio_background_process(std::string& printer_id,
                                                    std::vector<HelioQuery::MaterialInput>& materials,
@@ -14857,6 +14858,44 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
         }
     }
 
+    // materials[].nozzleIndex is the zero-based nozzle the filament prints from, and
+    // createGcodeV3 rejects any value >= the printer's nozzle count (error 5619). So:
+    //  - a single-nozzle printer always sends 0, even with an AMS. filament_nozzle_map's
+    //    config default is {1}, which Helio would reject on these printers;
+    //  - a multi-nozzle printer forwards the plate's resolved nozzle for each filament,
+    //    unchanged: H2D 0 = left / 1 = right, H2C the nozzle-group ID (0-6). An entry that
+    //    is missing or out of range means the routing is not resolved, and guessing 0
+    //    would send the filament to the wrong nozzle, so stop instead.
+    // The 12 Mar 2026 port hard-coded 0 here because OrcaSlicer had no filament_nozzle_map
+    // until the v2.5.0 sync; the BambuStudio fork has read the plate map since V3 was added.
+    //
+    // The assignment is read from the current slice's nozzle group result first, not from the
+    // plate's stored map: Print::process publishes that result in every map mode, by-object
+    // (sequential) printing included, while the stored map is only written back in the auto
+    // modes. A by-object or manual-mode slice could otherwise leave a stale map that still looks
+    // valid (1 on an H2D) and send a filament to the wrong nozzle. The plate map is the fallback
+    // only when no group result exists.
+    int printer_nozzle_count = 0;
+    {
+        const DynamicPrintConfig& printer_config = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+        const auto* max_nozzle_counts = printer_config.option<ConfigOptionIntsNullable>("extruder_max_nozzle_count");
+        const int extruder_count = std::max(1, wxGetApp().preset_bundle->get_printer_extruder_count());
+        for (int e = 0; e < extruder_count; ++e) {
+            int count = 1;
+            if (max_nozzle_counts && e < (int)max_nozzle_counts->values.size()) {
+                const int v = max_nozzle_counts->values[e];
+                if (v > 1 && v != ConfigOptionIntsNullable::nil_value())
+                    count = v;
+            }
+            printer_nozzle_count += count;
+        }
+    }
+    std::vector<int> nozzle_maps;
+    if (auto group_result = q->get_partplate_list().get_current_fff_print().get_layered_nozzle_group_result())
+        nozzle_maps = group_result->get_nozzle_map();
+    if (nozzle_maps.empty())
+        nozzle_maps = q->get_partplate_list().get_curr_plate()->get_filament_nozzle_maps();
+
     // Build materials vector — one entry per used extruder
     for (size_t i = 0; i < extruders.size(); ++i) {
         int extruder_0based = extruders[i] - 1;
@@ -14864,7 +14903,22 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
 
         HelioQuery::MaterialInput mat;
         mat.slotIndex = extruder_0based;
-        mat.nozzleIndex = 0; // Default single nozzle; multi-nozzle printers can override later
+        if (printer_nozzle_count <= 1) {
+            mat.nozzleIndex = 0;
+        } else {
+            const bool resolved = extruder_0based >= 0 && extruder_0based < (int)nozzle_maps.size() &&
+                                  nozzle_maps[extruder_0based] >= 0 && nozzle_maps[extruder_0based] < printer_nozzle_count;
+            if (!resolved) {
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << ": no resolved nozzle for filament slot " << extruder_0based
+                                         << " (nozzle map size " << nozzle_maps.size() << ", printer nozzles " << printer_nozzle_count << ")";
+                GUI::MessageDialog msgdialog(nullptr,
+                    _L("Helio could not determine which nozzle each filament uses. Slice the plate again, then try Helio."),
+                    "", wxICON_WARNING | wxOK);
+                msgdialog.ShowModal();
+                return -1;
+            }
+            mat.nozzleIndex = nozzle_maps[extruder_0based];
+        }
         mat.materialId = info.is_supported ? info.material_id : "";
         materials.push_back(mat);
     }
@@ -15024,8 +15078,12 @@ void Plater::priv::on_helio_process()
     std::string helio_api_url = Slic3r::HelioQuery::get_helio_api_url();
     std::string helio_api_key = Slic3r::HelioQuery::get_helio_pat();
 
-    // Check feature flag: multi-material V3 enabled?
-    bool multimaterial_enabled = (wxGetApp().app_config->get("helio_multimaterial_enabled") == "true");
+    // Multi-material (V3) is the only Helio path. It used to sit behind the
+    // "Experimental: Enable multi-material support" setting (helio_multimaterial_enabled),
+    // defaulting to the V2 single-material path; it is now mainstream, so the setting
+    // and its two toggles are gone. update_helio_background_process_v2() and the V2
+    // init() overload are no longer reached and can be removed separately.
+    const bool multimaterial_enabled = true;
 
     std::string printer_id;
     std::string material_id;  // V2 path
@@ -15118,6 +15176,11 @@ void Plater::priv::on_helio_process()
 
 bool Plater::priv::check_helio_mixed_color_sublayer()
 {
+    // Experimental builds let Helio run on mixed-colour-sublayer plates so the
+    // feature can be tested; stable builds keep the block until support is confirmed.
+    if (Slic3r::helio_experimental_features_enabled())
+        return true;
+
     const auto* plate_config = partplate_list.get_curr_plate()->config();
     const auto& print_config = wxGetApp().preset_bundle->prints.get_edited_preset().config;
     const auto* enabled = plate_config->option<ConfigOptionBool>("enable_mixed_color_sublayer");
