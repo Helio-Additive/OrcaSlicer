@@ -13572,7 +13572,36 @@ static std::string match_printer_by_preset_name_fallback(
 
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": no match on '" << printer_target_name
                             << "', retrying with preset name '" << name_target << "'";
-    return match_printer_with_boundaries(name_target, supported_printers).first;
+
+    // Unlike match_printer_with_boundaries(), which accepts any substring, require the
+    // supported name to sit on word boundaries: a preset name is free text, and
+    // "Signify Titanium" must not silently select "Signify Titan".
+    std::string target_lower = name_target;
+    boost::algorithm::to_lower(target_lower);
+    auto is_word_char = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; };
+
+    std::string best_id;
+    size_t best_length = 0;
+    for (const HelioQuery::SupportedData& pdata : supported_printers) {
+        if (pdata.native_name.empty()) continue;
+        std::string native_lower = pdata.native_name;
+        boost::algorithm::to_lower(native_lower);
+
+        for (size_t pos = target_lower.find(native_lower); pos != std::string::npos;
+             pos = target_lower.find(native_lower, pos + 1)) {
+            const size_t end = pos + native_lower.size();
+            const bool starts_on_boundary = pos == 0 || !is_word_char(target_lower[pos - 1]) || !is_word_char(native_lower.front());
+            const bool ends_on_boundary = end == target_lower.size() || !is_word_char(target_lower[end]) || !is_word_char(native_lower.back());
+            if (starts_on_boundary && ends_on_boundary) {
+                if (native_lower.size() > best_length) {
+                    best_length = native_lower.size();
+                    best_id = pdata.id;
+                }
+                break;
+            }
+        }
+    }
+    return best_id;
 }
 
 static std::pair<std::string, std::string> match_printer_tokens(
