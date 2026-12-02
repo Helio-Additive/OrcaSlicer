@@ -13503,14 +13503,22 @@ static std::vector<HelioQuery::SupportedData> find_similar_printers(
     return similar_printers;
 }
 
+// "Anycubic Kobra S1 Max 0.4 nozzle" -> "Anycubic Kobra S1 Max" (#83).
+static std::string strip_nozzle_from_preset_name(const std::string& preset_name)
+{
+    static const std::regex nozzle_re(R"(\s+\d+\.?\d*\s+[Nn]ozzle\s*$)");
+    std::string name = std::regex_replace(preset_name, nozzle_re, "");
+    boost::trim(name);
+    return name;
+}
+
 static std::string strip_nozzle_suffix(const std::string& preset_name, const Preset& preset)
 {
     auto *printer_model_opt = preset.config.opt<ConfigOptionString>("printer_model");
     if (printer_model_opt && !printer_model_opt->value.empty())
         return printer_model_opt->value;
 
-    static const std::regex nozzle_re(R"(\s+\d+\.?\d*\s+[Nn]ozzle\s*$)");
-    return std::regex_replace(preset_name, nozzle_re, "");
+    return strip_nozzle_from_preset_name(preset_name);
 }
 
 static std::pair<std::string, size_t> match_printer_with_boundaries(
@@ -13545,6 +13553,26 @@ static std::pair<std::string, size_t> match_printer_with_boundaries(
         }
     }
     return std::make_pair(best_match_id, best_match_length);
+}
+
+// printer_model is preferred because it is stable across nozzle variants (#84), but a
+// user preset cloned from another vendor's system printer inherits that printer's
+// printer_model -- e.g. a "Signify Titan" preset carrying "Vzbot 330 AWD". Matching on
+// printer_model alone made such presets unsupported from v2.4.0-beta onwards, although
+// v2.3.2 matched them by preset name. So when printer_model finds nothing, retry the
+// word-boundary match on the preset name with its nozzle suffix stripped.
+static std::string match_printer_by_preset_name_fallback(
+    const std::string& preset_name,
+    const std::string& printer_target_name,
+    const std::vector<HelioQuery::SupportedData>& supported_printers)
+{
+    const std::string name_target = strip_nozzle_from_preset_name(preset_name);
+    if (name_target.empty() || boost::iequals(name_target, printer_target_name))
+        return {};
+
+    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": no match on '" << printer_target_name
+                            << "', retrying with preset name '" << name_target << "'";
+    return match_printer_with_boundaries(name_target, supported_printers).first;
 }
 
 static std::pair<std::string, std::string> match_printer_tokens(
@@ -14337,6 +14365,17 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found word-boundary match! printer_id = " << printer_id;
     }
 
+    // Step 1b: word-boundary match on the preset name, for presets whose printer_model
+    // was inherited from a different printer
+    if (!helio_support) {
+        std::string name_match_id = match_printer_by_preset_name_fallback(preset_name, printer_target_name, *supported_printers);
+        if (!name_match_id.empty()) {
+            helio_support = true;
+            printer_id = name_match_id;
+            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found preset-name match! printer_id = " << printer_id;
+        }
+    }
+
     // Step 2: Token-based matching
     if (!helio_support) {
         auto [token_printer_id, token_native_name] = match_printer_tokens(
@@ -14693,6 +14732,17 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
         helio_support = true;
         printer_id = best_match_id;
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found word-boundary match! printer_id = " << printer_id;
+    }
+
+    // Step 1b: word-boundary match on the preset name, for presets whose printer_model
+    // was inherited from a different printer
+    if (!helio_support) {
+        std::string name_match_id = match_printer_by_preset_name_fallback(preset_name, printer_target_name, *supported_printers);
+        if (!name_match_id.empty()) {
+            helio_support = true;
+            printer_id = name_match_id;
+            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found preset-name match! printer_id = " << printer_id;
+        }
     }
 
     // Step 2: Token-based matching

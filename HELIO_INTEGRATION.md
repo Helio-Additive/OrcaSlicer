@@ -228,6 +228,18 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - Helper structs: `FilamentSupportInfo`, matching functions, dialog classes
 - V2/V3 dispatch: `update_helio_background_process_v2()`, `update_helio_background_process()`
 
+**Printer matching** (both V2 and V3 paths, in order): word-boundary match on
+`printer_model` (`strip_nozzle_suffix()`), then on the preset name with its nozzle suffix
+stripped (`match_printer_by_preset_name_fallback()`), then token matching, then the
+"Unsupported Printer" reference dialog. **The preset-name step is load-bearing — do not
+drop it in favour of `printer_model` alone.** A user preset cloned from another vendor's
+system printer inherits that printer's `printer_model`: a "Signify Titan" preset carries
+"Vzbot 330 AWD". #84 (fixing #83's nozzle-suffix instability) made `printer_model`
+replace the preset name outright, which made every such preset "unsupported" from
+v2.4.0-beta through v2.5.3 although v2.3.2 matched it by name. The nozzle-stripping
+regex alone is what #83 needed; `printer_model` first is kept because it is the stable
+identifier for system presets.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice
