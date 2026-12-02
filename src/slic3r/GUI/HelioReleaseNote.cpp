@@ -864,7 +864,7 @@ void HelioStatementDialog::create_pat_page()
         wxBoxSizer* warping_row = new wxBoxSizer(wxHORIZONTAL);
         auto* warping_checkbox = new ::CheckBox(page_pat_panel);
 
-        warping_checkbox->SetValue(wxGetApp().app_config->get_bool("helio_warping_analysis_enabled"));
+        warping_checkbox->SetValue(wxGetApp().app_config->get_bool("helio_residual_stress_enabled"));
 
         auto* warping_label = new Label(page_pat_panel, Label::Body_13,
             _L("Experimental: Enable Residual stress analysis"));
@@ -873,9 +873,9 @@ void HelioStatementDialog::create_pat_page()
 
         auto save_warping_setting = [warping_checkbox]() {
             const bool enabled = warping_checkbox->GetValue();
-            wxGetApp().app_config->set_bool("helio_warping_analysis_enabled", enabled);
+            wxGetApp().app_config->set_bool("helio_residual_stress_enabled", enabled);
             wxGetApp().app_config->save();
-            BOOST_LOG_TRIVIAL(info) << "helio_warping_analysis_enabled set to " << (enabled ? "true" : "false");
+            BOOST_LOG_TRIVIAL(info) << "helio_residual_stress_enabled set to " << (enabled ? "true" : "false");
             warping_checkbox->Refresh(false);
             warping_checkbox->Update();
         };

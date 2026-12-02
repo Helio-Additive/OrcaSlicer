@@ -2413,7 +2413,7 @@ void PreferencesDialog::create_items()
 
     if (Slic3r::helio_experimental_features_enabled()) {
         auto item_warping_analysis = create_item_checkbox(_L("Experimental: Enable Residual stress analysis"),
-            _L("When enabled, Helio performs residual stress analysis during simulations and optimizations"), "helio_warping_analysis_enabled");
+            _L("When enabled, Helio performs residual stress analysis during simulations and optimizations"), "helio_residual_stress_enabled");
         g_sizer->Add(item_warping_analysis);
     }
 
