@@ -240,6 +240,18 @@ v2.4.0-beta through v2.5.3 although v2.3.2 matched it by name. The nozzle-stripp
 regex alone is what #83 needed; `printer_model` first is kept because it is the stable
 identifier for system presets.
 
+**Material matching** has one name rule, `helio_material_name_matches()`, used by both
+the V2 single-filament matcher and `check_filament_helio_support()` (V3, and V2's
+multi-extruder check); longest supported name wins, then token matching, then the
+reference-material dialog. Anything may precede the material name (a colour, with any
+separator), but the character after it must not be a letter, digit, `-` or `+`, so
+`Bambu PLA-CF` / `Generic PLA+` never fall back silently to the base material. **Keep it
+one function.** Until #203 there were two copies: the space-only rule from the original
+fuzzy matching (BambuStudio `2140a3bb6d`, copied into `check_filament_helio_support()`
+on 7 Jan 2026) and a plain substring rule (`11bbf1753b`, 8 Jan 2026, which loosened only
+the V2 copy). Which one ran depended on the experimental multi-material setting, so
+"Red-Bambu PLA" matched with it off and failed with it on.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice

@@ -13342,6 +13342,37 @@ struct FilamentSupportInfo {
     int extruder_index;
 };
 
+// Does a (lower-cased) filament preset name refer to a (lower-cased) Helio material name?
+// The one material-name rule, shared by the V2 and V3 paths -- they used to carry two
+// copies that disagreed: V2 a plain substring match, V3 (check_filament_helio_support)
+// one that required spaces on both sides, so "Red-Bambu PLA" matched with the
+// multi-material setting off and failed with it on.
+//
+// Anything may come before the material name, so a colour can be prefixed with any
+// separator ("Red Bambu PLA", "Red-Bambu PLA"). What comes directly after it must not
+// continue the name: a letter, digit, '-' or '+' there means a different material
+// ("Bambu PLA-CF", "Generic PLA+"), which must not silently fall back to the base
+// material when that variant is not in Helio's list -- it goes on to token matching
+// and the reference-material dialog instead.
+static bool helio_material_name_matches(const std::string& target_lower, const std::string& native_lower)
+{
+    if (native_lower.empty() || native_lower.size() > target_lower.size())
+        return false;
+    if (target_lower == native_lower)
+        return true;
+
+    for (size_t pos = target_lower.find(native_lower); pos != std::string::npos;
+         pos = target_lower.find(native_lower, pos + 1)) {
+        const size_t end = pos + native_lower.size();
+        if (end == target_lower.size())
+            return true;
+        const unsigned char next = static_cast<unsigned char>(target_lower[end]);
+        if (!std::isalnum(next) && next != '-' && next != '+')
+            return true;
+    }
+    return false;
+}
+
 static FilamentSupportInfo check_filament_helio_support(const std::string& filament_preset_name, int extruder_index)
 {
     FilamentSupportInfo info;
@@ -13377,25 +13408,7 @@ static FilamentSupportInfo check_filament_helio_support(const std::string& filam
         boost::algorithm::to_lower(native_name);
         boost::algorithm::to_lower(target_lower);
 
-        bool is_match = false;
-        if (target_lower == native_name) {
-            is_match = true;
-        } else if (target_lower.length() > native_name.length()) {
-            if (target_lower.substr(0, native_name.length()) == native_name &&
-                target_lower[native_name.length()] == ' ') {
-                is_match = true;
-            } else {
-                size_t pos = target_lower.find(native_name);
-                if (pos != std::string::npos) {
-                    bool valid_start = (pos == 0 || target_lower[pos - 1] == ' ');
-                    size_t after_pos = pos + native_name.length();
-                    bool valid_end = (after_pos >= target_lower.length() || target_lower[after_pos] == ' ');
-                    if (valid_start && valid_end) {
-                        is_match = true;
-                    }
-                }
-            }
-        }
+        const bool is_match = helio_material_name_matches(target_lower, native_name);
 
         if (is_match && native_name.length() > best_match_length) {
             best_match_length = native_name.length();
@@ -14539,15 +14552,7 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
                 boost::algorithm::to_lower(native_name);
                 boost::algorithm::to_lower(target_name);
 
-                bool is_match = false;
-                if (target_name == native_name) {
-                    is_match = true;
-                } else if (target_name.length() > native_name.length()) {
-                    size_t pos = target_name.find(native_name);
-                    if (pos != std::string::npos) {
-                        is_match = true;
-                    }
-                }
+                const bool is_match = helio_material_name_matches(target_name, native_name);
 
                 if (is_match && native_name.length() > best_mat_match_length) {
                     best_mat_match_length = native_name.length();
