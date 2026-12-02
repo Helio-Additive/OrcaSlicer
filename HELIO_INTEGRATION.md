@@ -259,6 +259,17 @@ its Preferences toggle were removed when V3 became mainstream.
 `update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
 overload are no longer reached and are left for a separate cleanup.
 
+**`materials[].nozzleIndex` comes from the plate's nozzle map.** It is the zero-based
+nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
+`>= printer.number_of_nozzles` with error 5619, with no lower-bound check. So a
+single-nozzle printer (total of `extruder_max_nozzle_count` over the extruders is 1)
+always sends 0, since `filament_nozzle_map`'s config default `{1}` would be rejected;
+a multi-nozzle printer forwards `PartPlate::get_filament_nozzle_maps()[slot]` unchanged
+(H2D 0 left / 1 right; H2C nozzle-group IDs 0-6, not collapsed to 1), and a missing,
+negative or out-of-range entry stops the run with a "slice again" message rather than
+guessing 0. The original port hard-coded 0 because OrcaSlicer had no
+`filament_nozzle_map` until the v2.5.0 sync.
+
 **Mixed colour sublayer is blocked on stable only.** `check_helio_mixed_color_sublayer()`
 returns early when `helio_experimental_features_enabled()`, so experimental builds can
 run Helio on those plates for testing while stable builds keep the block (and the
