@@ -236,6 +236,7 @@
 #include "Jobs/BoostThreadWorker.hpp"
 #include "BackgroundSlicingProcess.hpp"
 #include "PostProcessor.hpp"
+#include "libslic3r/HelioChannel.hpp"
 #include "../Utils/HelioDragon.hpp"
 #include "HelioReleaseNote.hpp"
 #include "SelectMachine.hpp"
@@ -13342,6 +13343,37 @@ struct FilamentSupportInfo {
     int extruder_index;
 };
 
+// Does a (lower-cased) filament preset name refer to a (lower-cased) Helio material name?
+// The one material-name rule, shared by the V2 and V3 paths -- they used to carry two
+// copies that disagreed: V2 a plain substring match, V3 (check_filament_helio_support)
+// one that required spaces on both sides, so "Red-Bambu PLA" matched with the
+// multi-material setting off and failed with it on.
+//
+// Anything may come before the material name, so a colour can be prefixed with any
+// separator ("Red Bambu PLA", "Red-Bambu PLA"). What comes directly after it must not
+// continue the name: a letter, digit, '-' or '+' there means a different material
+// ("Bambu PLA-CF", "Generic PLA+"), which must not silently fall back to the base
+// material when that variant is not in Helio's list -- it goes on to token matching
+// and the reference-material dialog instead.
+static bool helio_material_name_matches(const std::string& target_lower, const std::string& native_lower)
+{
+    if (native_lower.empty() || native_lower.size() > target_lower.size())
+        return false;
+    if (target_lower == native_lower)
+        return true;
+
+    for (size_t pos = target_lower.find(native_lower); pos != std::string::npos;
+         pos = target_lower.find(native_lower, pos + 1)) {
+        const size_t end = pos + native_lower.size();
+        if (end == target_lower.size())
+            return true;
+        const unsigned char next = static_cast<unsigned char>(target_lower[end]);
+        if (!std::isalnum(next) && next != '-' && next != '+')
+            return true;
+    }
+    return false;
+}
+
 static FilamentSupportInfo check_filament_helio_support(const std::string& filament_preset_name, int extruder_index)
 {
     FilamentSupportInfo info;
@@ -13377,25 +13409,7 @@ static FilamentSupportInfo check_filament_helio_support(const std::string& filam
         boost::algorithm::to_lower(native_name);
         boost::algorithm::to_lower(target_lower);
 
-        bool is_match = false;
-        if (target_lower == native_name) {
-            is_match = true;
-        } else if (target_lower.length() > native_name.length()) {
-            if (target_lower.substr(0, native_name.length()) == native_name &&
-                target_lower[native_name.length()] == ' ') {
-                is_match = true;
-            } else {
-                size_t pos = target_lower.find(native_name);
-                if (pos != std::string::npos) {
-                    bool valid_start = (pos == 0 || target_lower[pos - 1] == ' ');
-                    size_t after_pos = pos + native_name.length();
-                    bool valid_end = (after_pos >= target_lower.length() || target_lower[after_pos] == ' ');
-                    if (valid_start && valid_end) {
-                        is_match = true;
-                    }
-                }
-            }
-        }
+        const bool is_match = helio_material_name_matches(target_lower, native_name);
 
         if (is_match && native_name.length() > best_match_length) {
             best_match_length = native_name.length();
@@ -13503,14 +13517,22 @@ static std::vector<HelioQuery::SupportedData> find_similar_printers(
     return similar_printers;
 }
 
+// "Anycubic Kobra S1 Max 0.4 nozzle" -> "Anycubic Kobra S1 Max" (#83).
+static std::string strip_nozzle_from_preset_name(const std::string& preset_name)
+{
+    static const std::regex nozzle_re(R"(\s+\d+\.?\d*\s+[Nn]ozzle\s*$)");
+    std::string name = std::regex_replace(preset_name, nozzle_re, "");
+    boost::trim(name);
+    return name;
+}
+
 static std::string strip_nozzle_suffix(const std::string& preset_name, const Preset& preset)
 {
     auto *printer_model_opt = preset.config.opt<ConfigOptionString>("printer_model");
     if (printer_model_opt && !printer_model_opt->value.empty())
         return printer_model_opt->value;
 
-    static const std::regex nozzle_re(R"(\s+\d+\.?\d*\s+[Nn]ozzle\s*$)");
-    return std::regex_replace(preset_name, nozzle_re, "");
+    return strip_nozzle_from_preset_name(preset_name);
 }
 
 static std::pair<std::string, size_t> match_printer_with_boundaries(
@@ -13545,6 +13567,55 @@ static std::pair<std::string, size_t> match_printer_with_boundaries(
         }
     }
     return std::make_pair(best_match_id, best_match_length);
+}
+
+// printer_model is preferred because it is stable across nozzle variants (#84), but a
+// user preset cloned from another vendor's system printer inherits that printer's
+// printer_model -- e.g. a "Signify Titan" preset carrying "Vzbot 330 AWD". Matching on
+// printer_model alone made such presets unsupported from v2.4.0-beta onwards, although
+// v2.3.2 matched them by preset name. So when printer_model finds nothing, retry the
+// word-boundary match on the preset name with its nozzle suffix stripped.
+static std::string match_printer_by_preset_name_fallback(
+    const std::string& preset_name,
+    const std::string& printer_target_name,
+    const std::vector<HelioQuery::SupportedData>& supported_printers)
+{
+    const std::string name_target = strip_nozzle_from_preset_name(preset_name);
+    if (name_target.empty() || boost::iequals(name_target, printer_target_name))
+        return {};
+
+    BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": no match on '" << printer_target_name
+                            << "', retrying with preset name '" << name_target << "'";
+
+    // Unlike match_printer_with_boundaries(), which accepts any substring, require the
+    // supported name to sit on word boundaries: a preset name is free text, and
+    // "Signify Titanium" must not silently select "Signify Titan".
+    std::string target_lower = name_target;
+    boost::algorithm::to_lower(target_lower);
+    auto is_word_char = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0; };
+
+    std::string best_id;
+    size_t best_length = 0;
+    for (const HelioQuery::SupportedData& pdata : supported_printers) {
+        if (pdata.native_name.empty()) continue;
+        std::string native_lower = pdata.native_name;
+        boost::algorithm::to_lower(native_lower);
+
+        for (size_t pos = target_lower.find(native_lower); pos != std::string::npos;
+             pos = target_lower.find(native_lower, pos + 1)) {
+            const size_t end = pos + native_lower.size();
+            const bool starts_on_boundary = pos == 0 || !is_word_char(target_lower[pos - 1]) || !is_word_char(native_lower.front());
+            const bool ends_on_boundary = end == target_lower.size() || !is_word_char(target_lower[end]) || !is_word_char(native_lower.back());
+            if (starts_on_boundary && ends_on_boundary) {
+                if (native_lower.size() > best_length) {
+                    best_length = native_lower.size();
+                    best_id = pdata.id;
+                }
+                break;
+            }
+        }
+    }
+    return best_id;
 }
 
 static std::pair<std::string, std::string> match_printer_tokens(
@@ -14288,7 +14359,7 @@ private:
 
 // ===========================================================================
 // V2 PATH: Single material_id, uses HelioMixedFilamentDialog for mixed types
-// Used when helio_multimaterial_enabled feature flag is OFF
+// Legacy single-material path; no longer called (multi-material V3 is the only path)
 // ===========================================================================
 int Plater::priv::update_helio_background_process_v2(std::string& printer_id, std::string& material_id)
 {
@@ -14335,6 +14406,17 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
         helio_support = true;
         printer_id = best_match_id;
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found word-boundary match! printer_id = " << printer_id;
+    }
+
+    // Step 1b: word-boundary match on the preset name, for presets whose printer_model
+    // was inherited from a different printer
+    if (!helio_support) {
+        std::string name_match_id = match_printer_by_preset_name_fallback(preset_name, printer_target_name, *supported_printers);
+        if (!name_match_id.empty()) {
+            helio_support = true;
+            printer_id = name_match_id;
+            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found preset-name match! printer_id = " << printer_id;
+        }
     }
 
     // Step 2: Token-based matching
@@ -14471,15 +14553,7 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
                 boost::algorithm::to_lower(native_name);
                 boost::algorithm::to_lower(target_name);
 
-                bool is_match = false;
-                if (target_name == native_name) {
-                    is_match = true;
-                } else if (target_name.length() > native_name.length()) {
-                    size_t pos = target_name.find(native_name);
-                    if (pos != std::string::npos) {
-                        is_match = true;
-                    }
-                }
+                const bool is_match = helio_material_name_matches(target_name, native_name);
 
                 if (is_match && native_name.length() > best_mat_match_length) {
                     best_mat_match_length = native_name.length();
@@ -14642,7 +14716,7 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
 
 // ===========================================================================
 // V3 PATH: Per-slot materials[], createGcodeV3
-// Used when helio_multimaterial_enabled feature flag is ON
+// The Helio path (multi-material V3)
 // ===========================================================================
 int Plater::priv::update_helio_background_process(std::string& printer_id,
                                                    std::vector<HelioQuery::MaterialInput>& materials,
@@ -14693,6 +14767,17 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
         helio_support = true;
         printer_id = best_match_id;
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found word-boundary match! printer_id = " << printer_id;
+    }
+
+    // Step 1b: word-boundary match on the preset name, for presets whose printer_model
+    // was inherited from a different printer
+    if (!helio_support) {
+        std::string name_match_id = match_printer_by_preset_name_fallback(preset_name, printer_target_name, *supported_printers);
+        if (!name_match_id.empty()) {
+            helio_support = true;
+            printer_id = name_match_id;
+            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Found preset-name match! printer_id = " << printer_id;
+        }
     }
 
     // Step 2: Token-based matching
@@ -14773,6 +14858,44 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
         }
     }
 
+    // materials[].nozzleIndex is the zero-based nozzle the filament prints from, and
+    // createGcodeV3 rejects any value >= the printer's nozzle count (error 5619). So:
+    //  - a single-nozzle printer always sends 0, even with an AMS. filament_nozzle_map's
+    //    config default is {1}, which Helio would reject on these printers;
+    //  - a multi-nozzle printer forwards the plate's resolved nozzle for each filament,
+    //    unchanged: H2D 0 = left / 1 = right, H2C the nozzle-group ID (0-6). An entry that
+    //    is missing or out of range means the routing is not resolved, and guessing 0
+    //    would send the filament to the wrong nozzle, so stop instead.
+    // The 12 Mar 2026 port hard-coded 0 here because OrcaSlicer had no filament_nozzle_map
+    // until the v2.5.0 sync; the BambuStudio fork has read the plate map since V3 was added.
+    //
+    // The assignment is read from the current slice's nozzle group result first, not from the
+    // plate's stored map: Print::process publishes that result in every map mode, by-object
+    // (sequential) printing included, while the stored map is only written back in the auto
+    // modes. A by-object or manual-mode slice could otherwise leave a stale map that still looks
+    // valid (1 on an H2D) and send a filament to the wrong nozzle. The plate map is the fallback
+    // only when no group result exists.
+    int printer_nozzle_count = 0;
+    {
+        const DynamicPrintConfig& printer_config = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+        const auto* max_nozzle_counts = printer_config.option<ConfigOptionIntsNullable>("extruder_max_nozzle_count");
+        const int extruder_count = std::max(1, wxGetApp().preset_bundle->get_printer_extruder_count());
+        for (int e = 0; e < extruder_count; ++e) {
+            int count = 1;
+            if (max_nozzle_counts && e < (int)max_nozzle_counts->values.size()) {
+                const int v = max_nozzle_counts->values[e];
+                if (v > 1 && v != ConfigOptionIntsNullable::nil_value())
+                    count = v;
+            }
+            printer_nozzle_count += count;
+        }
+    }
+    std::vector<int> nozzle_maps;
+    if (auto group_result = q->get_partplate_list().get_current_fff_print().get_layered_nozzle_group_result())
+        nozzle_maps = group_result->get_nozzle_map();
+    if (nozzle_maps.empty())
+        nozzle_maps = q->get_partplate_list().get_curr_plate()->get_filament_nozzle_maps();
+
     // Build materials vector — one entry per used extruder
     for (size_t i = 0; i < extruders.size(); ++i) {
         int extruder_0based = extruders[i] - 1;
@@ -14780,7 +14903,22 @@ int Plater::priv::update_helio_background_process(std::string& printer_id,
 
         HelioQuery::MaterialInput mat;
         mat.slotIndex = extruder_0based;
-        mat.nozzleIndex = 0; // Default single nozzle; multi-nozzle printers can override later
+        if (printer_nozzle_count <= 1) {
+            mat.nozzleIndex = 0;
+        } else {
+            const bool resolved = extruder_0based >= 0 && extruder_0based < (int)nozzle_maps.size() &&
+                                  nozzle_maps[extruder_0based] >= 0 && nozzle_maps[extruder_0based] < printer_nozzle_count;
+            if (!resolved) {
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << ": no resolved nozzle for filament slot " << extruder_0based
+                                         << " (nozzle map size " << nozzle_maps.size() << ", printer nozzles " << printer_nozzle_count << ")";
+                GUI::MessageDialog msgdialog(nullptr,
+                    _L("Helio could not determine which nozzle each filament uses. Slice the plate again, then try Helio."),
+                    "", wxICON_WARNING | wxOK);
+                msgdialog.ShowModal();
+                return -1;
+            }
+            mat.nozzleIndex = nozzle_maps[extruder_0based];
+        }
         mat.materialId = info.is_supported ? info.material_id : "";
         materials.push_back(mat);
     }
@@ -14940,8 +15078,12 @@ void Plater::priv::on_helio_process()
     std::string helio_api_url = Slic3r::HelioQuery::get_helio_api_url();
     std::string helio_api_key = Slic3r::HelioQuery::get_helio_pat();
 
-    // Check feature flag: multi-material V3 enabled?
-    bool multimaterial_enabled = (wxGetApp().app_config->get("helio_multimaterial_enabled") == "true");
+    // Multi-material (V3) is the only Helio path. It used to sit behind the
+    // "Experimental: Enable multi-material support" setting (helio_multimaterial_enabled),
+    // defaulting to the V2 single-material path; it is now mainstream, so the setting
+    // and its two toggles are gone. update_helio_background_process_v2() and the V2
+    // init() overload are no longer reached and can be removed separately.
+    const bool multimaterial_enabled = true;
 
     std::string printer_id;
     std::string material_id;  // V2 path
@@ -15034,6 +15176,11 @@ void Plater::priv::on_helio_process()
 
 bool Plater::priv::check_helio_mixed_color_sublayer()
 {
+    // Experimental builds let Helio run on mixed-colour-sublayer plates so the
+    // feature can be tested; stable builds keep the block until support is confirmed.
+    if (Slic3r::helio_experimental_features_enabled())
+        return true;
+
     const auto* plate_config = partplate_list.get_curr_plate()->config();
     const auto& print_config = wxGetApp().preset_bundle->prints.get_edited_preset().config;
     const auto* enabled = plate_config->option<ConfigOptionBool>("enable_mixed_color_sublayer");

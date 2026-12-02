@@ -859,47 +859,6 @@ void HelioStatementDialog::create_pat_page()
     content_sizer->Add(button_row, 0, wxALIGN_CENTER, 0);
     content_sizer->Add(0, 0, 0, wxTOP, FromDIP(24));
 
-    // Multi-material feature toggle
-    {
-        wxBoxSizer* mm_row = new wxBoxSizer(wxHORIZONTAL);
-        auto* mm_checkbox = new ::CheckBox(page_pat_panel);
-
-        // Read current setting (default: disabled)
-        bool mm_enabled = (wxGetApp().app_config->get("helio_multimaterial_enabled") == "true");
-        mm_checkbox->SetValue(mm_enabled);
-
-        auto* mm_label = new Label(page_pat_panel, Label::Body_13,
-            _L("Experimental: Enable multi-material support"));
-        mm_label->SetForegroundColour(HELIO_MUTED);
-        mm_label->SetToolTip(_L("When enabled, Helio uses the V3 API with per-slot material mapping for true multi-material prints.\n"
-                                "When disabled, the original V2 single-material API is used."));
-
-        mm_checkbox->Bind(wxEVT_TOGGLEBUTTON, [mm_checkbox](wxCommandEvent& e) {
-            bool enabled = mm_checkbox->GetValue();
-            wxGetApp().app_config->set("helio_multimaterial_enabled", enabled ? "true" : "false");
-            wxGetApp().app_config->save();
-            BOOST_LOG_TRIVIAL(info) << "helio_multimaterial_enabled set to " << (enabled ? "true" : "false");
-            mm_checkbox->Refresh(false);
-            mm_checkbox->Update();
-            e.Skip();
-        });
-
-        // Make label clickable too
-        mm_label->Bind(wxEVT_LEFT_DOWN, [mm_checkbox](wxMouseEvent& e) {
-            bool new_value = !mm_checkbox->GetValue();
-            mm_checkbox->SetValue(new_value);
-            wxGetApp().app_config->set("helio_multimaterial_enabled", new_value ? "true" : "false");
-            wxGetApp().app_config->save();
-            BOOST_LOG_TRIVIAL(info) << "helio_multimaterial_enabled set to " << (new_value ? "true" : "false");
-            mm_checkbox->Refresh(false);
-            mm_checkbox->Update();
-        });
-
-        mm_row->Add(mm_checkbox, 0, wxALIGN_CENTER_VERTICAL, 0);
-        mm_row->Add(mm_label, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(8));
-        content_sizer->Add(mm_row, 0, wxALIGN_CENTER, 0);
-    }
-
     if (Slic3r::helio_experimental_features_enabled()) {
         content_sizer->Add(0, 0, 0, wxTOP, FromDIP(12));
         wxBoxSizer* warping_row = new wxBoxSizer(wxHORIZONTAL);

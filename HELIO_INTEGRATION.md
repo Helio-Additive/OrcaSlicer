@@ -228,6 +228,57 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - Helper structs: `FilamentSupportInfo`, matching functions, dialog classes
 - V2/V3 dispatch: `update_helio_background_process_v2()`, `update_helio_background_process()`
 
+**Printer matching** (both V2 and V3 paths, in order): word-boundary match on
+`printer_model` (`strip_nozzle_suffix()`), then on the preset name with its nozzle suffix
+stripped (`match_printer_by_preset_name_fallback()`), then token matching, then the
+"Unsupported Printer" reference dialog. **The preset-name step is load-bearing — do not
+drop it in favour of `printer_model` alone.** A user preset cloned from another vendor's
+system printer inherits that printer's `printer_model`: a "Signify Titan" preset carries
+"Vzbot 330 AWD". #84 (fixing #83's nozzle-suffix instability) made `printer_model`
+replace the preset name outright, which made every such preset "unsupported" from
+v2.4.0-beta through v2.5.3 although v2.3.2 matched it by name. The nozzle-stripping
+regex alone is what #83 needed; `printer_model` first is kept because it is the stable
+identifier for system presets.
+
+**Material matching** has one name rule, `helio_material_name_matches()`, used by both
+the V2 single-filament matcher and `check_filament_helio_support()` (V3, and V2's
+multi-extruder check); longest supported name wins, then token matching, then the
+reference-material dialog. Anything may precede the material name (a colour, with any
+separator), but the character after it must not be a letter, digit, `-` or `+`, so
+`Bambu PLA-CF` / `Generic PLA+` never fall back silently to the base material. **Keep it
+one function.** Until #203 there were two copies: the space-only rule from the original
+fuzzy matching (BambuStudio `2140a3bb6d`, copied into `check_filament_helio_support()`
+on 7 Jan 2026) and a plain substring rule (`11bbf1753b`, 8 Jan 2026, which loosened only
+the V2 copy). Which one ran depended on the experimental multi-material setting, so
+"Red-Bambu PLA" matched with it off and failed with it on.
+
+**Multi-material (V3) is the only path.** `on_helio_process()` always dispatches to
+`update_helio_background_process()`; the *"Experimental: Enable multi-material support"*
+setting (`helio_multimaterial_enabled`), its checkbox in the Helio activation page and
+its Preferences toggle were removed when V3 became mainstream.
+`update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
+overload are no longer reached and are left for a separate cleanup.
+
+**`materials[].nozzleIndex` comes from the plate's nozzle map.** It is the zero-based
+nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
+`>= printer.number_of_nozzles` with error 5619, with no lower-bound check. So a
+single-nozzle printer (total of `extruder_max_nozzle_count` over the extruders is 1)
+always sends 0, since `filament_nozzle_map`'s config default `{1}` would be rejected;
+a multi-nozzle printer forwards the current slice's assignment unchanged — the print's
+nozzle group result (`get_layered_nozzle_group_result()->get_nozzle_map()`), which is
+published in every map mode including by-object printing, with
+`PartPlate::get_filament_nozzle_maps()` only as the fallback, since that stored map is not
+refreshed in by-object or manual modes and can be stale while still in range —
+(H2D 0 left / 1 right; H2C nozzle-group IDs 0-6, not collapsed to 1), and a missing,
+negative or out-of-range entry stops the run with a "slice again" message rather than
+guessing 0. The original port hard-coded 0 because OrcaSlicer had no
+`filament_nozzle_map` until the v2.5.0 sync.
+
+**Mixed colour sublayer is blocked on stable only.** `check_helio_mixed_color_sublayer()`
+returns early when `helio_experimental_features_enabled()`, so experimental builds can
+run Helio on those plates for testing while stable builds keep the block (and the
+known-limitation note in the release notes) until support is confirmed.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice
@@ -322,17 +373,133 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - New class appended: `HelioCompletionEvent` (wxEvent subclass with thermal preview `path`,
   annotation-free `printable_path`, success, and quality metrics)
 
-#### `src/libslic3r/GCode/GCodeProcessor.cpp` (+18)
-- **In `process_G1()`**: Thermal index and inline warpage parsing blocks extract values from
-  `;helioadditive=` comments. `process_gcode_line()` also backfills the preceding extrusion
-  path from a following standalone Helio comment; omitted fields must not overwrite inline values
-- Sets `m_is_helio_gcode` flag when helio comments found
+#### `src/libslic3r/GCode/GCodeProcessor.cpp` (+175/-0 over 16 hunks — the same against both v2.5.2 and v2.5.3)
+**The size matters because this entry recorded `+18` for a long time**, which reads as "two
+bullets' worth of Helio content in an otherwise upstream file" and invites resolving a conflict
+here from the map instead of from the diff. Re-measure rather than trusting the number — it
+rots at every sync:
 
-#### `src/libslic3r/GCode/GCodeProcessor.hpp` (+4)
-- Added to `GCodeProcessorResult`: `bool is_helio_gcode`
+```bash
+# $SYNCED is the baseline THIS BRANCH HOLDS, derived with Rule 15's recipe -- never a
+# tag typed in by hand, and not simply "whatever version.inc names". version.inc can
+# fail to describe the branch's upstream content in EITHER direction, so do not assume
+# one: a main-mode sync leaves the tree newer than the release it names, a local
+# version bump can name a release whose content has not arrived, and a retag leaves
+# the name resolving to a commit we never took. Rule 15 enumerates all three and says
+# to compare against the upstream COMMIT the branch holds instead. If you cannot
+# establish the baseline, the delta is not measurable and the numbers below are not
+# checkable either -- unverified, not merely approximate.
+git diff --numstat --ignore-cr-at-eol "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp
+git diff "$SYNCED" HEAD -- src/libslic3r/GCode/GCodeProcessor.cpp | grep -c '^@@'
+```
+
+The delta is **purely additive** in both this file and the header as measured here — no
+upstream line is modified or removed. So a deletion in a future measurement is worth stopping
+on, but **do not read it as a baseline error**: it has two causes and they want opposite
+responses.
+
+| a deletion means | what to do |
+|---|---|
+| the baseline is **too new** — it names content the branch has not received (the version-bump and retag cases above) | re-derive `$SYNCED` and measure again; nothing is wrong with the tree, the comparison is just against the wrong commit |
+| a sync **dropped an upstream line** this file should have received | restore it — this is the `missing`-content direction the sync's own guards exist to catch, and it is the dangerous one |
+
+Note those two produce the *same symptom* for opposite reasons, which is why the baseline has
+to be settled first: a too-new baseline renders upstream additions the branch never got as
+deletions, and so does a sync that dropped them. The difference is only whether the content
+was ever ours to have. (A baseline that is too **old**, the `main`-mode case, fails the other
+way — it inflates the *additions* and reads as Helio content.) This is the same asymmetry
+`scripts/helio/upstream_content.sh` is built around: it asks what is `missing` rather than what
+differs, and `first-held` walks *down* rather than rejecting a candidate outright.
+
+So rule out the dropped-line case before concluding the baseline is too new: attributing every
+deletion to the baseline is how a real regression gets dismissed (CodeRabbit, #198).
+
+**Do not borrow that script's answer as `$SYNCED` without reading which form was used.** Its two
+modes make different promises, and only one of them is "the content is there":
+
+| call | predicate | promise |
+|---|---|---|
+| `first-held <ref> strict` | `holds_content` | nothing missing **and** nothing undecidable |
+| `first-held <ref>` (the default) | `base_ok` | only *"nothing definitively missing"* — an undecidable path is **tolerated** (`upstream_content.sh:438-446`) |
+
+The sync uses both: `strict` first, then the permissive form as a fallback
+(`helio-upstream-sync.yml:903` and `:905`). That fallback is correct for its own question — a
+wrong "no" there costs a weekly conflict — but it means the commit it returns may carry content
+nobody proved is present, which is precisely the kind of baseline this entry tells you not to
+measure against. Both forms also only look back a bounded window (`CONTENT_DEPTH`, default 4
+releases, and `MAX_WALK` steps), so neither is a statement about the whole history (Codex, #198).
+
+- **In `process_G1()` (the line-based overload) and `process_G2_G3()`**: thermal index and
+  inline warpage parsing blocks extract values from `;helioadditive=` comments. Both reset
+  `m_thermal_index_mean/min/max` to `-200.0f` and `m_warpage_fields` to `NAN` **first**, so a
+  line without the comment renders grey rather than inheriting the previous move's values.
+  `process_G2_G3()` is the arc path and carries its own copy of the block — a resolution that
+  restores one and drops the other compiles cleanly and silently loses annotation on every
+  **arc** move, which on a curved model is most of the print
+  - **Do not read the function name off `git diff`'s hunk header here.** The `process_G2_G3()`
+    block is the first thing inside that function, so git's funcname heuristic searches
+    backwards and labels the hunk
+    `@@ … void GCodeProcessor::process_VG1(const GCodeReader::GCodeLine& line)` — the
+    *preceding* function, which contains no Helio content at all (verified: `grep -i helio`
+    over its body returns nothing). An earlier revision of this entry named `process_VG1()`
+    for exactly that reason, which would have sent a resolver looking for a block that does
+    not exist while leaving the real arc touchpoint undocumented. Caught by Codex on #198.
+    Confirm the enclosing function with `grep -n '^void GCodeProcessor::process_'` and the
+    line number, not with the hunk header
+- **In `process_gcode_line()`**: a one-line lookahead. After a move command (`G0/G1/G2/G3`)
+  adds a vertex, `m_pending_helio_gcode_id = m_line_id`; on the *next* line a standalone
+  `;helioadditive=` comment backfills every vertex sharing that G-code ID. It is keyed on the
+  **G-code ID, not a saved vector index**, because `calculate_time()` may insert speed vertices
+  while a move is processed, and it skips `Color_change` / `Pause_Print` / `Custom_GCode`
+  vertices, which borrow the following move's ID without belonging to it. Omitted fields must
+  not overwrite inline values
+- **In `process_tags()`**: ` WARPAGE_WDM_P95=` / ` WARPAGE_WHS_P95=` set the two whole-print
+  percentiles on the result
+- **In `store_move_vertex()`**: 12 positional values appended to the `MoveVertex` aggregate —
+  3 thermal index, then `m_warpage_fields[0..8]`. Same hazard as Rule 5: all 12 are floats, so
+  a wrong order compiles and corrupts the visualisation
+- **File-scope helpers**: `parse_warpage_value()` (rejects non-finite and trailing garbage,
+  leaving the previous value intact) and `parse_warpage_fields()` (the `wdm,wdx,wdy,wdz,wr,wtg,wts,whs,wls`
+  key list, whose **order defines the index of every `m_warpage_fields[]` use above**)
+- **Role-time accounting** — Helio's, and easy to mistake for upstream's when resolving, since
+  nothing in it says `helio`: `TimeMachine::reset()` clears `roles_time`,
+  `TimeMachine::calculate_time()` accumulates into it for non-prepare blocks,
+  `get_roles_times()` converts it, and `update_estimated_times_stats()` publishes it as
+  `data.roles_times`
+- Sets `m_is_helio_gcode` at each parse site
+
+**Three `reset()` sites, and this is the hunk that conflicts.** Helio appends to the end of a
+run of scalar resets, which is exactly where upstream appends too, so a conflict here is the
+*normal* outcome of a sync rather than a sign of anything wrong — and the resolution is almost
+always **keep both sides**, since each line resets a member the other side does not know about:
+
+| function | Helio's lines |
+|---|---|
+| `GCodeProcessorResult::reset()` | `is_helio_gcode = false;` and `warpage_wdm_p95 / warpage_whs_p95 = NAN;` |
+| `GCodeProcessor::reset()` | `m_is_helio_gcode = false;` and `m_pending_helio_gcode_id.reset();` |
+| `GCodeProcessor::TimeMachine::reset()` | `roles_time.fill(0.0f);` |
+
+The v2.5.3 sync (#197) is the worked example, and it was the *only* conflict in that sync:
+upstream appended `m_pressure_advance = 0.0f;` to `GCodeProcessor::reset()` where Helio had
+appended its two, both members exist in the merged header, so all three lines were kept.
+Dropping either side leaves a member unreset between slices — which does not fail to compile,
+and shows up as stale annotation or a stale pressure-advance value on the *second* slice of a
+session.
+
+#### `src/libslic3r/GCode/GCodeProcessor.hpp` (+34/-0 over 8 hunks; the old `+4` was stale — re-measure as above)
+- Added to `GCodeProcessorResult`: `bool is_helio_gcode`, `float warpage_wdm_p95`,
+  `float warpage_whs_p95` (both `NAN`-initialised; `whs` is retained for future use — the hull
+  shrinkage view currently uses a fixed 0..1 colour scale)
 - Added to `MoveVertex`: `thermal_index_mean/min/max` floats, then the 9 `warpage_*` floats
-- Added member variables: `m_thermal_index_mean/min/max`, `m_is_helio_gcode`,
-  `std::array<float, 9> m_warpage_fields`
+- Added to `PrintEstimatedStatistics`' per-mode struct: `roles_times`, cleared and
+  `shrink_to_fit()`-ed in its `reset()`
+- Added to `TimeMachine`: `std::array<float, erCount> roles_time`
+- Added member variables: `m_thermal_index_mean/min/max`,
+  `std::array<float, 9> m_warpage_fields`, `m_is_helio_gcode`,
+  `std::optional<unsigned int> m_pending_helio_gcode_id`
+- Added method: `get_roles_times(ETimeMode)`
+- `#include <cmath>` is Helio's and is load-bearing — the `NAN` initialisers above live in this
+  header, so dropping it breaks the build rather than failing quietly
 - `MoveVertex`'s members feed the positional initializers in `LibVGCodeWrapper.cpp` and the
   `store_move_vertex()` aggregate — **adding or reordering a field here means updating both**
 
@@ -1949,7 +2116,7 @@ These are upstream-owned files with Helio modifications — the sync workflow sp
 20. `src/libslic3r/AppConfig.cpp` — Low
 21. `src/libslic3r/PrintBase.hpp` — Low
 22. `src/libslic3r/PrintConfig.cpp` — Low
-23. `src/libslic3r/GCode/GCodeProcessor.cpp` — Medium
+23. `src/libslic3r/GCode/GCodeProcessor.cpp` — **High** (+175 over 16 hunks; its `reset()` hunk conflicts most syncs)
 24. `src/libslic3r/GCode/GCodeProcessor.hpp` — Medium
 25. `src/libvgcode/include/PathVertex.hpp` — Medium
 26. `src/libvgcode/include/Types.hpp` — Low
