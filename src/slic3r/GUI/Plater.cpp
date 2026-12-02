@@ -236,6 +236,7 @@
 #include "Jobs/BoostThreadWorker.hpp"
 #include "BackgroundSlicingProcess.hpp"
 #include "PostProcessor.hpp"
+#include "libslic3r/HelioChannel.hpp"
 #include "../Utils/HelioDragon.hpp"
 #include "HelioReleaseNote.hpp"
 #include "SelectMachine.hpp"
@@ -14358,7 +14359,7 @@ private:
 
 // ===========================================================================
 // V2 PATH: Single material_id, uses HelioMixedFilamentDialog for mixed types
-// Used when helio_multimaterial_enabled feature flag is OFF
+// Legacy single-material path; no longer called (multi-material V3 is the only path)
 // ===========================================================================
 int Plater::priv::update_helio_background_process_v2(std::string& printer_id, std::string& material_id)
 {
@@ -14715,7 +14716,7 @@ int Plater::priv::update_helio_background_process_v2(std::string& printer_id, st
 
 // ===========================================================================
 // V3 PATH: Per-slot materials[], createGcodeV3
-// Used when helio_multimaterial_enabled feature flag is ON
+// The Helio path (multi-material V3)
 // ===========================================================================
 int Plater::priv::update_helio_background_process(std::string& printer_id,
                                                    std::vector<HelioQuery::MaterialInput>& materials,
@@ -15024,8 +15025,12 @@ void Plater::priv::on_helio_process()
     std::string helio_api_url = Slic3r::HelioQuery::get_helio_api_url();
     std::string helio_api_key = Slic3r::HelioQuery::get_helio_pat();
 
-    // Check feature flag: multi-material V3 enabled?
-    bool multimaterial_enabled = (wxGetApp().app_config->get("helio_multimaterial_enabled") == "true");
+    // Multi-material (V3) is the only Helio path. It used to sit behind the
+    // "Experimental: Enable multi-material support" setting (helio_multimaterial_enabled),
+    // defaulting to the V2 single-material path; it is now mainstream, so the setting
+    // and its two toggles are gone. update_helio_background_process_v2() and the V2
+    // init() overload are no longer reached and can be removed separately.
+    const bool multimaterial_enabled = true;
 
     std::string printer_id;
     std::string material_id;  // V2 path
@@ -15118,6 +15123,11 @@ void Plater::priv::on_helio_process()
 
 bool Plater::priv::check_helio_mixed_color_sublayer()
 {
+    // Experimental builds let Helio run on mixed-colour-sublayer plates so the
+    // feature can be tested; stable builds keep the block until support is confirmed.
+    if (Slic3r::helio_experimental_features_enabled())
+        return true;
+
     const auto* plate_config = partplate_list.get_curr_plate()->config();
     const auto& print_config = wxGetApp().preset_bundle->prints.get_edited_preset().config;
     const auto* enabled = plate_config->option<ConfigOptionBool>("enable_mixed_color_sublayer");

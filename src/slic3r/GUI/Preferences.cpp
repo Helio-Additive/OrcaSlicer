@@ -2411,11 +2411,6 @@ void PreferencesDialog::create_items()
         g_sizer->Add(sizer_pat);
     }
 
-    // Multi-material V3 toggle
-    auto item_multimaterial = create_item_checkbox(_L("Enable multi-material (V3) support"),
-        _L("When enabled, Helio uses per-slot material mapping for multi-material plates"), "helio_multimaterial_enabled");
-    g_sizer->Add(item_multimaterial);
-
     if (Slic3r::helio_experimental_features_enabled()) {
         auto item_warping_analysis = create_item_checkbox(_L("Experimental: Enable Residual stress analysis"),
             _L("When enabled, Helio performs residual stress analysis during simulations and optimizations"), "helio_warping_analysis_enabled");

@@ -252,6 +252,18 @@ on 7 Jan 2026) and a plain substring rule (`11bbf1753b`, 8 Jan 2026, which loose
 the V2 copy). Which one ran depended on the experimental multi-material setting, so
 "Red-Bambu PLA" matched with it off and failed with it on.
 
+**Multi-material (V3) is the only path.** `on_helio_process()` always dispatches to
+`update_helio_background_process()`; the *"Experimental: Enable multi-material support"*
+setting (`helio_multimaterial_enabled`), its checkbox in the Helio activation page and
+its Preferences toggle were removed when V3 became mainstream.
+`update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
+overload are no longer reached and are left for a separate cleanup.
+
+**Mixed colour sublayer is blocked on stable only.** `check_helio_mixed_color_sublayer()`
+returns early when `helio_experimental_features_enabled()`, so experimental builds can
+run Helio on those plates for testing while stable builds keep the block (and the
+known-limitation note in the release notes) until support is confirmed.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice

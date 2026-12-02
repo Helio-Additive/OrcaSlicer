@@ -639,9 +639,6 @@ void AppConfig::set_defaults()
     if (get("helio_api_other").empty()) {
         set("helio_api_other", "https://api.helioadditive.com/graphql");
     }
-    if (get("helio_multimaterial_enabled").empty()) {
-        set("helio_multimaterial_enabled", "false");
-    }
     if (get("helio_warping_analysis_enabled").empty()) {
         set("helio_warping_analysis_enabled", "false");
     }
