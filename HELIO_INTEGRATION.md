@@ -543,7 +543,7 @@ fail loudly with the `NOT_BUILT` line above, so this cannot drop silently. Any f
 Helio-only test suite needs the same two hunks.
 
 #### `src/libslic3r/AppConfig.cpp` (+25)
-- **Appended** defaults block in `set_defaults()`: `helio_api_url`, `enable_helio_processing` (defaults to `false`), `helio_api_china`, `helio_api_other`, `helio_multimaterial_enabled`, `helio_warping_analysis_enabled`, `helio_first_time_tutorial`
+- **Appended** defaults block in `set_defaults()`: `helio_api_url`, `enable_helio_processing` (defaults to `false`), `helio_api_china`, `helio_api_other`, `helio_residual_stress_enabled` (defaults to `true`; replaces `helio_warping_analysis_enabled`, which every earlier build wrote as `false` into the shared config, so a changed default on that key would reach fresh installs only), `helio_first_time_tutorial`. `helio_multimaterial_enabled` was removed when V3 became the only path
 
 #### `src/libslic3r/PrintBase.hpp` (+1)
 - Added `bool is_helio { false }` to `SlicingStatus` struct

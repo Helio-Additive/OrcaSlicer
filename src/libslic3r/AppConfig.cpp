@@ -639,8 +639,13 @@ void AppConfig::set_defaults()
     if (get("helio_api_other").empty()) {
         set("helio_api_other", "https://api.helioadditive.com/graphql");
     }
-    if (get("helio_warping_analysis_enabled").empty()) {
-        set("helio_warping_analysis_enabled", "false");
+    // Residual stress analysis (experimental builds only) is on by default. It lives under
+    // a new key because every earlier build, stable included, wrote
+    // helio_warping_analysis_enabled = "false" into this shared config on first run, so
+    // changing that key's default would reach fresh installs only. The old key is no
+    // longer read.
+    if (get("helio_residual_stress_enabled").empty()) {
+        set("helio_residual_stress_enabled", "true");
     }
     if (get("helio_first_time_tutorial").empty()) {
         set("helio_first_time_tutorial", "active");
