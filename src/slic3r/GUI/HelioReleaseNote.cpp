@@ -4625,11 +4625,12 @@ void show_helio_results_when_no_modal(std::function<void()> show)
             return;
         timer->Stop();
         // Leave the timer handler before deleting the timer and before ShowModal() starts
-        // a nested event loop.
+        // a nested event loop. Re-enter the check rather than calling show() directly: a modal
+        // that opened between this tick and the queued call would otherwise host the results.
         wxGetApp().CallAfter([timer, show]() {
             delete timer;
             if (!wxGetApp().is_closing())
-                show();
+                show_helio_results_when_no_modal(show);
         });
     });
     timer->Start(500);
