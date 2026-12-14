@@ -304,6 +304,34 @@ def build(tmp, *, version, retag=False, bump_ahead=False, tag_at_target=False,
         sh("git tag v2.4.0", up)
         commit("2.4.1", {"src/newfile.c": "// genuinely new upstream work\n"})
         sh("git tag v2.4.1", up)
+    elif chain == "sibling":
+        # #158: upstream's real topology. Each release/x.y is cut from main
+        # (rel-x.y here: the fork's own branch is `release`, which a
+        # `release/...` ref would block), so
+        # v2.4.2 and v2.5.0 are SIBLINGS — `--is-ancestor v2.4.2 v2.5.0` is
+        # false and their natural merge base is the old main commit A. The
+        # release-only fix to x.c and main's rewrite of the same line make that
+        # visible: merging against A conflicts on x.c (the 3901-file shape of a
+        # tip-only graft), merging against v2.4.2 applies main's rewrite cleanly.
+        # version.inc is written once on the 2.4 line (see chain="stale") so it
+        # never makes a 2.4.x candidate undecidable; v2.5.0 moves it.
+        commit("2.4.0", {"version.inc": verinc("2.4.2"), "src/core.c": "int main(){}\n",
+                         "src/x.c": "shared\n"})
+        sh("git tag v2.4.0", up)
+        a = git(up, "rev-parse", "HEAD")
+        sh("git checkout -q -b rel-2.4", up)
+        commit("2.4.1", {"src/mid.c": "// fix also cherry-picked to main\n"})
+        v241 = git(up, "rev-parse", "HEAD")
+        sh("git tag v2.4.1", up)
+        commit("2.4.2", {"src/x.c": "release fix\n"})
+        sh("git tag v2.4.2", up)
+        sh("git checkout -q main", up)
+        assert git(up, "rev-parse", "HEAD") == a
+        commit("main work", {"src/mid.c": "// fix also cherry-picked to main\n",
+                             "src/x.c": "main rewrite\n"})
+        commit("2.5.0", {"version.inc": verinc("2.5.0"),
+                         "src/new25.c": "// only on the 2.5 line\n"})
+        sh("git checkout -q -b rel-2.5 && git tag v2.5.0", up)
     else:
         commit("base", {"version.inc": verinc("2.4.1"), "src/core.c": "int main(){}\n"})
         v241 = git(up, "rev-parse", "HEAD")
@@ -415,8 +443,12 @@ def run_graft_and_merge(fork, target, sync_sha):
     pre_merge = git(fork, "rev-parse", "HEAD")
     m = sh("git merge %s --no-edit" % target, fork, check=False)
     status = "clean" if m.returncode == 0 else "conflict"
+    # Mirrors the workflow's "Remove ephemeral graft" step: the tip graft, and
+    # the target graft a cross-family base needs (#158). Either may be absent.
     if gout.get("grafted") == "true":
-        sh("git replace -d %s || true" % gout["graft_commit"], fork, check=False)
+        for c in (gout.get("graft_commit"), gout.get("graft_target")):
+            if c:
+                sh("git replace -d %s || true" % c, fork, check=False)
     noop = None
     if status == "clean":
         noop = git(fork, "rev-parse", "HEAD^{tree}") == git(fork, "rev-parse", pre_merge + "^{tree}")
@@ -1323,6 +1355,72 @@ r.append(scenario(
     expect_graft_warning=["The fallback base", "src/cfg.ini"],
     version="2.4.0", chain="case3_fallback", fork_at="v2.3.9", no_tag=True,
     target_tag="v2.4.1"))
+
+
+# #158: a release-family jump. v2.4.2 is not an ancestor of v2.5.0 (upstream
+# cuts each release branch from main), and the strict-ancestry admission
+# refused both records before content was consulted, so the run merged with no
+# graft at all — #150 and #160, 472 conflicted files each. The base must be
+# v2.4.2 AND the merge must be clean: admitting v2.4.2 but grafting only our
+# tip still leaves merge-base(v2.4.2, v2.5.0) = old main, which conflicts on
+# x.c here (3901 files on the real pair).
+print()
+r.append(scenario(
+    "#158: release-family jump v2.4.2 -> v2.5.0 (sibling release branches) ->"
+    " base is v2.4.2 and the merge applies only upstream's v2.4.2 -> v2.5.0 delta",
+    expect_skip=False, expect_noop=False, expect_base_tag="v2.4.2",
+    expect_file=["src/new25.c", "helio.c"],
+    expect_text=("src/x.c", "main rewrite"),
+    version="2.4.2", chain="sibling", fork_at="v2.4.2", target_tag="v2.5.0"))
+# The asymmetric rule still holds across the jump: admission is not validation.
+# version.inc claims v2.4.2, but the tree never received v2.4.2's x.c fix, so
+# content must reject it and fall to v2.4.1, which the tree does hold.
+r.append(scenario(
+    "#158: release-family jump, version.inc names a v2.4.2 the tree does not"
+    " hold -> content still rejects it, base falls to v2.4.1",
+    expect_skip=False, expect_noop=False, expect_base_tag="v2.4.1",
+    expect_file=["src/new25.c"], expect_text=("src/x.c", "main rewrite"),
+    expect_graft_warning="Records do not match the tree",
+    version="2.4.2", chain="sibling", fork_at="v2.4.1", target_tag="v2.5.0"))
+
+
+def sibling_cross_family_is_fallback_only():
+    """#158: a cross-family candidate must never outrank one on the target's line.
+
+    The tracking tag still sits on an older release line (it sat at v2.3.2-rc2
+    for months), so after #158 it is admissible on EVERY tag-mode run. Here the
+    records self-name the target, which offers target^1 — and the ancestry sort
+    cannot order a sibling-line commit against it, so if both were candidates
+    the stale tag would win on record order and become the base (the ROUND 9
+    bug, reopened). Run through the graft step directly: `check` rightly skips
+    this tree, so `scenario` would never reach the graft.
+    """
+    name = ("#158: records self-name v2.5.0, tag stale on the 2.4 line ->"
+            " base is target^1, the stale cross-family tag is not used")
+    tmp = tempfile.mkdtemp()
+    try:
+        fork, target, sync_sha = build(tmp, version="2.5.0", chain="sibling",
+                                       fork_at="v2.5.0", target_tag="v2.5.0",
+                                       tag_at="v2.4.1")
+        gp, gout, status, noop = run_graft_and_merge(fork, target, sync_sha)
+        want = git(fork, "rev-parse", sync_sha + "^1")
+        got = gout.get("prev_upstream", "")
+        ok = (gp.returncode == 0 and got == want and status == "clean"
+              and noop is True and not gout.get("graft_target"))
+        print(("  PASS  " if ok else "  FAIL  ") + name)
+        print("        rc=%d base==target^1=%s graft_target=%s merge=%s noop=%s"
+              % (gp.returncode, got == want, gout.get("graft_target", ""),
+                 status, noop))
+        if not ok:
+            FAILURES.append(name)
+            print(gp.stdout[-1500:])
+            print(gp.stderr[-1500:])
+        return ok
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+r.append(sibling_cross_family_is_fallback_only())
 
 
 # ---------------------------------------------------------------------------

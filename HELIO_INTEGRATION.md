@@ -1639,16 +1639,19 @@ to **7,876** because the base fell back to `v2.3.2`.
 **The fix (automated in `helio-upstream-sync.yml`).** Before merging, the
 workflow ephemerally grafts the upstream commit our content is based on onto the
 branch tip. For tag-release syncs that commit is derived from `version.inc` (it
-names the synced release) provided it is a **strict** ancestor of the sync target —
-see the rules below for why that qualifier matters; for `main` syncs it comes from
+names the synced release) provided it is older than the sync target and not the
+target itself — see the rules below for why that qualifier matters; for `main` syncs it comes from
 the `upstream-commit:` record on the previous sync commit, falling back to the
 `helio-last-synced-main` tracking tag (`version.inc` would name an older release
 there and must not be used):
 
 ```bash
 git replace --graft <release_tip> $(git rev-parse <release_tip>^@) <prev_upstream_commit>
+# Only when <prev_upstream_commit> is from an older release family (not an ancestor
+# of the target — upstream cuts each release/x.y from main, #158):
+git replace --graft <target_commit> $(git rev-parse <target_commit>^@) <prev_upstream_commit>
 git merge <new_upstream_tag>      # now only the true delta conflicts
-git replace -d <release_tip>      # remove overlay BEFORE any push
+git replace -d <release_tip> [<target_commit>]   # remove overlays BEFORE any push
 ```
 
 `git replace --graft` is a **local-only** overlay (`refs/replace/*`) that is never
@@ -1788,6 +1791,16 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    still decides. Rejecting the candidate outright instead left no graft at all,
    and the merge then ran against the ancient pre-squash ancestor and conflicted,
    turning a run that should quietly do nothing into a weekly conflict issue.
+
+   "Strict ancestor" was too narrow as the *admission* test (#158): upstream cuts
+   each `release/x.y` from `main`, so on a release-family jump (v2.4.2 → v2.5.0)
+   the release we hold is a sibling of the target, not an ancestor. Every candidate
+   was refused before rule 3 ever ran, and the merge had no graft (#150, #160: 472
+   files). In tag mode a non-ancestor is now admitted when a `refs/upstream-tags/`
+   tag points at it, that tag's name sorts below the target's, and it is not a
+   descendant of the target, and only when no ancestor of the target was
+   admitted (a stale tag must not outrank a newer base). Rule 3 still decides; such a base is then grafted
+   under the target too, or the merge base stays an old `main` commit.
 
 3. **Every graft candidate must be content-validated, for its *inherited*
    content — not just its own delta.** Choosing the graft base is **asymmetric**:
