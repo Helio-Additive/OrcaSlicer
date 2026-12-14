@@ -29,6 +29,8 @@ namespace GUI {
 #include "Widgets/SwitchButton.hpp"
 // #include "slic3r/GUI/GCodeRenderer/BaseRenderer.hpp"  // BambuStudio-specific, not in OrcaSlicer
 #include <wx/regex.h>
+#include <wx/modalhook.h>
+#include <wx/timer.h>
 #include <wx/progdlg.h>
 #include <wx/clipbrd.h>
 #include <wx/dcgraph.h>
@@ -4589,6 +4591,49 @@ void ExpandCenterDialog::on_uninstall(const wxMouseEvent& evt)
     }
 
     EndModal(wxID_NO);
+}
+
+namespace {
+// wxModalDialogHook counts every ShowModal() that goes through WX_HOOK_MODAL_DIALOG, which
+// includes native dialogs such as the macOS file pickers. wxDialog::IsModal() does not see
+// those, so a scan of the top-level windows would miss "Save Project as" left open (#196).
+bool helio_modal_dialog_open()
+{
+    return wxModalDialogHook::GetOpenCount() > 0;
+}
+} // namespace
+
+void show_helio_results_when_no_modal(std::function<void()> show)
+{
+    if (!helio_modal_dialog_open()) {
+        show();
+        return;
+    }
+
+    // Defer rather than skip: the captured result must stay reachable even when the
+    // preview download failed or carries no Thermal Index data, where "View Summary"
+    // would be absent or would open an older result.
+    BOOST_LOG_TRIVIAL(info) << "Helio results dialog deferred: another modal dialog is open";
+    auto* timer = new wxTimer();
+    timer->Bind(wxEVT_TIMER, [timer, show](wxTimerEvent&) {
+        if (wxGetApp().is_closing()) {
+            timer->Stop();
+            wxGetApp().CallAfter([timer]() { delete timer; });
+            return;
+        }
+        if (helio_modal_dialog_open())
+            return;
+        timer->Stop();
+        // Leave the timer handler before deleting the timer and before ShowModal() starts
+        // a nested event loop. Re-enter the check rather than calling show() directly: a modal
+        // that opened between this tick and the queued call would otherwise host the results.
+        wxGetApp().CallAfter([timer, show]() {
+            delete timer;
+            if (!wxGetApp().is_closing())
+                show_helio_results_when_no_modal(show);
+        });
+    });
+    timer->Start(500);
 }
 
 }} // namespace Slic3r::GUI
