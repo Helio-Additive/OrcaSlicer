@@ -37,6 +37,16 @@ class DynamicPrintConfig;
 class Http;
 class AppConfig;
 
+// Writes `content` to a new, exclusively created "<path>.part-<random>" beside `path`, then flushes and
+// closes it. Returns that staging path, or an empty string on failure, in which case nothing is left on
+// disk. Each call owns its own staging file, so concurrent saves to one path cannot publish or delete
+// each other's data, and an unrelated file that happens to be named "<path>.part" is never touched.
+std::string helio_write_staging_file(const std::string& path, const std::string& content);
+
+// Replaces `to` with `from` in one step. Unlike Slic3r::rename_file(), it never removes `to` first, so on
+// failure the previous file at `to` is kept intact.
+bool helio_replace_file(const std::string& from, const std::string& to);
+
 // Standalone struct so Plater.hpp can forward-declare it without including this header
 struct HelioMaterialInput {
     std::string materialId;
