@@ -1,6 +1,7 @@
 #ifndef slic3r_GUI_HelioReleaseNote_hpp_
 #define slic3r_GUI_HelioReleaseNote_hpp_
 
+#include <functional>
 #include <limits>
 #include <wx/wx.h>
 #include <wx/intl.h>
@@ -360,10 +361,10 @@ public:
     void report_consent_unstall();
 };
 
-// True when another modal dialog is running. The automatic Helio results dialog must not
-// be opened then: it would start a nested modal loop that can sit behind the open dialog
-// and leave the app unclickable (#196). Pushes a hint to use "View Summary" instead.
-bool skip_helio_results_for_open_modal();
+// Runs `show` (which opens an automatic Helio results dialog) now, or once no other modal
+// dialog is open. Opening it inside another modal starts a nested modal loop that can sit
+// behind the open dialog and leave the app unclickable (#196).
+void show_helio_results_when_no_modal(std::function<void()> show);
 
 }} // namespace Slic3r::GUI
 

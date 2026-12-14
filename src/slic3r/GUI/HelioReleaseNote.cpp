@@ -29,6 +29,8 @@ namespace GUI {
 #include "Widgets/SwitchButton.hpp"
 // #include "slic3r/GUI/GCodeRenderer/BaseRenderer.hpp"  // BambuStudio-specific, not in OrcaSlicer
 #include <wx/regex.h>
+#include <wx/modalhook.h>
+#include <wx/timer.h>
 #include <wx/progdlg.h>
 #include <wx/clipbrd.h>
 #include <wx/dcgraph.h>
@@ -4591,28 +4593,46 @@ void ExpandCenterDialog::on_uninstall(const wxMouseEvent& evt)
     EndModal(wxID_NO);
 }
 
-bool skip_helio_results_for_open_modal()
+namespace {
+// wxModalDialogHook counts every ShowModal() that goes through WX_HOOK_MODAL_DIALOG, which
+// includes native dialogs such as the macOS file pickers. wxDialog::IsModal() does not see
+// those, so a scan of the top-level windows would miss "Save Project as" left open (#196).
+bool helio_modal_dialog_open()
 {
-    bool modal_open = false;
-    for (wxWindowList::compatibility_iterator node = wxTopLevelWindows.GetFirst(); node; node = node->GetNext()) {
-        auto* dialog = dynamic_cast<wxDialog*>(node->GetData());
-        if (dialog && dialog->IsModal() && dialog->IsShown()) {
-            modal_open = true;
-            break;
-        }
-    }
-    if (!modal_open)
-        return false;
+    return wxModalDialogHook::GetOpenCount() > 0;
+}
+} // namespace
 
-    BOOST_LOG_TRIVIAL(info) << "Helio results dialog not opened: another modal dialog is open";
-    // The result is already on the plate; the Thermal Index legend's "View Summary" opens it.
-    if (wxGetApp().plater() && wxGetApp().plater()->get_notification_manager()) {
-        wxGetApp().plater()->get_notification_manager()->push_notification(
-            NotificationType::CustomNotification,
-            NotificationManager::NotificationLevel::HintNotificationLevel,
-            into_u8(_L("Helio results are ready. Click \"View Summary\" in the Thermal Index legend to see them.")));
+void show_helio_results_when_no_modal(std::function<void()> show)
+{
+    if (!helio_modal_dialog_open()) {
+        show();
+        return;
     }
-    return true;
+
+    // Defer rather than skip: the captured result must stay reachable even when the
+    // preview download failed or carries no Thermal Index data, where "View Summary"
+    // would be absent or would open an older result.
+    BOOST_LOG_TRIVIAL(info) << "Helio results dialog deferred: another modal dialog is open";
+    auto* timer = new wxTimer();
+    timer->Bind(wxEVT_TIMER, [timer, show](wxTimerEvent&) {
+        if (wxGetApp().is_closing()) {
+            timer->Stop();
+            wxGetApp().CallAfter([timer]() { delete timer; });
+            return;
+        }
+        if (helio_modal_dialog_open())
+            return;
+        timer->Stop();
+        // Leave the timer handler before deleting the timer and before ShowModal() starts
+        // a nested event loop.
+        wxGetApp().CallAfter([timer, show]() {
+            delete timer;
+            if (!wxGetApp().is_closing())
+                show();
+        });
+    });
+    timer->Start(500);
 }
 
 }} // namespace Slic3r::GUI

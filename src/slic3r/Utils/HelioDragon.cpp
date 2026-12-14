@@ -2385,10 +2385,14 @@ void HelioBackgroundProcess::create_simulation_step(HelioQuery::CreateGCodeResul
                                                                     notification_manager, rating_data);
 
                             GUI::wxGetApp().plater()->CallAfter([cancel_requested = m_cancel_requested, sim_result, original_time_seconds, roles_times]() {
-                                if (cancel_requested->load() || GUI::skip_helio_results_for_open_modal())
+                                if (cancel_requested->load())
                                     return;
-                                GUI::HelioSimulationResultsDialog results_dlg(nullptr, sim_result, original_time_seconds, roles_times);
-                                results_dlg.ShowModal();
+                                GUI::show_helio_results_when_no_modal([cancel_requested, sim_result, original_time_seconds, roles_times]() {
+                                    if (cancel_requested->load())
+                                        return;
+                                    GUI::HelioSimulationResultsDialog results_dlg(nullptr, sim_result, original_time_seconds, roles_times);
+                                    results_dlg.ShowModal();
+                                });
                             });
                             break;
                         }
