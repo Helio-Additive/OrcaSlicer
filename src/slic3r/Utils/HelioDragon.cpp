@@ -30,6 +30,7 @@ namespace fs = boost::filesystem;
 #include "libslic3r/PrintBase.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/LocalesUtils.hpp"
+#include "libslic3r/format.hpp"
 #include "libslic3r/Utils.hpp"
 #include <boost/log/trivial.hpp>
 #include "../GUI/PartPlate.hpp"
@@ -41,8 +42,55 @@ namespace fs = boost::filesystem;
 #include "wx/app.h"
 #include "cstdio"
 #include <thread>
+#include <random>
+#include <sstream>
+#include <wx/log.h>
+#ifdef _WIN32
+#include <wx/msw/wrapwin.h>
+#include <boost/nowide/convert.hpp>
+#endif
 
 namespace Slic3r {
+
+std::string helio_write_staging_file(const std::string& path, const std::string& content)
+{
+    std::random_device rng;
+    for (int attempt = 0; attempt < 16; ++attempt) {
+        std::ostringstream name;
+        name << path << ".part-" << std::hex << rng() << rng();
+        const std::string staging = name.str();
+        const wxString    staging_wx = wxString::FromUTF8(staging);
+
+        wxLogNull no_log; // a taken name is retried below, not reported
+        wxFile    file;
+        // overwrite == false creates with O_EXCL, so an existing file is never opened or truncated.
+        if (!file.Create(staging_wx, false)) {
+            if (wxFileExists(staging_wx))
+                continue;
+            return {};
+        }
+        // None of these throws. Flush() reports a failed writeback, and Close() runs even when it fails.
+        const bool written = file.Write(content.data(), content.size()) == content.size();
+        const bool flushed = written && file.Flush();
+        const bool closed  = file.Close();
+        if (written && flushed && closed)
+            return staging;
+        wxRemoveFile(staging_wx);
+        return {};
+    }
+    return {};
+}
+
+bool helio_replace_file(const std::string& from, const std::string& to)
+{
+#ifdef _WIN32
+    return ::MoveFileExW(boost::nowide::widen(from).c_str(), boost::nowide::widen(to).c_str(),
+                         MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+#else
+    // rename(2) replaces the target atomically and leaves it untouched on failure.
+    return boost::nowide::rename(from.c_str(), to.c_str()) == 0;
+#endif
+}
 
 std::map<std::pair<std::string, bool>, std::vector<HelioQuery::PrintPriorityOption>> HelioQuery::global_print_priority_cache;
 
@@ -2663,7 +2711,7 @@ void HelioBackgroundProcess::save_downloaded_gcodes_and_load_preview(
     std::string tmp_path, std::unique_ptr<GUI::NotificationManager>& notification_manager,
     HelioQuery::RatingData rating_data)
 {
-    auto download = [this](const std::string& url, const std::string& destination, const char* variant) {
+    auto download = [this](const std::string& url, const std::string& destination, const char* variant, std::string& staging) {
         unsigned response_status = 0;
         std::string downloaded_gcode;
         std::string response_error;
@@ -2712,38 +2760,42 @@ void HelioBackgroundProcess::save_downloaded_gcodes_and_load_preview(
         if (!response_error.empty() || was_canceled())
             return response_error.empty() ? std::string("Download canceled") : response_error;
 
-        // Write to the ".part" file only. The caller renames it into place once every file of the pair has
+        // Write to a staging file only. The caller renames it into place once every file of the pair has
         // downloaded, so a failed or canceled run never leaves a new printable beside an old preview.
-        wxFile     file(wxString::FromUTF8(destination + ".part"), wxFile::write);
-        const bool written = file.IsOpened() && file.Write(downloaded_gcode.data(), downloaded_gcode.size()) == downloaded_gcode.size();
-        const bool flushed = written && file.Flush();
-        const bool closed  = file.IsOpened() && file.Close();
-        if (!(written && flushed && closed))
-            return (boost::format("Could not save %1% GCode to %2%") % variant % destination).str();
+        staging = helio_write_staging_file(destination, downloaded_gcode);
+        if (staging.empty())
+            return format(_u8L("Could not save the G-code file to %1%"), destination);
         return std::string();
     };
 
     // Simulation passes no printable URL: its printable is the input G-code itself, which must not be touched.
-    const bool               has_printable = !printable_download_url.empty();
-    std::vector<std::string> destinations;
-    if (has_printable)
-        destinations.push_back(printable_gcode_path);
-    destinations.push_back(preview_gcode_path);
-
+    std::string printable_staging;
+    std::string preview_staging;
     std::string response_error;
-    if (has_printable)
-        response_error = download(printable_download_url, printable_gcode_path, "printable");
+    if (!printable_download_url.empty())
+        response_error = download(printable_download_url, printable_gcode_path, "printable", printable_staging);
     if (response_error.empty())
-        response_error = download(preview_download_url, preview_gcode_path, "thermal preview");
+        response_error = download(preview_download_url, preview_gcode_path, "thermal preview", preview_staging);
 
     if (response_error.empty() && !was_canceled()) {
-        // ponytail: two renames are not atomic as a pair; a failure between them still splits the pair.
-        for (const std::string& destination : destinations)
-            if (response_error.empty() && rename_file(destination + ".part", destination))
-                response_error = "Could not save GCode to " + destination;
+        // Known limit: the two renames are not atomic as a pair, so a failure between them still splits it.
+        // Each rename on its own keeps the previous file when it fails.
+        // A renamed staging file is cleared so the cleanup below never touches its old name again.
+        auto publish = [&response_error](std::string& staging, const std::string& destination) {
+            if (!response_error.empty() || staging.empty())
+                return;
+            if (helio_replace_file(staging, destination))
+                staging.clear();
+            else
+                response_error = format(_u8L("Could not save the G-code file to %1%"), destination);
+        };
+        publish(printable_staging, printable_gcode_path);
+        publish(preview_staging, preview_gcode_path);
     }
-    for (const std::string& destination : destinations)
-        boost::nowide::remove((destination + ".part").c_str());
+    // Only the staging files this run created and did not publish.
+    for (const std::string* staging : {&printable_staging, &preview_staging})
+        if (!staging->empty())
+            boost::nowide::remove(staging->c_str());
 
     if (response_error.empty() && !was_canceled()) {
         Slic3r::PrintBase::SlicingStatus status(100, _u8L("Helio: GCode downloaded successfully"));

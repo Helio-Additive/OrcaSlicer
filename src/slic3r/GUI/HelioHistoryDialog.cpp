@@ -4,6 +4,7 @@
 
 #include "libslic3r/Utils.hpp"
 #include "slic3r/Utils/Http.hpp"
+#include "slic3r/Utils/HelioDragon.hpp"
 #include <boost/log/trivial.hpp>
 #include "GUI.hpp"
 #include "GUI_App.hpp"
@@ -819,42 +820,31 @@ void HelioHistoryDialog::on_download_gcode(const std::string& gcode_url, const s
     if (download_success && !downloaded_content.empty()) {
         // Save the downloaded content to file
         try {
-            // Write "<path>.part" and rename it into place only when every byte is on disk. A failed save then
-            // leaves no partial G-code (it would print and stop midway) and keeps any file already at the path.
-            const std::string part_path = save_path + ".part";
-            wxFile file(wxString::FromUTF8(part_path), wxFile::write);
-            if (!file.IsOpened()) {
+            // Write a staging file beside the target and rename it into place only when every byte is on disk.
+            // A failed save then leaves no partial G-code (it would print and stop midway) and keeps any file
+            // already at the path. The staging file is unique to this save, so an unrelated "<path>.part" or a
+            // concurrent save to the same path is never touched.
+            const std::string staging = helio_write_staging_file(save_path, downloaded_content);
+            const bool        renamed = !staging.empty() && helio_replace_file(staging, save_path);
+
+            if (renamed) {
                 wxMessageBox(
-                    wxString::Format(_L("Failed to open file for writing:\n%s"), wxString(save_path)),
+                    wxString::Format(_L("GCode file downloaded successfully!\n\nSaved to: %s"), wxString(save_path)),
+                    _L("Download Complete"),
+                    wxOK | wxICON_INFORMATION);
+
+                BOOST_LOG_TRIVIAL(info) << "GCode file saved successfully: " << save_path;
+            } else {
+                if (!staging.empty())
+                    wxRemoveFile(wxString::FromUTF8(staging));
+                wxMessageBox(
+                    wxString::Format(_L("Failed to save the GCode file.\n\nCheck the available disk space and try again.\n\n%s"),
+                                     wxString(save_path)),
                     _L("Download Error"),
                     wxOK | wxICON_ERROR);
-                BOOST_LOG_TRIVIAL(error) << "Failed to open file for writing: " << part_path;
-            } else {
-                // None of these throws, so the try/catch does not cover them. Flush() reports a failed
-                // writeback, and Close() runs even when Flush() fails, so the descriptor is always released.
-                const bool written = file.Write(downloaded_content.data(), downloaded_content.size()) == downloaded_content.size();
-                const bool flushed = file.Flush();
-                const bool closed  = file.Close();
-                const bool renamed = written && flushed && closed && !rename_file(part_path, save_path);
 
-                if (renamed) {
-                    wxMessageBox(
-                        wxString::Format(_L("GCode file downloaded successfully!\n\nSaved to: %s"), wxString(save_path)),
-                        _L("Download Complete"),
-                        wxOK | wxICON_INFORMATION);
-
-                    BOOST_LOG_TRIVIAL(info) << "GCode file saved successfully: " << save_path;
-                } else {
-                    wxRemoveFile(wxString::FromUTF8(part_path));
-                    wxMessageBox(
-                        wxString::Format(_L("Failed to save the GCode file.\n\nCheck the available disk space and try again.\n\n%s"),
-                                         wxString(save_path)),
-                        _L("Download Error"),
-                        wxOK | wxICON_ERROR);
-
-                    BOOST_LOG_TRIVIAL(error) << "Could not save GCode file to " << save_path << " (write ok: " << written
-                                             << ", flush ok: " << flushed << ", close ok: " << closed << ")";
-                }
+                BOOST_LOG_TRIVIAL(error) << "Could not save GCode file to " << save_path
+                                         << (staging.empty() ? " (staging file not written)" : " (rename failed)");
             }
         } catch (const std::exception& e) {
             wxMessageBox(
