@@ -157,7 +157,7 @@ keep the list short and the hunks small.
 | File | Helio hunks |
 |-|-|
 | `.github/workflows/build_all.yml` | `ready-to-build` label gate on the four build jobs (Rule 14); data-only `paths:` entries (`resources/**`, `localization/**`) added to the `pull_request` filter in PR #113 |
-| `.github/workflows/build_orca.yml` | `ENABLE_SIGNING` gate on the two macOS signing steps (`Sign app and notary`, `Create DMG without notary`) |
+| `.github/workflows/build_orca.yml` | `ENABLE_SIGNING` gate on the two macOS signing steps (`Sign app and notary`, `Create DMG without notary`); `orca-test-repo` pinned to a SHA in *Run external slicer regression tests* (#133) |
 
 **`Free disk space` is not a Helio hunk, and must not become one again.** Before
 v2.5.0, upstream's line kept `Xcode_15.4.app` *by name*. On `macos-15`, which has no
@@ -183,7 +183,12 @@ Helio widens the condition on **two** steps:
 - `Create DMG without notary` — must be the **exact negation** of the above, or a
   signed Helio build also gets an unsigned DMG written over the top of it.
 
-Keep those two conditions in lockstep. `CLAUDE.md` has always referred to
+Keep those two conditions in lockstep.
+
+A third hunk (#133): *Run external slicer regression tests* fetches `orca-test-repo` at a
+fixed SHA instead of cloning its default branch, which tracks upstream `main`. Keep the pin
+at every sync (upstream's line is still the unpinned clone), and move the SHA only on purpose,
+after a green run against it. `CLAUDE.md` has always referred to
 "macOS signing/notarization gated by `ENABLE_SIGNING`", but the file was absent from
 this map, so the v2.5.0 resolution had to rediscover it from `git diff`. That is the
 drift Rule 15 warns about: **the map is a faster first look, not the qualifier — git
@@ -427,9 +432,9 @@ modes make different promises, and only one of them is "the content is there":
 | `first-held <ref> strict` | `holds_content` | nothing missing **and** nothing undecidable |
 | `first-held <ref>` (the default) | `base_ok` | only *"nothing definitively missing"* — an undecidable path is **tolerated** (`upstream_content.sh:438-446`) |
 
-The sync uses both: `strict` first, then the permissive form as a fallback
-(`helio-upstream-sync.yml:903` and `:905`). That fallback is correct for its own question — a
-wrong "no" there costs a weekly conflict — but it means the commit it returns may carry content
+The sync uses both: `strict` first, then the permissive form — but since #155 a base found only
+by the permissive form stops the sync rather than being grafted. The `check` step still takes a
+*baseline name* from the permissive form, so the commit it returns may carry content
 nobody proved is present, which is precisely the kind of baseline this entry tells you not to
 measure against. Both forms also only look back a bounded window (`CONTENT_DEPTH`, default 4
 releases, and `MAX_WALK` steps), so neither is a statement about the whole history (Codex, #198).
@@ -1945,7 +1950,7 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    | question | caller | `unknown` means |
    | --- | --- | --- |
    | is the sync already done? | `holds`, in `check` | **not** done — do not skip |
-   | is this safe as a merge base? | `base-ok`, in `graft` | tolerated — but only as a last resort |
+   | is this safe as a merge base? | `base-ok`, in `graft` | tolerated by `base-ok`, but a base that needs it stops the sync (#155) |
 
    Guessing *yes* on the first skips a release silently. Guessing *no* on the
    second leaves no graft, and the merge then runs against the ancient
@@ -1995,15 +2000,18 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    Within the walk, releases are ordered by **ancestry** (`git describe` on
    each successive parent), not by tag date — tags sharing a timestamp sort
    arbitrarily, and a base one release too new is the very thing being
-   rejected.
+   rejected. `describe` prefers an annotated tag, so when it names a
+   prerelease the walk still stops there if a stable `v*` tag points at the
+   same commit (#172).
 
    A candidate that fails is not simply dropped: the run walks down to the newest
    commit whose content *is* present and grafts that, warning loudly and naming
-   the files that were never applied. The walk prefers a provably-held base and
-   falls back to a merely base-ok one only when the strict walk exhausts
-   `MAX_WALK` — the fallback then carries undecidable paths by construction, so
-   the run emits the same warning naming them that the base-ok candidate case
-   emits. Rejecting outright leaves no graft, and the merge then runs against
+   the files that were never applied. The walk takes only a provably-held base.
+   If the strict walk exhausts `MAX_WALK` and only a merely base-ok base is left
+   (it carries undecidable paths by construction), or a base-ok candidate has no
+   provably-held base below it, the run **stops** (#155): no graft, no merge, and
+   an `upstream-sync` issue lists the undecidable paths for a person to check.
+   Rejecting outright leaves no graft, and the merge then runs against
    the ancient pre-squash ancestor and conflicts — the weekly treadmill rule 2
    already had to undo once.
 
