@@ -117,7 +117,7 @@ def git(repo, *args):
 
 def build(tmp, *, version, retag=False, bump_ahead=False, tag_at_target=False,
           new_release=False, no_tag=False, fork_at=None, tag_at=None,
-          chain=None, target_tag=None):
+          chain=None, target_tag=None, bootstrap_tag=True):
     """Fork repo whose profile tree holds v2.4.2 via a SQUASHED commit.
 
     `chain` selects an alternative upstream shape for the round-5 findings. Both
@@ -237,8 +237,8 @@ def build(tmp, *, version, retag=False, bump_ahead=False, tag_at_target=False,
         # stale at v2.3.2. Evaluating the stale tag first sends its case-2
         # walk-down to v2.3.0 and the verification merge conflicts on content
         # already on the branch; evaluating the strictly newer target^1 first
-        # accepts it (undecidable tolerated, nothing newer left to try) and
-        # the merge is the designed clean no-op.
+        # picks it (nothing newer left to try). It carries the undecidable cfg
+        # path, so since #155 the run stops on it instead of merging.
         commit("2.3.0", {"version.inc": verinc("2.4.2"),
                          "src/core.c": "int main(){}\n", "src/cfg.ini": cfg("")})
         sh("git tag v2.3.0", up)
@@ -283,7 +283,7 @@ def build(tmp, *, version, retag=False, bump_ahead=False, tag_at_target=False,
         # Round 9: same case-3 entry, but the rewrite ladder (see
         # prefer_newer) makes the strict walk below v2.4.0 exhaust MAX_WALK,
         # so the permissive fallback is the only base left — and it carries
-        # the undecidable cfg path, which the run must now say out loud.
+        # the undecidable cfg path, so the run must stop (#155).
         commit("2.3.0", {"version.inc": verinc("2.4.0"),
                          "src/core.c": "int main(){}\n", "src/cfg.ini": cfg("")})
         sh("git tag v2.3.0", up)
@@ -384,6 +384,14 @@ def build(tmp, *, version, retag=False, bump_ahead=False, tag_at_target=False,
         commit("2.4.3", files)
         sh("git tag v2.4.3", up)
 
+    if bootstrap_tag:
+        # The check step's bootstrap baseline. Upstream carries it, so in
+        # production it resolves; a fixture without it reaches a path production
+        # cannot, and since #173 an unresolvable baseline aborts the check step.
+        # Parentless on purpose: the check step only resolves it, and keeping it
+        # off the release history leaves every base_below walk here unchanged.
+        sh("git tag v2.3.2-rc2 $(git commit-tree -m bootstrap $(git mktree </dev/null))", up)
+
     install_content_script(fork)
     # refs/upstream-tags/ as well as refs/tags/, because that is what the real
     # workflow's fetch step leaves behind and the step bodies under test
@@ -441,6 +449,9 @@ def run_graft_and_merge(fork, target, sync_sha):
     p = sh(GRAFT, fork, env, check=False)
     gout = dict(l.split("=", 1) for l in open(outfile).read().splitlines() if "=" in l)
     pre_merge = git(fork, "rev-parse", "HEAD")
+    if gout.get("undecidable") == "true":
+        # #155: the step stopped the run; on Actions nothing after it merges.
+        return p, gout, "stopped", None
     m = sh("git merge %s --no-edit" % target, fork, check=False)
     status = "clean" if m.returncode == 0 else "conflict"
     # Mirrors the workflow's "Remove ephemeral graft" step: the tip graft, and
@@ -457,7 +468,8 @@ def run_graft_and_merge(fork, target, sync_sha):
 
 def scenario(name, expect_skip, expect_noop, expect_file=None,
              no_silent_drop=False, expect_text=None, expect_file_extra=None,
-             expect_graft_warning=None, expect_base_tag=None, **kw):
+             expect_graft_warning=None, expect_base_tag=None, expect_stop=None,
+             **kw):
     """no_silent_drop: pass if the merge conflicts (safe — a human resolves it)
     OR completes cleanly with every expected file present. Fail only on the
     dangerous combination: a clean merge that quietly omits upstream content."""
@@ -478,6 +490,29 @@ def scenario(name, expect_skip, expect_noop, expect_file=None,
         noop = None
         if not skip:
             gp, gout, status, noop = run_graft_and_merge(fork, target, sync_sha)
+            if expect_stop:
+                # #155: the only base left carries undecidable paths, so the run
+                # must stop before grafting or merging, naming base and paths.
+                stop_tag, stop_paths = expect_stop
+                want_base = git(fork, "rev-list", "-n1", stop_tag)
+                listed = os.path.join(fork, "sync-undecidable.txt")
+                listed = open(listed).read().split() if os.path.exists(listed) else []
+                replaced = git(fork, "for-each-ref", "refs/replace/")
+                checks = {
+                    "graft step failed": gp.returncode != 0,
+                    "no merge": status == "stopped",
+                    "base==" + stop_tag: gout.get("undecidable_base") == want_base,
+                    "no graft": gout.get("grafted") is None and not replaced,
+                    "paths listed": all(x in listed for x in stop_paths),
+                }
+                ok = ok_steps and all(checks.values())
+                print(("  PASS  " if ok else "  FAIL  ") + name)
+                print("        " + " | ".join(results + ["%s=%s" % kv for kv in checks.items()]))
+                if not ok:
+                    FAILURES.append(name + " / did not stop on undecidable base")
+                    print(gp.stdout[-1500:])
+                    print(gp.stderr[-1500:])
+                return ok
             # A nonzero graft step is a FAILED RUN on Actions: the job stops and
             # never reaches the merge. Ignoring it here let an aborted graft be
             # followed by an ungrafted merge whose conflict was then scored as
@@ -1335,11 +1370,15 @@ r.append(scenario(
 # validates; and case 3's walk-down was permissive-only, silently grafting a
 # base with undecidable paths even when a provably-held one existed below it.
 print()
+# Since #155 an undecidable base stops the run, so the newer target^1 winning
+# now shows as the stop naming v2.4.1 — not the stale tag's walk-down (v2.3.0),
+# whose verification merge would conflict on content already on the branch.
 r.append(scenario(
-    "ROUND 9: records self-name the target, tag stale at v2.3.2 -> the newer"
-    " target^1 candidate must win and the verification merge must be the"
-    " designed no-op, not a conflict",
-    expect_skip=False, expect_noop=True, expect_base_tag="v2.4.1",
+    "ROUND 9 / #155: records self-name the target, tag stale at v2.3.2 -> the"
+    " newer target^1 candidate must win; it is undecidable, so the run stops"
+    " naming it instead of merging",
+    expect_skip=False, expect_noop=None,
+    expect_stop=("v2.4.1", ["src/cfg.ini"]),
     version="2.4.2", chain="prefer_newer", fork_at="v2.4.2", tag_at="v2.3.2"))
 r.append(scenario(
     "ROUND 9: case-3 walk-down prefers a provably-held base (v2.4.0) over a"
@@ -1348,13 +1387,36 @@ r.append(scenario(
     version="2.4.3", chain="case3_strict", fork_at="v2.4.2", no_tag=True,
     target_tag="v2.4.4", no_silent_drop=True))
 r.append(scenario(
-    "ROUND 9: case-3 falls back to an undecidable base only after the strict"
-    " walk fails, and then the run names the undecidable paths",
-    expect_skip=False, expect_noop=False, expect_base_tag="v2.3.9",
-    expect_file=["src/mid.c", "src/newfile.c"],
-    expect_graft_warning=["The fallback base", "src/cfg.ini"],
+    "ROUND 9 / #155: case-3 strict walk fails and only an undecidable base"
+    " (v2.3.9) is left -> the run stops and lists its paths, no merge",
+    expect_skip=False, expect_noop=None,
+    expect_stop=("v2.3.9", ["src/cfg.ini"]),
     version="2.4.0", chain="case3_fallback", fork_at="v2.3.9", no_tag=True,
     target_tag="v2.4.1"))
+
+
+def undecidable_issue_step_gated():
+    """#155: the issue step must run only after the graft step stopped the run.
+
+    Nothing else here executes github-script, so pin its gate and position: it
+    needs `failure()` (the run is already failed) and must sit before the merge.
+    """
+    label = "#155: undecidable-base issue step is gated on failure() and precedes the merge"
+    steps = yaml.safe_load(open(WF))["jobs"]["sync"]["steps"]
+    names = [s.get("name") for s in steps]
+    rep = "Report undecidable merge base"
+    ok = (rep in names and "Attempt merge" in names
+          and names.index("Establish correct merge base (ephemeral graft)")
+              < names.index(rep) < names.index("Attempt merge")
+          and steps[names.index(rep)].get("if")
+              == "failure() && steps.graft.outputs.undecidable == 'true'")
+    print(("  PASS  " if ok else "  FAIL  ") + label)
+    if not ok:
+        FAILURES.append(label)
+    return ok
+
+
+r.append(undecidable_issue_step_gated())
 
 
 # #158: a release-family jump. v2.4.2 is not an ancestor of v2.5.0 (upstream
@@ -2092,6 +2154,90 @@ def no_false_skip_from_divergent_version_inc():
 
 
 r.append(no_false_skip_from_divergent_version_inc())
+
+
+def base_below_stable_shares_prerelease_commit():
+    """#172: a stable tag on the same commit as a prerelease is still a release.
+
+    `git describe` prefers an annotated tag over a lightweight one, so on
+    c2 = v2.0 (lightweight) + v2.0-beta1 (annotated) it names the prerelease and
+    the walk used to step past c2 to c1 — one release too old. Both separators,
+    the reverse asymmetry, and a prerelease-only commit (which must still be
+    walked past) are pinned.
+    """
+    print("\n#172: base_below and a stable + prerelease tag on one commit\n")
+    cases = [
+        # (label, tags on c2 as (name, annotated), want c2?)
+        ("annotated v2.0-beta1 + lightweight v2.0 -> base is that commit",
+         [("v2.0-beta1", True), ("v2.0", False)], True),
+        ("annotated v2.0_beta1 + lightweight v2.0 -> base is that commit",
+         [("v2.0_beta1", True), ("v2.0", False)], True),
+        ("annotated v2.0 + lightweight v2.0-beta1 -> base is that commit",
+         [("v2.0-beta1", False), ("v2.0", True)], True),
+        ("only an annotated prerelease -> the walk still advances to v1.9",
+         [("v2.0-beta1", True)], False),
+    ]
+    oks = []
+    for label, tags, want_c2 in cases:
+        label = "#172: " + label
+        tmp = tempfile.mkdtemp()
+        try:
+            repo = os.path.join(tmp, "r")
+            os.makedirs(repo)
+            sh("git init -q", repo)
+            install_content_script(repo)
+            shas = {}
+            for name, tagset in (("c1", [("v1.9", False)]), ("c2", tags),
+                                 ("c3", [("v2.1", False)])):
+                sh("git commit -q --allow-empty -m %s" % name, repo)
+                shas[name] = git(repo, "rev-parse", "HEAD")
+                for tag, annotated in tagset:
+                    sh("git tag %s %s" % ("-a -m x" if annotated else "", tag), repo)
+            got = content(repo, "base-below", "v2.1", "1").stdout.strip()
+            want = shas["c2"] if want_c2 else shas["c1"]
+            ok = got == want
+            print(("  PASS  " if ok else "  FAIL  ") + label)
+            print("        got=%s want=%s (c1=%s c2=%s)" % (got[:8], want[:8],
+                  shas["c1"][:8], shas["c2"][:8]))
+            if not ok:
+                FAILURES.append(label)
+            oks.append(ok)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return all(oks)
+
+
+r.append(base_below_stable_shares_prerelease_commit())
+
+
+def unresolvable_baseline_aborts():
+    """#173: a baseline name that resolves nowhere must stop the check step.
+
+    A bare `git rev-parse` echoes its argument on failure, so the fallback
+    turned an unresolvable name into the literal "<name>^{commit}" and the
+    "Unable to resolve baseline" error could never fire; the run went on. Same
+    shape as the "hardest" no-tag scenarios, minus the bootstrap tag upstream
+    really carries.
+    """
+    label = "#173: unresolvable baseline (no bootstrap tag) -> check step fails loudly"
+    tmp = tempfile.mkdtemp()
+    try:
+        fork, target, sync_sha = build(tmp, version="2.4.2", retag=True,
+                                       no_tag=True, bootstrap_tag=False)
+        p2, out = run_check(fork, target, sync_sha)
+        msg = "Unable to resolve baseline (v2.3.2-rc2)" in p2.stdout
+        ok = p2.returncode != 0 and msg and out.get("skip") != "true"
+        print(("  PASS  " if ok else "  FAIL  ") + label)
+        print("        rc=%d error-printed=%s skip=%s" % (p2.returncode, msg, out.get("skip")))
+        if not ok:
+            print(p2.stdout[-700:])
+            FAILURES.append(label)
+        return ok
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+r.append(unresolvable_baseline_aborts())
 
 
 print("\n%d/%d passed" % (sum(r), len(r)))

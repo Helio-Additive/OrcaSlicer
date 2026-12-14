@@ -415,24 +415,16 @@ jobs:
           # after the same gap was fixed for SYNC_REF: the name came from the
           # namespace and the resolution did not.
           #
-          # `-q --verify` on the NAMESPACE PROBE ONLY, and that asymmetry is
-          # deliberate. A bare `git rev-parse` prints its argument to stdout on
-          # failure, so an unguarded probe would concatenate the unresolved
-          # name with the fallback's sha. `-q --verify` prints nothing.
-          #
-          # The fallback stays a bare `rev-parse`, preserving this line's
-          # existing behaviour exactly: on a name that resolves nowhere it
-          # echoes the name, so BASELINE_COMMIT is non-empty and the `-z` error
-          # below does not fire. That is a latent defect — the error path it
-          # guards is unreachable — but it is PRE-EXISTING and load-bearing:
-          # two "no tracking tag" scenarios in test_sync_noop_guards.py reach
-          # here with an unresolvable bootstrap baseline and must proceed to
-          # the merge, and making the check fire aborts them. Fixing it means
-          # deciding what an unresolvable baseline should do, which is a
-          # separate change with its own analysis — filed rather than folded
-          # into this PR.
+          # `-q --verify` on BOTH lookups. A bare `git rev-parse` prints its
+          # argument to stdout on failure, so an unguarded probe would
+          # concatenate the unresolved name with the fallback's sha, and an
+          # unguarded fallback turned an unresolvable name into the literal
+          # "<name>^{commit}" — which made the `-z` error below unreachable
+          # (#173). An unresolvable baseline now aborts the run, as that error
+          # always said it would. The bootstrap v2.3.2-rc2 exists upstream, so
+          # production resolves it; test fixtures carry it for the same reason.
           BASELINE_COMMIT=$(git rev-parse -q --verify "refs/upstream-tags/$LAST_SYNCED^{commit}" 2>/dev/null \
-            || git rev-parse "$LAST_SYNCED^{commit}" 2>/dev/null || true)
+            || git rev-parse -q --verify "$LAST_SYNCED^{commit}" 2>/dev/null || true)
           if [ -z "$BASELINE_COMMIT" ]; then
             echo "Error: Unable to resolve baseline ($LAST_SYNCED) to a commit."
             exit 1
@@ -619,6 +611,20 @@ jobs:
         run: |
           set -euo pipefail
           TIP=$(git rev-parse HEAD)
+
+          # The only bases left would carry undecidable paths: ones where the
+          # merge could keep Helio's value over upstream's with no conflict
+          # (#155). Stop rather than merge. Runs before any `git replace`, so
+          # nothing is grafted; the next step opens an issue listing the paths.
+          stop_undecidable() {
+            "$CONTENT" unknown "$1" > "$GITHUB_WORKSPACE/sync-undecidable.txt" 2>/dev/null || true
+            {
+              echo "undecidable=true"
+              echo "undecidable_base=$1"
+            } >> "$GITHUB_OUTPUT"
+            echo "::error title=Sync stopped: undecidable paths in the merge base::$2 The only usable merge base, \`$1\`, has paths whose upstream content cannot be decided from this tree: $(head -5 "$GITHUB_WORKSPACE/sync-undecidable.txt" | tr '\n' ' '). Merging on it could drop upstream changes to them without a conflict, so this run does not merge. A person must check these paths."
+            exit 1
+          }
 
           # Determine PREV_UPSTREAM = the upstream commit our branch content is
           # based on.
@@ -922,7 +928,8 @@ jobs:
             #    moved it since, the merge sees theirs == base, keeps ours, and
             #    nobody is told. Prefer an older base where the path is still
             #    in motion, so the merge either applies upstream's change or
-            #    conflicts — either way it is visible.
+            #    conflicts — either way it is visible. With no such base, the
+            #    run stops (#155) instead of grafting the undecidable one.
             if [ -z "$PREV" ]; then
               for idx in "${!CANDS[@]}"; do
                 c="${CANDS[$idx]}"; d="${CDESC[$idx]}"
@@ -934,9 +941,7 @@ jobs:
                     echo "::notice title=Using an older merge base::$d names \`$c\`, but whether this tree holds upstream's version of ${undecided:-some paths} cannot be decided from content. Using \`$clean\` instead — the newest release below it whose content is provably present — so those paths are still presented by the merge instead of being resolved in Helio's favour in silence. This costs conflict volume; grafting \`$c\` would cost upstream changes without saying so."
                     break
                   fi
-                  PREV="$c"
-                  echo "::warning title=Merge base accepted with undecidable paths::$d names \`$c\` and nothing is definitively missing, but ${undecided:-some paths} cannot be decided from content, and no provably-held base was found within $MAX_WALK steps below it. Using it anyway, because leaving no graft conflicts against the pre-squash ancestor on every run — but if upstream changed those paths at or below \`$c\`, this merge keeps Helio's value without raising a conflict. Check them by hand."
-                  break
+                  stop_undecidable "$c" "$d names \`$c\`; nothing is definitively missing, and no provably-held base was found within $MAX_WALK steps below it."
                 fi
               done
             fi
@@ -947,11 +952,10 @@ jobs:
             #    "src/mid.c was never applied" is.
             #
             #    The walk mirrors case 2's preference: a provably-held base
-            #    first, and only on failure the permissive one — which then by
+            #    first. If only the permissive walk finds one, that base by
             #    construction carries undecidable paths, the shape that keeps
-            #    Helio's value without a conflict, so it gets the same warning
-            #    naming them that case 2 emits. The permissive walk alone used
-            #    to be silent about exactly that.
+            #    Helio's value without a conflict, so the run stops as in
+            #    case 2 (#155).
             if [ -z "$PREV" ]; then
               for idx in "${!CANDS[@]}"; do
                 c="${CANDS[$idx]}"; d="${CDESC[$idx]}"
@@ -960,8 +964,7 @@ jobs:
                 if [ -z "$held" ]; then
                   held=$("$CONTENT" first-held "$("$CONTENT" base-below "$c" 1)" || true)
                   if [ -n "$held" ]; then
-                    undecided=$("$CONTENT" unknown "$held" 2>/dev/null | head -5 | tr '\n' ' ' || true)
-                    echo "::warning title=Merge base accepted with undecidable paths::The fallback base \`$held\` has nothing definitively missing, but whether this tree holds upstream's version of ${undecided:-some paths} cannot be decided from content, and no provably-held base was found within $MAX_WALK steps. If upstream changed those paths at or below \`$held\`, this merge keeps Helio's value without raising a conflict. Check them by hand."
+                    stop_undecidable "$held" "$d names \`$c\`, but this tree does not hold its content (never applied: ${rejected:-see log}). The fallback below it has nothing definitively missing, and no provably-held base was found within $MAX_WALK steps."
                   fi
                 fi
                 if [ -n "$held" ]; then
@@ -1003,6 +1006,80 @@ jobs:
             echo "grafted=false" >> "$GITHUB_OUTPUT"
             echo "No graft applied (no newer shared upstream ancestor found; using default merge-base)."
           fi
+
+      # #155: the graft step stopped the run because the only usable merge base
+      # carries undecidable paths. Put them in front of a person the way merge
+      # conflicts are: one open `upstream-sync` issue per target, refreshed by
+      # each run that stops on it. The run stays failed.
+      - name: Report undecidable merge base
+        if: failure() && steps.graft.outputs.undecidable == 'true'
+        uses: actions/github-script@v7
+        env:
+          SYNC_LABEL: ${{ steps.target.outputs.sync_label }}
+          SYNC_SHA: ${{ steps.target.outputs.sync_sha }}
+          TARGET_BRANCH: ${{ steps.branch.outputs.target }}
+          BASE: ${{ steps.graft.outputs.undecidable_base }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { SYNC_LABEL: label, SYNC_SHA: sha, TARGET_BRANCH: target, BASE: base } = process.env;
+            let paths = '';
+            try {
+              paths = fs.readFileSync(`${process.env.GITHUB_WORKSPACE}/sync-undecidable.txt`, 'utf8').trim();
+            } catch (e) {
+              console.warn('Could not read sync-undecidable.txt:', e.message);
+            }
+            const lines = paths ? paths.split('\n') : [];
+            const MAX = 200;
+            const block = lines.length > MAX
+              ? lines.slice(0, MAX).join('\n') + `\n... and ${lines.length - MAX} more (${lines.length} total)`
+              : (paths || '(list unavailable; see the graft step log)');
+            const body = [
+              `## Upstream sync stopped: ${label}`,
+              '',
+              `The sync of upstream \`${label}\` (\`${sha}\`) into \`${target}\` did **not** merge.`,
+              `The only usable merge base, \`${base}\`, has paths where this tree's content cannot be`,
+              'compared with upstream\'s (Helio and upstream edited the same region). Merging on that base',
+              'could keep Helio\'s version of these paths and drop upstream changes **without a conflict**.',
+              '',
+              '### Paths to check',
+              '```',
+              block,
+              '```',
+              '',
+              '### What to do',
+              `For each path, compare upstream (\`git diff ${base} ${sha} -- <path>\`) with this branch`,
+              `(\`git diff ${base} origin/${target} -- <path>\`) and confirm no upstream change is lost.`,
+              'Then do the sync by hand, as for a merge-conflict issue (HELIO_INTEGRATION.md), and paste',
+              'this line into the sync PR description so later runs know it is done:',
+              '',
+              '```',
+              `<!-- helio-sync-target: ${sha} -->`,
+              '```',
+              '',
+              'Until then every scheduled run stops here and refreshes this issue (#155).',
+            ].join('\n').slice(0, 65000);
+            const title = `Upstream sync stopped: ${label} (undecidable paths)`;
+            const existing = (await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'upstream-sync',
+              per_page: 100,
+            })).data.find(i => i.title === title && !i.pull_request);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: existing.number, body,
+              });
+              console.log(`Refreshed existing issue #${existing.number}`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, labels: ['upstream-sync', 'claude-work'], body,
+              });
+              console.log(`Created issue #${created.data.number}`);
+            }
 
       - name: Attempt merge
         if: steps.check.outputs.skip != 'true'
