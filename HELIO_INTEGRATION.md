@@ -644,6 +644,15 @@ Helio-only test suite needs the same two hunks.
 #### `src/slic3r/GUI/Widgets/SwitchButton.hpp` (+96)
 - **Appended** declarations for `CustomToggleButton`, `ExpandButtonHolder`, `wxEXPAND_LEFT_DOWN` event
 
+#### `localization/i18n/list.txt` (+3) and `localization/i18n/OrcaSlicer.pot` (generated) — #108
+- `list.txt` names the sources `scripts/run_gettext.sh` passes to `xgettext`. A file not on it
+  contributes nothing to the `.pot`, so its `_L` / `_u8L` strings stay English in every locale.
+- Helio adds three lines after `src/slic3r/GUI/ReleaseNote.hpp`: `HelioReleaseNote.cpp`,
+  `HelioHistoryDialog.cpp`, `src/slic3r/Utils/HelioDragon.cpp`. Keep them at every sync, and
+  add any new Helio source that uses `_L` / `_u8L`.
+- `OrcaSlicer.pot` is generated. On a conflict, take upstream's `list.txt`, re-add the three
+  lines, and run `./scripts/run_gettext.sh --full` — do not hand-merge the `.pot`.
+
 ## Conflict Resolution Rules
 
 ### Rule 1: Helio-Only Files
