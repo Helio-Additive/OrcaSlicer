@@ -30,6 +30,7 @@ namespace fs = boost::filesystem;
 #include "libslic3r/PrintBase.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/LocalesUtils.hpp"
+#include "libslic3r/Utils.hpp"
 #include <boost/log/trivial.hpp>
 #include "../GUI/PartPlate.hpp"
 #include "../GUI/GUI_App.hpp"
@@ -2711,18 +2712,38 @@ void HelioBackgroundProcess::save_downloaded_gcodes_and_load_preview(
         if (!response_error.empty() || was_canceled())
             return response_error.empty() ? std::string("Download canceled") : response_error;
 
-        wxFile file(wxString::FromUTF8(destination), wxFile::write);
-        if (!file.IsOpened() || file.Write(downloaded_gcode.data(), downloaded_gcode.size()) != downloaded_gcode.size())
+        // Write to the ".part" file only. The caller renames it into place once every file of the pair has
+        // downloaded, so a failed or canceled run never leaves a new printable beside an old preview.
+        wxFile     file(wxString::FromUTF8(destination + ".part"), wxFile::write);
+        const bool written = file.IsOpened() && file.Write(downloaded_gcode.data(), downloaded_gcode.size()) == downloaded_gcode.size();
+        const bool flushed = written && file.Flush();
+        const bool closed  = file.IsOpened() && file.Close();
+        if (!(written && flushed && closed))
             return (boost::format("Could not save %1% GCode to %2%") % variant % destination).str();
-        file.Close();
         return std::string();
     };
 
+    // Simulation passes no printable URL: its printable is the input G-code itself, which must not be touched.
+    const bool               has_printable = !printable_download_url.empty();
+    std::vector<std::string> destinations;
+    if (has_printable)
+        destinations.push_back(printable_gcode_path);
+    destinations.push_back(preview_gcode_path);
+
     std::string response_error;
-    if (!printable_download_url.empty())
+    if (has_printable)
         response_error = download(printable_download_url, printable_gcode_path, "printable");
     if (response_error.empty())
         response_error = download(preview_download_url, preview_gcode_path, "thermal preview");
+
+    if (response_error.empty() && !was_canceled()) {
+        // ponytail: two renames are not atomic as a pair; a failure between them still splits the pair.
+        for (const std::string& destination : destinations)
+            if (response_error.empty() && rename_file(destination + ".part", destination))
+                response_error = "Could not save GCode to " + destination;
+    }
+    for (const std::string& destination : destinations)
+        boost::nowide::remove((destination + ".part").c_str());
 
     if (response_error.empty() && !was_canceled()) {
         Slic3r::PrintBase::SlicingStatus status(100, _u8L("Helio: GCode downloaded successfully"));
