@@ -125,6 +125,7 @@ _blob_to() {
 # (#158; confirmed when the v2.5.1 sync exploded the same way in #160). A false
 # `missing` is still the dangerous direction and will decide real outcomes as
 # soon as the graft does consult content -- it is just not that bug's cause.
+# (The graft now admits such cross-family candidates, so it does consult it.)
 # `git merge-file` places upstream's hunk by its position in the BASE, not by
 # where that content ended up in ours. When Helio has edited next to upstream's
 # insertion anchor the merge misaligns and inserts the block a SECOND time,

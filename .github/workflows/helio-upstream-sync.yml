@@ -605,6 +605,7 @@ jobs:
         id: graft
         env:
           SYNC_SHA: ${{ steps.target.outputs.sync_sha }}
+          SYNC_LABEL: ${{ steps.target.outputs.sync_label }}
           TRACKING_TAG: ${{ steps.target.outputs.tracking_tag }}
           # Set HERE, not only in upstream_content.sh. The script's
           # `MAX_WALK="${MAX_WALK:-6}"` initialises the variable in the script's
@@ -717,6 +718,60 @@ jobs:
           # below anything it quotes.
           SYNC_MODE=tag
           if [ "$TRACKING_TAG" = "helio-last-synced-main" ]; then SYNC_MODE=main; fi
+
+          # ADMISSION: may this commit be offered as a candidate at all? It is
+          # NOT validation — every admitted candidate is still content-checked
+          # below, and that check is what decides. Admission only keeps out
+          # candidates that could never be a sound base.
+          #
+          # Ancestry of the target used to be the whole test, and it is false
+          # across a release-family boundary (#158): upstream cuts each
+          # release/x.y from main, so v2.4.2 is not an ancestor of v2.5.0 and
+          # both of our records were refused before content was ever consulted.
+          # The run then merged with no graft — #150 and #160, 472 conflicted
+          # files each.
+          #
+          # So a non-ancestor is admitted in tag mode when it is a real upstream
+          # release OLDER than the target: a tag in refs/upstream-tags/ points
+          # at it (provenance — a fork commit or fork `v*` tag never qualifies,
+          # the job ancestry used to do implicitly, #170) and its name sorts
+          # below the target's (never too new). A descendant of the target is
+          # refused whatever its name says. Main mode stays ancestry-only: its
+          # candidates are main commits, where ancestry is the right test.
+          # `sort -V` ranks `v2.5.0-rc1` above `v2.5.0`, which can only refuse
+          # a candidate — the too-old direction, never the too-new one.
+          #
+          # Cross-family candidates are a FALLBACK, used only when no ancestor
+          # of the target was admitted. The ordering below sorts by ancestry,
+          # and a sibling-line commit is incomparable with everything on the
+          # target's line, so mixing them would let a stale record (the tag
+          # still at v2.3.2-rc2) outrank a newer valid base — the ROUND 9 bug.
+          XCANDS=()
+          XDESC=()
+          cross_family() {
+            [ "$SYNC_MODE" = "tag" ] || return 1
+            git merge-base --is-ancestor "$SYNC_SHA" "$1" && return 1
+            local t
+            for t in $(git for-each-ref --points-at "$1" \
+                         --format='%(refname:strip=2)' 'refs/upstream-tags/'); do
+              case "$t" in v*) ;; *) continue ;; esac
+              [ "$t" != "$SYNC_LABEL" ] || continue
+              if [ "$(printf '%s\n%s\n' "$t" "$SYNC_LABEL" | sort -V | head -1)" = "$t" ]; then
+                return 0
+              fi
+            done
+            return 1
+          }
+          offer() {
+            if git merge-base --is-ancestor "$1" "$SYNC_SHA"; then
+              CANDS+=("$1"); CDESC+=("$2")
+            elif cross_family "$1"; then
+              XCANDS+=("$1"); XDESC+=("$2")
+            else
+              return 1
+            fi
+          }
+
           # --grep is a CANDIDATE FILTER, not the answer. It is satisfied when both
           # patterns appear anywhere in a message, including non-adjacently, so
           # taking the newest match and parsing only that one lets a single
@@ -759,11 +814,9 @@ jobs:
               continue
             fi
             if [ "$v" = "$SYNC_SHA" ]; then SELF_NAMED=true; continue; fi
-            git merge-base --is-ancestor "$v" "$SYNC_SHA" || continue
             case " $REC_SEEN " in *" $v "*) continue ;; esac
+            offer "$v" "the upstream-commit: record ($SYNC_MODE mode) on ${cand:0:12}" || continue
             REC_SEEN="$REC_SEEN $v"
-            CANDS+=("$v")
-            CDESC+=("the upstream-commit: record ($SYNC_MODE mode) on ${cand:0:12}")
           done
 
           if [ "$TRACKING_TAG" = "helio-last-synced" ]; then
@@ -773,8 +826,7 @@ jobs:
                 if git rev-parse -q --verify "refs/tags/$cand^{commit}" >/dev/null 2>&1; then
                   c=$(git rev-parse "refs/tags/$cand^{commit}")
                   if [ "$c" = "$SYNC_SHA" ]; then SELF_NAMED=true; continue; fi
-                  if git merge-base --is-ancestor "$c" "$SYNC_SHA"; then
-                    CANDS+=("$c"); CDESC+=("version.inc ($cand)")
+                  if offer "$c" "version.inc ($cand)"; then
                     break
                   fi
                 fi
@@ -785,8 +837,8 @@ jobs:
             c=$(git rev-parse "$TRACKING_TAG^{commit}")
             if [ "$c" = "$SYNC_SHA" ]; then
               SELF_NAMED=true
-            elif git merge-base --is-ancestor "$c" "$SYNC_SHA"; then
-              CANDS+=("$c"); CDESC+=("the tracking tag ($TRACKING_TAG)")
+            else
+              offer "$c" "the tracking tag ($TRACKING_TAG)" || true
             fi
           fi
 
@@ -800,6 +852,10 @@ jobs:
             if [ -n "$p" ]; then
               CANDS+=("$p"); CDESC+=("the sync target's first parent")
             fi
+          fi
+
+          if [ "${#CANDS[@]}" -eq 0 ] && [ "${#XCANDS[@]}" -gt 0 ]; then
+            CANDS=("${XCANDS[@]}"); CDESC=("${XDESC[@]}")
           fi
 
           if [ "${#CANDS[@]}" -gt 0 ]; then
@@ -920,12 +976,29 @@ jobs:
 
           # Graft only when PREV is a real, newer common ancestor that git does
           # not already know about (i.e. history was flattened by a squash).
+          GRAFTED=false
           if [ -n "$PREV" ] && ! git merge-base --is-ancestor "$PREV" "$TIP"; then
             git replace --graft "$TIP" $(git rev-parse "$TIP^@") "$PREV"
-            echo "grafted=true" >> "$GITHUB_OUTPUT"
             echo "graft_commit=$TIP" >> "$GITHUB_OUTPUT"
-            echo "prev_upstream=$PREV" >> "$GITHUB_OUTPUT"
+            GRAFTED=true
             echo "Grafted $PREV onto $TIP — merge-base corrected to the last synced upstream commit."
+          fi
+          # A base from an older release family is not an ancestor of the target
+          # (#158), so grafting our tip alone still leaves merge-base(PREV,
+          # target): an old main commit. Measured on v2.4.2 -> v2.5.0: 3901
+          # conflicted files that way, 22 with the target grafted too. Grafting
+          # PREV under the target makes the merge base exactly PREV, so the
+          # merge applies upstream's PREV -> target delta. Keyed on PREV, not on
+          # a candidate, so a walked-down base is covered as well.
+          if [ -n "$PREV" ] && ! git merge-base --is-ancestor "$PREV" "$SYNC_SHA"; then
+            git replace --graft "$SYNC_SHA" $(git rev-parse "$SYNC_SHA^@") "$PREV"
+            echo "graft_target=$SYNC_SHA" >> "$GITHUB_OUTPUT"
+            GRAFTED=true
+            echo "Grafted $PREV onto the sync target $SYNC_SHA too — it is from an older release family, not an ancestor of the target."
+          fi
+          if [ "$GRAFTED" = "true" ]; then
+            echo "grafted=true" >> "$GITHUB_OUTPUT"
+            echo "prev_upstream=$PREV" >> "$GITHUB_OUTPUT"
           else
             echo "grafted=false" >> "$GITHUB_OUTPUT"
             echo "No graft applied (no newer shared upstream ancestor found; using default merge-base)."
@@ -1015,7 +1088,12 @@ jobs:
       # merge outcome; a conflicted merge is aborted later in the push step.
       - name: Remove ephemeral graft
         if: always() && steps.graft.outputs.grafted == 'true'
-        run: git replace -d "${{ steps.graft.outputs.graft_commit }}" || true
+        env:
+          GRAFT_COMMIT: ${{ steps.graft.outputs.graft_commit }}
+          GRAFT_TARGET: ${{ steps.graft.outputs.graft_target }}
+        run: |
+          # Either may be empty; unquoted on purpose so an empty one drops out.
+          for c in $GRAFT_COMMIT $GRAFT_TARGET; do git replace -d "$c" || true; done
 
       # Last line of defence against proposing a sync that changes nothing (#110,
       # which opened #107 re-proposing v2.4.2 three and a half hours after #96
@@ -1242,6 +1320,7 @@ jobs:
           HELIO_REPORT: ${{ steps.helio_changes.outputs.report }}
           GRAFTED: ${{ steps.graft.outputs.grafted }}
           GRAFT_COMMIT: ${{ steps.graft.outputs.graft_commit }}
+          GRAFT_TARGET: ${{ steps.graft.outputs.graft_target }}
           PREV_UPSTREAM: ${{ steps.graft.outputs.prev_upstream }}
           BRANCH_PUSHED: ${{ steps.push_branch.outputs.pushed }}
           PUSH_SKIP_REASON: ${{ steps.push_branch.outputs.skip_reason }}
@@ -1259,6 +1338,10 @@ jobs:
             const helioReport = process.env.HELIO_REPORT;
             const grafted = process.env.GRAFTED === 'true';
             const graftCommit = process.env.GRAFT_COMMIT || '';
+            // Set when the base is from an older release family (#158): the
+            // target is grafted too, or the merge base falls back to old main.
+            const graftTarget = process.env.GRAFT_TARGET || '';
+            const grafts = [graftCommit, graftTarget].filter(Boolean);
             const prevUpstream = process.env.PREV_UPSTREAM || '';
 
             if (!branch || !syncLabel) {
@@ -1283,9 +1366,10 @@ jobs:
                   '2. Re-establish the correct merge base (matches CI — without this the',
                   '   merge conflicts on far more files), then merge:',
                   '   ```bash',
-                  `   git replace --graft ${graftCommit} $(git rev-parse ${graftCommit}^@) ${prevUpstream}`,
+                  ...grafts.map(c =>
+                    `   git replace --graft ${c} $(git rev-parse ${c}^@) ${prevUpstream}`),
                   `   git merge ${syncSha}`,
-                  `   # ...resolve conflicts, then: git replace -d ${graftCommit}`,
+                  `   # ...resolve conflicts, then: git replace -d ${grafts.join(' ')}`,
                   '   ```',
                 ]
               : [
