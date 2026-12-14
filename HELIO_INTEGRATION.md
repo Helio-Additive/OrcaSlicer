@@ -209,11 +209,10 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 
 **Method declarations added to `Plater::priv`** (after `on_slicing_began()`):
 - `on_helio_processing_complete()`, `on_helio_processing_start()`, `on_helio_input_dlg()`
-- `on_helio_process()`, `on_action_helio_processing()`
-- `update_helio_background_process_v2()`, `update_helio_background_process()`
+- `on_helio_process()`, `update_helio_background_process()`
 
 **Event bindings** (in `priv::priv()` constructor, after `EVT_ADD_CUSTOM_FILAMENT`):
-- `EVT_HELIO_PROCESSING_COMPLETED`, `EVT_HELIO_PROCESSING_STARTED`, `EVT_HELIO_INPUT_DLG`, `EVT_GLTOOLBAR_ACTION_HELIO`
+- `EVT_HELIO_PROCESSING_COMPLETED`, `EVT_HELIO_PROCESSING_STARTED`, `EVT_HELIO_INPUT_DLG`
 
 **Interleaved modifications to `restart_background_process()`**:
 - Two insertion points: auto-stop running helio + clear helio result before reslice
@@ -226,9 +225,9 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - Replaces/relocates `on_export_began()` and `on_export_finished()`
 - All Helio handler implementations: `on_helio_processing_complete()`, `on_helio_processing_start()`, `on_helio_input_dlg()`, `on_helio_process()`
 - Helper structs: `FilamentSupportInfo`, matching functions, dialog classes
-- V2/V3 dispatch: `update_helio_background_process_v2()`, `update_helio_background_process()`
+- Dispatch: `update_helio_background_process()` (multi-material V3, the only path)
 
-**Printer matching** (both V2 and V3 paths, in order): word-boundary match on
+**Printer matching** (in order): word-boundary match on
 `printer_model` (`strip_nozzle_suffix()`), then on the preset name with its nozzle suffix
 stripped (`match_printer_by_preset_name_fallback()`), then token matching, then the
 "Unsupported Printer" reference dialog. **The preset-name step is load-bearing — do not
@@ -256,8 +255,14 @@ the V2 copy). Which one ran depended on the experimental multi-material setting,
 `update_helio_background_process()`; the *"Experimental: Enable multi-material support"*
 setting (`helio_multimaterial_enabled`), its checkbox in the Helio activation page and
 its Preferences toggle were removed when V3 became mainstream.
-`update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
-overload are no longer reached and are left for a separate cleanup.
+The V2 single-material path was then deleted (#207): `update_helio_background_process_v2()`,
+`HelioMixedFilamentDialog`, the V2 `HelioBackgroundProcess::init()` overload, `filament_id`
+and `use_v3`, and `HelioQuery::create_gcode()` (createGcodeV2). So was a second dead entry
+point, `on_action_helio_processing()`, bound to `EVT_GLTOOLBAR_ACTION_HELIO` but never
+fired, together with the four `Plater` helpers only it used
+(`get_helio_{material,printer}_id_for_the_current_selection()`,
+`get_{material,printer}_id_from_name()`), which held yet another, exact-match, copy of
+the matching rules. That removal also returned `GLToolbar.cpp`/`.hpp` to upstream.
 
 **`materials[].nozzleIndex` comes from the plate's nozzle map.** It is the zero-based
 nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
@@ -619,11 +624,8 @@ Helio-only test suite needs the same two hunks.
   If the black-plate-preview symptom ever returns, the thing to check is whether the
   Helio completion path marks the toolbar image dirty — not to reinstate `force`.
 
-#### `src/slic3r/GUI/GLToolbar.cpp` (+1)
-- Added `wxDEFINE_EVENT(EVT_GLTOOLBAR_ACTION_HELIO, SimpleEvent)`
-
-#### `src/slic3r/GUI/GLToolbar.hpp` (+1)
-- Added `wxDECLARE_EVENT(EVT_GLTOOLBAR_ACTION_HELIO, SimpleEvent)`
+#### `src/slic3r/GUI/GLToolbar.cpp` / `.hpp` — no longer touchpoints
+- Byte-identical to upstream since #207 removed the unused `EVT_GLTOOLBAR_ACTION_HELIO` event.
 
 #### `src/slic3r/GUI/Selection.cpp` (+3/-1)
 - Shutdown guard: wrapped `handle_sidebar_focus_event` call in `is_closing()` + null checks.
@@ -2123,6 +2125,4 @@ These are upstream-owned files with Helio modifications — the sync workflow sp
 27. `src/libvgcode/src/ViewerImpl.cpp` — Medium
 28. `src/libvgcode/src/ViewerImpl.hpp` — Low
 29. `src/slic3r/GUI/GLCanvas3D.cpp` — Low
-30. `src/slic3r/GUI/GLToolbar.cpp` — Low
-31. `src/slic3r/GUI/GLToolbar.hpp` — Low
-32. `src/slic3r/GUI/Selection.cpp` — Low
+30. `src/slic3r/GUI/Selection.cpp` — Low
