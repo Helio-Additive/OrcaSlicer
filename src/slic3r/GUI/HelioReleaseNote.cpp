@@ -6,6 +6,7 @@
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/Thread.hpp"
 #include "libslic3r/ExtrusionEntity.hpp"
+#include "libslic3r/Layer.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "GUI.hpp"
@@ -2497,9 +2498,25 @@ void HelioInputDialog::update_action(int action)
                 Fit();
             }
 
-            /*force use Slicer default when preset has layer height < 0.2*/
-            auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
-            auto layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
+            /*force use Slicer default when the current plate uses a layer height < 0.2*/
+            // Use the layers the current plate was really sliced with, so object overrides,
+            // height range modifiers and variable layer height count. The first layer
+            // (initial_layer_print_height) is skipped. With precise_z_height the last 5 layers
+            // are skipped too, because the slicer shrinks them to fit the object height.
+            // Fall back to the global preset when the plate has no sliced objects.
+            double layer_height = std::numeric_limits<double>::max();
+            for (const PrintObject* object : wxGetApp().plater()->get_partplate_list().get_current_fff_print().objects()) {
+                if (!object->is_step_done(posSlice))
+                    continue;
+                const size_t layer_count = object->layers().size();
+                const size_t last = object->config().precise_z_height.value ? (layer_count > 5 ? layer_count - 5 : 0) : layer_count;
+                for (size_t i = 1; i < last; ++i)
+                    layer_height = std::min(layer_height, object->layers()[i]->height);
+            }
+            if (layer_height == std::numeric_limits<double>::max()) {
+                auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
+                layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
+            }
             if (layer_height < 0.2) {
                 only_advanced_settings = true;
                 use_advanced_settings = true;
