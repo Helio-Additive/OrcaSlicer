@@ -16,7 +16,7 @@ This is the Helio-Additive fork of OrcaSlicer. For Helio integration details, co
 
 **Then check whether upstream has already fixed it.** Rule 15's cost argument is about front-running a fix upstream has written, so look at a release newer than our baseline before patching: `git show refs/tags/<newer-release>:<file>`. The `macos-14` label is already `macos-15` upstream in v2.5.0 and v2.5.1 — it needs no patch here, it arrives with the sync (PR #151).
 
-**Rule 15 in `HELIO_INTEGRATION.md` has the exact command and, importantly, when the obvious baseline is wrong** — `version.inc` names a *tagged* release, so after a `main`-mode sync or a local version bump it is older than the content the branch holds, and comparing against it makes inherited upstream changes look Helio-owned. If you cannot establish the baseline confidently, treat ownership as unresolved and ask. The touchpoint map is a faster first look but is hand-maintained and drifts in both directions; git settles it.
+**Rule 15 in `HELIO_INTEGRATION.md` has the exact command and, importantly, when the obvious baseline is wrong** — `version.inc` names a *tagged* release, so it can fail to describe the content the branch holds in **either** direction: a `main`-mode sync leaves the tree newer than the release it names, a local version bump (such as cutting an `-expNN` build) can name a release whose content has not arrived, and a retag leaves the name resolving to a commit we never took. Comparing against a wrong baseline makes inherited upstream changes look Helio-owned, so compare against the upstream **commit** the branch holds, as Rule 15 says. If you cannot establish the baseline confidently, treat ownership as unresolved and ask. The touchpoint map is a faster first look but is hand-maintained and drifts in both directions; git settles it.
 
 This applies to a failing test, a broken build, or a red check that is blocking a Helio PR. "It is breaking our CI" is the reasoning that produced PR #116 — a patch to `src/libslic3r/Print.hpp`, a file with zero Helio changes, for a defect upstream had already fixed. It was closed, not merged. Confirm our diff did not cause it, record it as an issue (#115 is the worked example), then rebuild or wait for the sync. Do not patch it, do not quarantine the test, and do not file it upstream on Helio's behalf.
 
@@ -783,6 +783,8 @@ workflow on unchanged would fail every profile PR immediately. Pinning the valid
 matching release, or scoping validation to changed vendors, has to be decided first.
 
 ## Git Workflow
+
+- **Never write a bare `@name` in issues, PR bodies, comments or commit messages.** GitHub notifies the account with that login, and quoted tweets, decorators (`@Override`) and variable names can match real users (#97). Write `@name` only for a login you mean to notify; put everything else in backticks or drop the `@`.
 - **Base branch**: `orca-latest-parity-bambu` (not `main`)
 - **Push remote**: `helio` (never `origin` — that's upstream OrcaSlicer)
 - **PRs target**: `orca-latest-parity-bambu` — the default for all Helio work. A few have
