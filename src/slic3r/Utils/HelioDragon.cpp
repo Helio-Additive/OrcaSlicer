@@ -45,6 +45,8 @@ namespace fs = boost::filesystem;
 #include <random>
 #include <sstream>
 #include <wx/log.h>
+#include <wx/filefn.h>
+#include <boost/nowide/cstdio.hpp>
 #ifdef _WIN32
 #include <wx/msw/wrapwin.h>
 #include <boost/nowide/convert.hpp>
