@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:55-0500\n"
+"POT-Creation-Date: 2026-12-13 22:11-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14241,12 +14241,6 @@ msgstr ""
 
 #, possible-c-format, possible-boost-format
 msgid ""
-"Failed to open file for writing:\n"
-"%s"
-msgstr ""
-
-#, possible-c-format, possible-boost-format
-msgid ""
 "GCode file downloaded successfully!\n"
 "\n"
 "Saved to: %s"
@@ -14255,17 +14249,9 @@ msgstr ""
 msgid "Download Complete"
 msgstr ""
 
-msgid "The incomplete file has been emptied, so it cannot be printed by mistake."
-msgstr ""
-
-msgid "The incomplete file could NOT be emptied - do not print it."
-msgstr ""
-
 #, possible-c-format, possible-boost-format
 msgid ""
-"Failed to save the GCode file: only part of it could be written.\n"
-"\n"
-"%s\n"
+"Failed to save the GCode file.\n"
 "\n"
 "Check the available disk space and try again.\n"
 "\n"
@@ -14398,6 +14384,10 @@ msgid "Helio: Optimzaion check failed"
 msgstr ""
 
 msgid "Helio: Failed to create Optimization"
+msgstr ""
+
+#, possible-boost-format
+msgid "Could not save the G-code file to %1%"
 msgstr ""
 
 msgid "Helio: GCode downloaded successfully"
