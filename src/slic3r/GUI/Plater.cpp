@@ -13309,8 +13309,12 @@ void Plater::priv::on_helio_processing_complete(HelioCompletionEvent &a)
 
         // Show rating dialog for optimization only after publishing the complete result.
         if (a.action == 1) {
-            show_helio_results_when_no_modal([time_origin_value, time_optimized_value, quality_mean = a.quality_mean_improvement,
-                                              quality_std = a.quality_std_improvement]() {
+            // Keep the run's token: if another Helio run starts while this dialog is deferred, the old token is
+            // cancelled, and the rating must not open (its stars would rate the new run).
+            show_helio_results_when_no_modal([cancel_requested = a.cancel_requested, time_origin_value, time_optimized_value,
+                                              quality_mean = a.quality_mean_improvement, quality_std = a.quality_std_improvement]() {
+                if (cancel_requested && cancel_requested->load())
+                    return;
                 HelioRatingDialog dlg(nullptr, time_origin_value, time_optimized_value, quality_mean, quality_std);
                 dlg.ShowModal();
             });
