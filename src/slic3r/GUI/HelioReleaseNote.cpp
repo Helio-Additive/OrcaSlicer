@@ -4591,4 +4591,28 @@ void ExpandCenterDialog::on_uninstall(const wxMouseEvent& evt)
     EndModal(wxID_NO);
 }
 
+bool skip_helio_results_for_open_modal()
+{
+    bool modal_open = false;
+    for (wxWindowList::compatibility_iterator node = wxTopLevelWindows.GetFirst(); node; node = node->GetNext()) {
+        auto* dialog = dynamic_cast<wxDialog*>(node->GetData());
+        if (dialog && dialog->IsModal() && dialog->IsShown()) {
+            modal_open = true;
+            break;
+        }
+    }
+    if (!modal_open)
+        return false;
+
+    BOOST_LOG_TRIVIAL(info) << "Helio results dialog not opened: another modal dialog is open";
+    // The result is already on the plate; the Thermal Index legend's "View Summary" opens it.
+    if (wxGetApp().plater() && wxGetApp().plater()->get_notification_manager()) {
+        wxGetApp().plater()->get_notification_manager()->push_notification(
+            NotificationType::CustomNotification,
+            NotificationManager::NotificationLevel::HintNotificationLevel,
+            into_u8(_L("Helio results are ready. Click \"View Summary\" in the Thermal Index legend to see them.")));
+    }
+    return true;
+}
+
 }} // namespace Slic3r::GUI

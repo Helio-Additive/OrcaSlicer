@@ -2385,7 +2385,7 @@ void HelioBackgroundProcess::create_simulation_step(HelioQuery::CreateGCodeResul
                                                                     notification_manager, rating_data);
 
                             GUI::wxGetApp().plater()->CallAfter([cancel_requested = m_cancel_requested, sim_result, original_time_seconds, roles_times]() {
-                                if (cancel_requested->load())
+                                if (cancel_requested->load() || GUI::skip_helio_results_for_open_modal())
                                     return;
                                 GUI::HelioSimulationResultsDialog results_dlg(nullptr, sim_result, original_time_seconds, roles_times);
                                 results_dlg.ShowModal();

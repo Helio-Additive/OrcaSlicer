@@ -13308,7 +13308,7 @@ void Plater::priv::on_helio_processing_complete(HelioCompletionEvent &a)
         }
 
         // Show rating dialog for optimization only after publishing the complete result.
-        if (a.action == 1) {
+        if (a.action == 1 && !skip_helio_results_for_open_modal()) {
             HelioRatingDialog dlg(nullptr, time_origin_value, time_optimized_value, a.quality_mean_improvement, a.quality_std_improvement);
             dlg.ShowModal();
         }
