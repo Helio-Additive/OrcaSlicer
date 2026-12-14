@@ -6,6 +6,7 @@
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/Thread.hpp"
 #include "libslic3r/ExtrusionEntity.hpp"
+#include "libslic3r/Layer.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "GUI.hpp"
@@ -29,6 +30,8 @@ namespace GUI {
 #include "Widgets/SwitchButton.hpp"
 // #include "slic3r/GUI/GCodeRenderer/BaseRenderer.hpp"  // BambuStudio-specific, not in OrcaSlicer
 #include <wx/regex.h>
+#include <wx/modalhook.h>
+#include <wx/timer.h>
 #include <wx/progdlg.h>
 #include <wx/clipbrd.h>
 #include <wx/dcgraph.h>
@@ -2497,9 +2500,25 @@ void HelioInputDialog::update_action(int action)
                 Fit();
             }
 
-            /*force use Slicer default when preset has layer height < 0.2*/
-            auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
-            auto layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
+            /*force use Slicer default when the current plate uses a layer height < 0.2*/
+            // Use the layers the current plate was really sliced with, so object overrides,
+            // height range modifiers and variable layer height count. The first layer
+            // (initial_layer_print_height) is skipped. With precise_z_height the last 5 layers
+            // are skipped too, because the slicer shrinks them to fit the object height.
+            // Fall back to the global preset when the plate has no sliced objects.
+            double layer_height = std::numeric_limits<double>::max();
+            for (const PrintObject* object : wxGetApp().plater()->get_partplate_list().get_current_fff_print().objects()) {
+                if (!object->is_step_done(posSlice))
+                    continue;
+                const size_t layer_count = object->layers().size();
+                const size_t last = object->config().precise_z_height.value ? (layer_count > 5 ? layer_count - 5 : 0) : layer_count;
+                for (size_t i = 1; i < last; ++i)
+                    layer_height = std::min(layer_height, object->layers()[i]->height);
+            }
+            if (layer_height == std::numeric_limits<double>::max()) {
+                auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
+                layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
+            }
             if (layer_height < 0.2) {
                 only_advanced_settings = true;
                 use_advanced_settings = true;
@@ -4589,6 +4608,49 @@ void ExpandCenterDialog::on_uninstall(const wxMouseEvent& evt)
     }
 
     EndModal(wxID_NO);
+}
+
+namespace {
+// wxModalDialogHook counts every ShowModal() that goes through WX_HOOK_MODAL_DIALOG, which
+// includes native dialogs such as the macOS file pickers. wxDialog::IsModal() does not see
+// those, so a scan of the top-level windows would miss "Save Project as" left open (#196).
+bool helio_modal_dialog_open()
+{
+    return wxModalDialogHook::GetOpenCount() > 0;
+}
+} // namespace
+
+void show_helio_results_when_no_modal(std::function<void()> show)
+{
+    if (!helio_modal_dialog_open()) {
+        show();
+        return;
+    }
+
+    // Defer rather than skip: the captured result must stay reachable even when the
+    // preview download failed or carries no Thermal Index data, where "View Summary"
+    // would be absent or would open an older result.
+    BOOST_LOG_TRIVIAL(info) << "Helio results dialog deferred: another modal dialog is open";
+    auto* timer = new wxTimer();
+    timer->Bind(wxEVT_TIMER, [timer, show](wxTimerEvent&) {
+        if (wxGetApp().is_closing()) {
+            timer->Stop();
+            wxGetApp().CallAfter([timer]() { delete timer; });
+            return;
+        }
+        if (helio_modal_dialog_open())
+            return;
+        timer->Stop();
+        // Leave the timer handler before deleting the timer and before ShowModal() starts
+        // a nested event loop. Re-enter the check rather than calling show() directly: a modal
+        // that opened between this tick and the queued call would otherwise host the results.
+        wxGetApp().CallAfter([timer, show]() {
+            delete timer;
+            if (!wxGetApp().is_closing())
+                show_helio_results_when_no_modal(show);
+        });
+    });
+    timer->Start(500);
 }
 
 }} // namespace Slic3r::GUI

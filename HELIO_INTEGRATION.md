@@ -157,7 +157,7 @@ keep the list short and the hunks small.
 | File | Helio hunks |
 |-|-|
 | `.github/workflows/build_all.yml` | `ready-to-build` label gate on the four build jobs (Rule 14); data-only `paths:` entries (`resources/**`, `localization/**`) added to the `pull_request` filter in PR #113 |
-| `.github/workflows/build_orca.yml` | `ENABLE_SIGNING` gate on the two macOS signing steps (`Sign app and notary`, `Create DMG without notary`) |
+| `.github/workflows/build_orca.yml` | `ENABLE_SIGNING` gate on the two macOS signing steps (`Sign app and notary`, `Create DMG without notary`); `orca-test-repo` pinned to a SHA in *Run external slicer regression tests* (#133) |
 
 **`Free disk space` is not a Helio hunk, and must not become one again.** Before
 v2.5.0, upstream's line kept `Xcode_15.4.app` *by name*. On `macos-15`, which has no
@@ -183,7 +183,12 @@ Helio widens the condition on **two** steps:
 - `Create DMG without notary` — must be the **exact negation** of the above, or a
   signed Helio build also gets an unsigned DMG written over the top of it.
 
-Keep those two conditions in lockstep. `CLAUDE.md` has always referred to
+Keep those two conditions in lockstep.
+
+A third hunk (#133): *Run external slicer regression tests* fetches `orca-test-repo` at a
+fixed SHA instead of cloning its default branch, which tracks upstream `main`. Keep the pin
+at every sync (upstream's line is still the unpinned clone), and move the SHA only on purpose,
+after a green run against it. `CLAUDE.md` has always referred to
 "macOS signing/notarization gated by `ENABLE_SIGNING`", but the file was absent from
 this map, so the v2.5.0 resolution had to rediscover it from `git diff`. That is the
 drift Rule 15 warns about: **the map is a faster first look, not the qualifier — git
@@ -209,11 +214,10 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 
 **Method declarations added to `Plater::priv`** (after `on_slicing_began()`):
 - `on_helio_processing_complete()`, `on_helio_processing_start()`, `on_helio_input_dlg()`
-- `on_helio_process()`, `on_action_helio_processing()`
-- `update_helio_background_process_v2()`, `update_helio_background_process()`
+- `on_helio_process()`, `update_helio_background_process()`
 
 **Event bindings** (in `priv::priv()` constructor, after `EVT_ADD_CUSTOM_FILAMENT`):
-- `EVT_HELIO_PROCESSING_COMPLETED`, `EVT_HELIO_PROCESSING_STARTED`, `EVT_HELIO_INPUT_DLG`, `EVT_GLTOOLBAR_ACTION_HELIO`
+- `EVT_HELIO_PROCESSING_COMPLETED`, `EVT_HELIO_PROCESSING_STARTED`, `EVT_HELIO_INPUT_DLG`
 
 **Interleaved modifications to `restart_background_process()`**:
 - Two insertion points: auto-stop running helio + clear helio result before reslice
@@ -226,9 +230,9 @@ The heaviest modification. Contains the entire Helio processing pipeline.
 - Replaces/relocates `on_export_began()` and `on_export_finished()`
 - All Helio handler implementations: `on_helio_processing_complete()`, `on_helio_processing_start()`, `on_helio_input_dlg()`, `on_helio_process()`
 - Helper structs: `FilamentSupportInfo`, matching functions, dialog classes
-- V2/V3 dispatch: `update_helio_background_process_v2()`, `update_helio_background_process()`
+- Dispatch: `update_helio_background_process()` (multi-material V3, the only path)
 
-**Printer matching** (both V2 and V3 paths, in order): word-boundary match on
+**Printer matching** (in order): word-boundary match on
 `printer_model` (`strip_nozzle_suffix()`), then on the preset name with its nozzle suffix
 stripped (`match_printer_by_preset_name_fallback()`), then token matching, then the
 "Unsupported Printer" reference dialog. **The preset-name step is load-bearing — do not
@@ -256,8 +260,14 @@ the V2 copy). Which one ran depended on the experimental multi-material setting,
 `update_helio_background_process()`; the *"Experimental: Enable multi-material support"*
 setting (`helio_multimaterial_enabled`), its checkbox in the Helio activation page and
 its Preferences toggle were removed when V3 became mainstream.
-`update_helio_background_process_v2()` and the V2 `HelioBackgroundProcess::init()`
-overload are no longer reached and are left for a separate cleanup.
+The V2 single-material path was then deleted (#207): `update_helio_background_process_v2()`,
+`HelioMixedFilamentDialog`, the V2 `HelioBackgroundProcess::init()` overload, `filament_id`
+and `use_v3`, and `HelioQuery::create_gcode()` (createGcodeV2). So was a second dead entry
+point, `on_action_helio_processing()`, bound to `EVT_GLTOOLBAR_ACTION_HELIO` but never
+fired, together with the four `Plater` helpers only it used
+(`get_helio_{material,printer}_id_for_the_current_selection()`,
+`get_{material,printer}_id_from_name()`), which held yet another, exact-match, copy of
+the matching rules. That removal also returned `GLToolbar.cpp`/`.hpp` to upstream.
 
 **`materials[].nozzleIndex` comes from the plate's nozzle map.** It is the zero-based
 nozzle a filament prints from, and `createGcodeV3` (ms-gcodes) rejects any value
@@ -422,9 +432,9 @@ modes make different promises, and only one of them is "the content is there":
 | `first-held <ref> strict` | `holds_content` | nothing missing **and** nothing undecidable |
 | `first-held <ref>` (the default) | `base_ok` | only *"nothing definitively missing"* — an undecidable path is **tolerated** (`upstream_content.sh:438-446`) |
 
-The sync uses both: `strict` first, then the permissive form as a fallback
-(`helio-upstream-sync.yml:903` and `:905`). That fallback is correct for its own question — a
-wrong "no" there costs a weekly conflict — but it means the commit it returns may carry content
+The sync uses both: `strict` first, then the permissive form — but since #155 a base found only
+by the permissive form stops the sync rather than being grafted. The `check` step still takes a
+*baseline name* from the permissive form, so the commit it returns may carry content
 nobody proved is present, which is precisely the kind of baseline this entry tells you not to
 measure against. Both forms also only look back a bounded window (`CONTENT_DEPTH`, default 4
 releases, and `MAX_WALK` steps), so neither is a statement about the whole history (Codex, #198).
@@ -619,11 +629,8 @@ Helio-only test suite needs the same two hunks.
   If the black-plate-preview symptom ever returns, the thing to check is whether the
   Helio completion path marks the toolbar image dirty — not to reinstate `force`.
 
-#### `src/slic3r/GUI/GLToolbar.cpp` (+1)
-- Added `wxDEFINE_EVENT(EVT_GLTOOLBAR_ACTION_HELIO, SimpleEvent)`
-
-#### `src/slic3r/GUI/GLToolbar.hpp` (+1)
-- Added `wxDECLARE_EVENT(EVT_GLTOOLBAR_ACTION_HELIO, SimpleEvent)`
+#### `src/slic3r/GUI/GLToolbar.cpp` / `.hpp` — no longer touchpoints
+- Byte-identical to upstream since #207 removed the unused `EVT_GLTOOLBAR_ACTION_HELIO` event.
 
 #### `src/slic3r/GUI/Selection.cpp` (+3/-1)
 - Shutdown guard: wrapped `handle_sidebar_focus_event` call in `is_closing()` + null checks.
@@ -636,6 +643,15 @@ Helio-only test suite needs the same two hunks.
 
 #### `src/slic3r/GUI/Widgets/SwitchButton.hpp` (+96)
 - **Appended** declarations for `CustomToggleButton`, `ExpandButtonHolder`, `wxEXPAND_LEFT_DOWN` event
+
+#### `localization/i18n/list.txt` (+3) and `localization/i18n/OrcaSlicer.pot` (generated) — #108
+- `list.txt` names the sources `scripts/run_gettext.sh` passes to `xgettext`. A file not on it
+  contributes nothing to the `.pot`, so its `_L` / `_u8L` strings stay English in every locale.
+- Helio adds three lines after `src/slic3r/GUI/ReleaseNote.hpp`: `HelioReleaseNote.cpp`,
+  `HelioHistoryDialog.cpp`, `src/slic3r/Utils/HelioDragon.cpp`. Keep them at every sync, and
+  add any new Helio source that uses `_L` / `_u8L`.
+- `OrcaSlicer.pot` is generated. On a conflict, take upstream's `list.txt`, re-add the three
+  lines, and run `./scripts/run_gettext.sh --full` — do not hand-merge the `.pot`.
 
 ## Conflict Resolution Rules
 
@@ -1637,16 +1653,19 @@ to **7,876** because the base fell back to `v2.3.2`.
 **The fix (automated in `helio-upstream-sync.yml`).** Before merging, the
 workflow ephemerally grafts the upstream commit our content is based on onto the
 branch tip. For tag-release syncs that commit is derived from `version.inc` (it
-names the synced release) provided it is a **strict** ancestor of the sync target —
-see the rules below for why that qualifier matters; for `main` syncs it comes from
+names the synced release) provided it is older than the sync target and not the
+target itself — see the rules below for why that qualifier matters; for `main` syncs it comes from
 the `upstream-commit:` record on the previous sync commit, falling back to the
 `helio-last-synced-main` tracking tag (`version.inc` would name an older release
 there and must not be used):
 
 ```bash
 git replace --graft <release_tip> $(git rev-parse <release_tip>^@) <prev_upstream_commit>
+# Only when <prev_upstream_commit> is from an older release family (not an ancestor
+# of the target — upstream cuts each release/x.y from main, #158):
+git replace --graft <target_commit> $(git rev-parse <target_commit>^@) <prev_upstream_commit>
 git merge <new_upstream_tag>      # now only the true delta conflicts
-git replace -d <release_tip>      # remove overlay BEFORE any push
+git replace -d <release_tip> [<target_commit>]   # remove overlays BEFORE any push
 ```
 
 `git replace --graft` is a **local-only** overlay (`refs/replace/*`) that is never
@@ -1786,6 +1805,16 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    still decides. Rejecting the candidate outright instead left no graft at all,
    and the merge then ran against the ancient pre-squash ancestor and conflicted,
    turning a run that should quietly do nothing into a weekly conflict issue.
+
+   "Strict ancestor" was too narrow as the *admission* test (#158): upstream cuts
+   each `release/x.y` from `main`, so on a release-family jump (v2.4.2 → v2.5.0)
+   the release we hold is a sibling of the target, not an ancestor. Every candidate
+   was refused before rule 3 ever ran, and the merge had no graft (#150, #160: 472
+   files). In tag mode a non-ancestor is now admitted when a `refs/upstream-tags/`
+   tag points at it, that tag's name sorts below the target's, and it is not a
+   descendant of the target, and only when no ancestor of the target was
+   admitted (a stale tag must not outrank a newer base). Rule 3 still decides; such a base is then grafted
+   under the target too, or the merge base stays an old `main` commit.
 
 3. **Every graft candidate must be content-validated, for its *inherited*
    content — not just its own delta.** Choosing the graft base is **asymmetric**:
@@ -1930,7 +1959,7 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    | question | caller | `unknown` means |
    | --- | --- | --- |
    | is the sync already done? | `holds`, in `check` | **not** done — do not skip |
-   | is this safe as a merge base? | `base-ok`, in `graft` | tolerated — but only as a last resort |
+   | is this safe as a merge base? | `base-ok`, in `graft` | tolerated by `base-ok`, but a base that needs it stops the sync (#155) |
 
    Guessing *yes* on the first skips a release silently. Guessing *no* on the
    second leaves no graft, and the merge then runs against the ancient
@@ -1980,15 +2009,18 @@ Three further rules keep the baseline honest, and all of them are load-bearing:
    Within the walk, releases are ordered by **ancestry** (`git describe` on
    each successive parent), not by tag date — tags sharing a timestamp sort
    arbitrarily, and a base one release too new is the very thing being
-   rejected.
+   rejected. `describe` prefers an annotated tag, so when it names a
+   prerelease the walk still stops there if a stable `v*` tag points at the
+   same commit (#172).
 
    A candidate that fails is not simply dropped: the run walks down to the newest
    commit whose content *is* present and grafts that, warning loudly and naming
-   the files that were never applied. The walk prefers a provably-held base and
-   falls back to a merely base-ok one only when the strict walk exhausts
-   `MAX_WALK` — the fallback then carries undecidable paths by construction, so
-   the run emits the same warning naming them that the base-ok candidate case
-   emits. Rejecting outright leaves no graft, and the merge then runs against
+   the files that were never applied. The walk takes only a provably-held base.
+   If the strict walk exhausts `MAX_WALK` and only a merely base-ok base is left
+   (it carries undecidable paths by construction), or a base-ok candidate has no
+   provably-held base below it, the run **stops** (#155): no graft, no merge, and
+   an `upstream-sync` issue lists the undecidable paths for a person to check.
+   Rejecting outright leaves no graft, and the merge then runs against
    the ancient pre-squash ancestor and conflicts — the weekly treadmill rule 2
    already had to undo once.
 
@@ -2123,6 +2155,4 @@ These are upstream-owned files with Helio modifications — the sync workflow sp
 27. `src/libvgcode/src/ViewerImpl.cpp` — Medium
 28. `src/libvgcode/src/ViewerImpl.hpp` — Low
 29. `src/slic3r/GUI/GLCanvas3D.cpp` — Low
-30. `src/slic3r/GUI/GLToolbar.cpp` — Low
-31. `src/slic3r/GUI/GLToolbar.hpp` — Low
-32. `src/slic3r/GUI/Selection.cpp` — Low
+30. `src/slic3r/GUI/Selection.cpp` — Low

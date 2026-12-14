@@ -33,7 +33,9 @@
 #     so undecidable must read as NOT held.
 #   * `base-ok` answers "is this safe as a merge base?". Guessing no leaves no
 #     graft, and the merge then runs against the ancient pre-squash ancestor and
-#     conflicts every week. Undecidable is tolerated there.
+#     conflicts every week. Undecidable is tolerated there — but the graft
+#     step will not merge on such a base: if no provably-held base exists, it
+#     stops the sync and lists the undecidable paths (#155).
 #
 # Collapsing the two is a real bug and was one: the conflict case was reasoned
 # about for the graft base, then the same function was reused for the skip
@@ -87,7 +89,7 @@ PRERELEASE_RE='[-_](alpha|beta|rc|pre|dev)([.-]?[0-9A-Za-z]+)?$'
 # sharing a timestamp come back in an arbitrary order, so the walk could return a
 # base one release too NEW — the exact thing this whole file exists to reject.
 base_below() {
-  local ref="$1" want="${2:-$CONTENT_DEPTH}" c i p t last=""
+  local ref="$1" want="${2:-$CONTENT_DEPTH}" c i p t s last=""
   c=$(git rev-parse "${ref}^{commit}")
   for (( i=0; i<want; i++ )); do
     p=$(git rev-parse -q --verify "${c}^1" 2>/dev/null || true)
@@ -97,6 +99,15 @@ base_below() {
       t=$(git describe --tags --abbrev=0 --match 'v*' "$p" 2>/dev/null || true)
       [ -n "$t" ] || break
       printf '%s' "$t" | grep -Eqi -- "$PRERELEASE_RE" || break
+      # `describe` prefers an annotated tag over a lightweight one on the same
+      # commit, so a prerelease name here does not mean the commit is not a
+      # release (#172). Stop if a stable `v*` tag also points at it. Literal
+      # prefix plus a filter: for-each-ref's glob does not cross `/`. Which
+      # stable name wins does not matter — only its commit is used below.
+      s=$(git for-each-ref --points-at "refs/tags/$t^{commit}" \
+            --format='%(refname:strip=2)' 'refs/tags/' \
+          | grep -E '^v' | grep -Evi -- "$PRERELEASE_RE" | head -1 || true)
+      if [ -n "$s" ]; then t="$s"; break; fi
       p=$(git rev-parse -q --verify "refs/tags/$t^{commit}^1" 2>/dev/null || true)
       t=""
     done
@@ -125,6 +136,7 @@ _blob_to() {
 # (#158; confirmed when the v2.5.1 sync exploded the same way in #160). A false
 # `missing` is still the dangerous direction and will decide real outcomes as
 # soon as the graft does consult content -- it is just not that bug's cause.
+# (The graft now admits such cross-family candidates, so it does consult it.)
 # `git merge-file` places upstream's hunk by its position in the BASE, not by
 # where that content ended up in ours. When Helio has edited next to upstream's
 # insertion anchor the merge misaligns and inserts the block a SECOND time,
