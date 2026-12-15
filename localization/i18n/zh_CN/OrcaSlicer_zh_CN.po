@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:11-0500\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -16319,6 +16319,9 @@ msgstr "Helio 仿真任务失败"
 
 msgid "Helio optimization task failed"
 msgstr "Helio 优化任务失败"
+
+msgid "Helio: Process Started"
+msgstr "Helio：已开始处理"
 
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Helio API 端点为空，请检查配置。"
@@ -40608,7 +40611,8 @@ msgstr ""
 "您知道吗，您可以把一个有很多零件的模型安排到多个独立的分盘，然后打印出来，这将简化对所有零件的管理。"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -40687,7 +40691,8 @@ msgstr ""
 "您知道吗？您可以使用更多的墙层数和更高的稀疏填充密度来提高模型的强度。"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -40702,6 +40707,74 @@ msgid ""
 msgstr ""
 "避免翘曲\n"
 "您知道吗？打印ABS这类易翘曲材料时，适当提高热床温度可以降低翘曲的概率。"
+
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"像专家一样驾驭尼龙和 PC（及其他高级材料）\n"
+"打印尼龙 612、聚碳酸酯或其他高级材料？Helio 帮你避免“差一点就成功”的失败。"
+
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"打印速度最高提升 30%（安全可靠）\n"
+"真正提升吞吐量，而非冒险的“速度模式”。原本需要 8 小时的打印，可能缩短到 ~5.6 小时。"
+
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"别再把宝贵的设计时间浪费在调参上\n"
+"试打印更少，调校更快。无需多次试打，Helio 即可检测问题，一次打印即成功。"
+
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"降低 ASA/ABS 及其他高级材料的翘曲\n"
+"翘曲会毁掉长时间的打印。Helio 在打印前就标出风险最高的部位；配合“增强”功能，可将翘曲风险降至几乎为零。"
+
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"按下打印前的质量检查\n"
+"就像飞行前检查一样。例如：若 PC 支架的细筋位显示 TQI 偏低，你就会知道在开始通宵打印前需要先调整。"
+
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"一键获得更强的零件\n"
+"结合更牢固，脆性断裂更少。例如：对于聚碳酸酯，优化后结果显示抗拉强度提升 ~+65%。"
+
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"每次打印都省钱\n"
+"更快 + 更少失败 = 实实在在的节省。"
+
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"首次即可可靠\n"
+"少些看守，输出更可预测。例如：一家小型打印农场打印 PETG 零件，避免了“第 6 小时失败”的意外，批次也能按时完成。"
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "OrcaSlicer 需要更新"
