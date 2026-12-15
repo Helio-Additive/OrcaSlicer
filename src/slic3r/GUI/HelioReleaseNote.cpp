@@ -2519,7 +2519,11 @@ void HelioInputDialog::update_action(int action)
                 auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
                 layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
             }
-            if (layer_height < 0.2) {
+            // Sliced heights are differences of accumulated Z values, so a nominal 0.2 mm
+            // layer can come back as 0.19999999999999996. Compare with EPSILON (1e-4) of
+            // slack so that floating-point rounding does not lock the limits on an ordinary
+            // 0.2 mm plate.
+            if (layer_height < 0.2 - EPSILON) {
                 only_advanced_settings = true;
                 use_advanced_settings = true;
                 m_combo_items["limits"]->SetSelection(LIMITS_SLICER_DEFAULT);
