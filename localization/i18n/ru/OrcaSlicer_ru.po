@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:11-0500\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -15535,6 +15535,9 @@ msgstr "Задача симуляции Helio завершилась с ошиб
 msgid "Helio optimization task failed"
 msgstr "Задача оптимизации Helio завершилась с ошибкой"
 
+msgid "Helio: Process Started"
+msgstr "Helio: процесс запущен"
+
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Конечная точка API Helio пуста, проверьте конфигурацию."
 
@@ -17466,7 +17469,7 @@ msgid "Intra-layer order"
 msgstr "Очерёдность моделей"
 
 # До 2.5.0 было легко и просто, теперь взяли и кучу подкапотных алгоритмов на пользователя вывалили... Упростил, насколько это возможно без потери смысла, чтобы всем угодить. Контекст: в 2.5.0 настройку переработали, чтобы все алгоритмы создавали цикличный маршрут, при котором конечная точка была бы максимально близко к началу (предположительно, следующего слоя). Цикличный маршрут позволяет избежать перемещений над уже напечатанным на слое, что убирает необходимость в Z-hop для простых моделей. PR: https://github.com/OrcaSlicer/OrcaSlicer/pull/13578
-# 
+#
 # Примечания: Default использует алгоритм Greedy, 2-opt – алгоритм устранения самопересечений. Кратчайший путь проверяет всего 2 стратегии, остальные уже удалены как неэффективные и медленные.
 msgid ""
 "Order in which object instances are visited within a single layer, which controls how much travel is spent moving between them.\n"
@@ -18914,7 +18917,7 @@ msgid "Full fan speed at layer"
 msgstr "Восстанавливать обдув на"
 
 # Ну Andy и намудрил тут, конечно... настройка же простая, описывается максимально лаконично :)
-# 
+#
 # Адаптировал к настройке принудительного обдува на первых слоях (заменил "повышать" на "равномерно менять").
 msgid "Fan speed will be ramped up linearly from zero at layer \"close_fan_the_first_x_layers\" to maximum at layer \"full_fan_speed_layer\". \"full_fan_speed_layer\" will be ignored if lower than \"close_fan_the_first_x_layers\", in which case the fan will be running at maximum allowed speed at layer \"close_fan_the_first_x_layers\" + 1."
 msgstr "Интенсивность охлаждения будет равномерно меняться для перехода к требуемым условиям обдува детали. Если активна настройка «Не обдувать первые N слоёв» – с учётом этих слоёв. Примечание: если слоёв с заблокированным обдувом больше, чем указано здесь, то восстановление происходит моментально на первом доступном слое."
@@ -19124,7 +19127,7 @@ msgid "Fuzzy Skin Noise Octaves"
 msgstr "Количество слоёв шума"
 
 # Andy: Чем больше октав, тем сложнее и «естественнее» выглядит шероховатость. Октавы - это количество кривых Перлина, которые отвечают за неоднородность шума.
-# 
+#
 # Felix: Не совсем за "неоднородность", скорее за проявление мелких деталей поверх предыдущей октавы. Грубо говоря, в процедурной генерации 1 октава – горы и основной ландшафт, 2 октава – бугры и расщелины, 3 октава – отдельные камни и микрорельеф, 4 октава – неровная фактура камней. Короче, уберу про неоднородность.
 msgid "The number of octaves of coherent noise to use. Higher values increase the detail of the noise, but also increase computation time."
 msgstr "Количество октав когерентного шума. Чем больше октав, тем выше время вычислений и детализация шума от смешивания его слоёв."
@@ -39343,7 +39346,8 @@ msgstr ""
 "Распределение печатаемого на другие столы\n"
 "Знаете ли вы, что модель, состоящую из большого количества частей, можно распределить на несколько столов? Это упрощает процесс отслеживания всех деталей при печати."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -39415,7 +39419,8 @@ msgstr ""
 "Увеличение прочности\n"
 "Знаете ли вы, что для повышения прочности модели можно увеличить количество периметров и плотность заполнения?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -39430,6 +39435,74 @@ msgid ""
 msgstr ""
 "Предотвращение коробления материала\n"
 "Знаете ли вы, что при печати материалами, склонными к короблению, таких как ABS, повышение температуры подогреваемого стола может снизить эту вероятность?"
+
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"Нейлон и PC (и другие современные материалы) — как профи\n"
+"Печатаете нейлон 612, поликарбонат или другие современные материалы? Helio поможет избежать провала «почти получилось»."
+
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"Печать до 30% быстрее (безопасно)\n"
+"Реальная производительность, а не рискованный «режим скорости». Печать, которая обычно занимает 8 часов, может сократиться примерно до ~5,6 часа."
+
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"Перестаньте терять драгоценное время проектирования на настройку\n"
+"Меньше пробных печатей, быстрее подбор параметров. Вместо нескольких пробных печатей Helio выявляет проблемы, и деталь печатается правильно с первого раза."
+
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"Уменьшите коробление ASA/ABS и других современных материалов\n"
+"Коробление губит долгие печати. Helio показывает, где риск выше всего, ещё до печати, а с функцией «Улучшение» снижает риск коробления почти до нуля."
+
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"Проверка качества перед печатью\n"
+"Думайте об этом как о предполётной проверке. Пример: если держатель из PC показывает низкий TQI в тонких рёбрах, вы поймёте, что нужно настроить параметры до запуска ночной печати."
+
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"Прочные детали одним нажатием\n"
+"Лучшее сцепление, меньше хрупких разрушений. Пример: для поликарбоната результаты показывают ~+65% прочности на растяжение после оптимизации."
+
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"Экономьте на каждой печати\n"
+"Быстрее + меньше сбоев = реальная экономия."
+
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"Надёжность с первой попытки\n"
+"Меньше присмотра, более предсказуемый результат. Пример: небольшая ферма 3D-печати, выпускающая детали из PETG, избегает сюрпризов вида «сбой на 6-м часу» и выдерживает сроки партий."
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "Orca Slicer нуждается в обновлении"

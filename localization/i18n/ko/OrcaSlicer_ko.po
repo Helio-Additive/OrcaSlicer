@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:11-0500\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -16198,6 +16198,9 @@ msgstr "Helio 시뮬레이션 작업 실패"
 
 msgid "Helio optimization task failed"
 msgstr "Helio 최적화 작업 실패"
+
+msgid "Helio: Process Started"
+msgstr "Helio: 처리 시작됨"
 
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Helio API 엔드포인트가 비어 있습니다. 설정을 확인하세요."
@@ -40290,7 +40293,8 @@ msgstr ""
 "출력을 플레이트로 분할\n"
 "부품이 많은 모델을 출력할 준비가 된 개별 플레이트로 분할할 수 있다는 사실을 알고 계섰나요? 이렇게 하면 모든 부품을 추적하는 프로세스가 간소화됩니다."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -40363,7 +40367,8 @@ msgstr ""
 "강도 향상\n"
 "더 많은 외벽과 더 높은 드문 채우기 밀도를 사용하여 모델의 강도를 높일 수 있다는 사실을 알고 계섰나요?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -40378,6 +40383,74 @@ msgid ""
 msgstr ""
 "뒤틀림 방지\n"
 "ABS와 같이 뒤틀림이 발생하기 쉬운 소재를 출력할 때, 히트베드 온도를 적절하게 높이면 뒤틀림 가능성을 줄일 수 있다는 사실을 알고 계셨나요?"
+
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"나일론과 PC(및 기타 고급 소재)를 프로처럼 출력하기\n"
+"나일론 612, 폴리카보네이트 또는 기타 고급 소재를 출력하시나요? Helio는 ‘거의 성공할 뻔한’ 실패를 피하도록 도와줍니다."
+
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"최대 30% 빠르게 출력 (안전하게)\n"
+"위험한 ‘속도 모드’가 아닌 실제 처리량을 얻으세요. 보통 8시간 걸리는 출력이 ~5.6시간으로 줄어들 수 있습니다."
+
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"튜닝에 귀중한 설계 시간을 낭비하지 마세요\n"
+"시험 출력은 줄고 조정은 빨라집니다. 여러 번 시험 출력하는 대신 Helio가 문제를 감지해 처음부터 제대로 출력하게 해 줍니다."
+
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"ASA/ABS 및 기타 고급 소재의 뒤틀림 줄이기\n"
+"뒤틀림은 긴 출력을 망칩니다. Helio는 출력 전에 위험이 가장 높은 부분을 보여주고, ‘향상’ 기능을 사용하면 뒤틀림 위험을 거의 없는 수준으로 낮춥니다."
+
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"출력 버튼을 누르기 전 품질 점검\n"
+"비행 전 점검과 같습니다. 예: PC 브라켓의 얇은 리브에서 TQI가 낮게 나오면, 밤새 출력하기 전에 조정해야 한다는 것을 알 수 있습니다."
+
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"클릭 한 번으로 더 강한 부품\n"
+"더 나은 접합, 취성 파손 감소. 예: 폴리카보네이트의 경우 최적화 후 결과에서 ~+65% 인장 강도가 나타납니다."
+
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"매번 비용 절감\n"
+"더 빠르고 실패는 적게 = 실질적인 절약."
+
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"처음부터 제대로 되는 신뢰성\n"
+"지켜볼 필요가 줄고 결과가 더 예측 가능합니다. 예: PETG 부품을 출력하는 소규모 프린트 팜은 ‘6시간째 실패’ 같은 놀라움을 피하고 배치를 일정대로 유지합니다."
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "Orca Slicer 업그레이드가 필요합니다"

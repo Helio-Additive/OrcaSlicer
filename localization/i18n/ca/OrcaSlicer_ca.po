@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:11-0500\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16127,6 +16127,9 @@ msgstr "Ha fallat la tasca de simulació de Helio"
 
 msgid "Helio optimization task failed"
 msgstr "Ha fallat la tasca d'optimització de Helio"
+
+msgid "Helio: Process Started"
+msgstr "Helio: s'ha iniciat el procés"
 
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "El punt final de l'API de Helio és buit; comproveu la configuració."
@@ -40097,7 +40100,8 @@ msgstr ""
 "Partir les impressions en varies plaques\n"
 "Sabíeu que podeu partir un model que tingui moltes peces en plaques individuals preparades per imprimir? Això simplificarà el procés de fer un seguiment de totes les peces."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -40169,7 +40173,8 @@ msgstr ""
 "Millorar la força\n"
 "Sabíeu que podeu utilitzar més bucles de perímetre i una densitat de farciment més alta per millorar la resistència del model?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -40184,6 +40189,74 @@ msgid ""
 msgstr ""
 "Evitar la deformació( warping )\n"
 "Sabíeu que quan imprimiu materials propensos a deformar-se, com ara l'ABS, augmentar adequadament la temperatura del llit pot reduir la probabilitat de deformació?"
+
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"Domina el nylon i el PC (i altres materials avançats) com un professional\n"
+"Imprimeixes nylon 612, policarbonat o altres materials avançats? Helio t'ajuda a evitar el fracàs de «gairebé ha funcionat»."
+
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"Imprimeix fins a un 30% més ràpid (amb seguretat)\n"
+"Aconsegueix un rendiment real, no un «mode de velocitat» arriscat. Una impressió que normalment triga 8 hores podria baixar a ~5,6 hores."
+
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"Deixa de perdre temps de disseny valuós ajustant\n"
+"Menys impressions de prova i un ajust més ràpid. En lloc de diverses impressions de prova, detecta problemes i imprimeix bé a la primera."
+
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"Redueix la deformació de l'ASA/ABS i altres materials avançats\n"
+"La deformació arruïna les impressions llargues. Helio mostra on és el risc més alt abans d'imprimir i, amb Millora, redueix el risc de deformació gairebé a zero."
+
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"Control de qualitat abans de prémer Imprimir\n"
+"Pensa-ho com una revisió prèvia al vol. Per exemple: si un suport de PC mostra un TQI baix en les nervadures primes, sabràs que has d'ajustar-lo abans d'iniciar una impressió nocturna."
+
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"Peces més resistents amb un clic\n"
+"Millor adhesió i menys fallades fràgils. Per exemple: per al policarbonat, els resultats mostren ~+65% de resistència a la tracció després de l'optimització."
+
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"Estalvia diners en cada impressió\n"
+"Més ràpid + menys fallades = estalvi real."
+
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"Fiabilitat encertada a la primera\n"
+"Menys supervisió, sortida més previsible. Per exemple: una petita granja d'impressió que imprimeix peces de PETG evita sorpreses del tipus «falla a la hora 6» i manté els lots en horari."
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "L'Orca Slicer necessita una actualització"
