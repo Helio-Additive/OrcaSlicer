@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 14:21+0800\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -2431,8 +2431,8 @@ msgstr "記住我的選擇"
 msgid "Click to download new version in default browser: %s"
 msgstr "按一下以在預設瀏覽器中下載新版本：%s"
 
-msgid "OrcaSlicer needs an update"
-msgstr "OrcaSlicer 需要更新"
+msgid "Helio Orca Slicer needs an upgrade"
+msgstr ""
 
 msgid "This is the newest version."
 msgstr "已經是最新版本。"
@@ -2861,6 +2861,17 @@ msgstr "要停止這些上傳並繼續嗎？"
 
 msgid "Ongoing uploads"
 msgstr "正在進行的上傳"
+
+msgid ""
+"This is an experimental build of OrcaSlicer with Helio Additive.\n"
+"\n"
+"It carries features that are still being developed. They are incomplete, they can change or disappear in a later build, and their results are not yet reliable enough to base a real print on.\n"
+"\n"
+"Use the regular release for production work. Experimental features are marked \"experimental\" where they appear."
+msgstr ""
+
+msgid "Experimental build"
+msgstr ""
 
 msgid "Select a G-code file:"
 msgstr "選擇一個 G-code 檔案："
@@ -6778,6 +6789,21 @@ msgstr "層時間（對數）"
 msgid "Pressure Advance"
 msgstr "Pressure Advance"
 
+msgid "Thermal Index (mean)"
+msgstr ""
+
+msgid "Thermal Index (min)"
+msgstr ""
+
+msgid "Thermal Index (max)"
+msgstr ""
+
+msgid "Residual Stress Index"
+msgstr ""
+
+msgid "Hull Shrinkage Index"
+msgstr ""
+
 msgid "Noop"
 msgstr "無操作"
 
@@ -6898,6 +6924,15 @@ msgstr "急衝速度： "
 msgid "PA: "
 msgstr "PA： "
 
+msgid "TI Mean: "
+msgstr ""
+
+msgid "TI Min: "
+msgstr ""
+
+msgid "TI Max: "
+msgstr ""
+
 msgid "mm/s"
 msgstr "mm/s"
 
@@ -6912,6 +6947,15 @@ msgstr "流量"
 
 msgid "Fan speed"
 msgstr "風扇速度"
+
+msgid "TI Min"
+msgstr ""
+
+msgid "TI Mean"
+msgstr ""
+
+msgid "TI Max"
+msgstr ""
 
 msgid "Time"
 msgstr "時間"
@@ -7075,6 +7119,9 @@ msgstr "換料"
 
 msgid "Options"
 msgstr "選項"
+
+msgid "View Summary"
+msgstr ""
 
 msgid "Cost"
 msgstr "成本"
@@ -7536,7 +7583,7 @@ msgid "Size:"
 msgstr "尺寸："
 
 # AI Translated
-#, c-format, boost-format
+#, boost-format
 msgid "Conflicts of G-code paths have been found at layer %d, Z = %.2lfmm. Please separate the conflicted objects farther (%s <-> %s)."
 msgstr "在第 %d 層（Z = %.2lf mm）發現 G-code 路徑衝突。請將有衝突的物件分開得更遠（%s <-> %s）。"
 
@@ -7772,8 +7819,14 @@ msgstr "傳送所有列印板"
 msgid "Send to Multi-device"
 msgstr "傳送給多個列印裝置"
 
+msgid "Unlock faster, more reliable, warp-free prints with Helio Additive."
+msgstr ""
+
 msgid "Slice plate"
 msgstr "切片單一列印板"
+
+msgid "Slice with Helio"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "快速鍵"
@@ -7810,6 +7863,12 @@ msgstr "顯示每日小提示"
 
 msgid "Check for Updates"
 msgstr "檢查更新"
+
+msgid "Helio History"
+msgstr ""
+
+msgid "View Helio simulation and optimization history"
+msgstr ""
 
 #, c-format, boost-format
 msgid "&About %s"
@@ -9512,6 +9571,9 @@ msgstr "跳至"
 msgid "Error:"
 msgstr "錯誤："
 
+msgid "Helio Error:"
+msgstr ""
+
 msgid "Warning:"
 msgstr "警告："
 
@@ -10619,6 +10681,160 @@ msgstr "重新載入時出現錯誤"
 # AI Translated
 msgid "Reload all"
 msgstr "重新載入全部"
+
+msgid "Unsupported Materials Detected"
+msgstr ""
+
+msgid "Some of your selected materials are not directly supported by Helio:\n"
+msgstr ""
+
+msgid "Option 1: Proceed with a reference material"
+msgstr ""
+
+msgid "Select a similar material type to use for simulation:"
+msgstr ""
+
+msgid "Note: Using a reference material may result in approximate or erroneous results."
+msgstr ""
+
+msgid "Proceed Anyway"
+msgstr ""
+
+msgid "Option 2: Go back and change filament selection"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Change your filament selection to use a supported material, then try again."
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Option 3: Refresh supported materials & retry"
+msgstr ""
+
+msgid "Re-fetch the latest supported materials list from Helio and check compatibility again."
+msgstr ""
+
+msgid "Refresh & Retry"
+msgstr ""
+
+msgid "Refreshing supported materials..."
+msgstr ""
+
+msgid "Still synchronizing supported materials. Please try again in a moment."
+msgstr ""
+
+msgid "Refresh failed. Please try again later."
+msgstr ""
+
+msgid "Materials still unsupported. Please choose another option."
+msgstr ""
+
+msgid "A Helio simulation or optimization task is in progress."
+msgstr ""
+
+msgid "Invalid printer preset. Unable to slice with Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential printer match:\n"
+"\n"
+"Your printer: %s\n"
+"Matched printer: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Printer Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Your printer '%s' is not officially supported by Helio.\n"
+"Select a reference printer:"
+msgstr ""
+
+msgid "Unsupported Printer"
+msgstr ""
+
+msgid "The current printer preset cannot be sliced using Helio."
+msgstr ""
+
+msgid "Helio could not determine which nozzle each filament uses. Slice the plate again, then try Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential material match:\n"
+"\n"
+"Your material: %s\n"
+"Matched material: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Material Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid "Helio does not support material %s"
+msgstr ""
+
+msgid ""
+"Warning: Infill combination is currently unsupported by Helio.\n"
+"\n"
+"Proceeding with this setting enabled may return erroneous results.\n"
+"\n"
+"Do you want to continue anyway?"
+msgstr ""
+
+msgid "Helio Warning"
+msgstr ""
+
+msgid "Click the Optimize/Enhance button to start your first optimization."
+msgstr ""
+
+msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
+msgstr ""
+
+msgid "Execution Blocked"
+msgstr ""
+
+msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
+msgstr ""
+
+msgid "Please slice the current plate before starting Helio simulation or optimization."
+msgstr "請先對目前的平台切片，再開始 Helio 模擬或最佳化。"
+
+msgid ""
+"No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
+"Please request a new Helio-PAT."
+msgstr ""
+
+msgid "Regenerate PAT"
+msgstr ""
+
+msgid "Failed to obtain Helio PAT, Click Refresh to obtain it again."
+msgstr ""
+
+msgid "Successfully obtained PAT."
+msgstr ""
+
+msgid "The printer list and material list are being synchronized. Please try again later."
+msgstr ""
+
+msgid "Synchronizing Helio"
+msgstr ""
+
+msgid "Helio could not load the supported printer and material lists. Please check your network connection and API settings, then try again."
+msgstr ""
+
+msgid "Helio Data Load Failed"
+msgstr ""
 
 msgid "There are warnings after slicing models:"
 msgstr "模型切片警告："
@@ -12158,6 +12374,36 @@ msgstr "啟用後，將 OrcaSlicer 設定為開啟 STEP 檔案的預設應用程
 
 msgid "Associate web links to OrcaSlicer"
 msgstr "將網頁連結關聯到 OrcaSlicer"
+
+msgid "Helio"
+msgstr ""
+
+msgid "Helio Cloud Slicing"
+msgstr ""
+
+msgid "Enable Helio processing"
+msgstr ""
+
+msgid "Enable Helio cloud simulation and optimization features"
+msgstr ""
+
+msgid "API Settings"
+msgstr ""
+
+msgid "Personal Access Token (PAT)"
+msgstr ""
+
+msgid "Your Helio API personal access token"
+msgstr ""
+
+msgid "Enter your Helio personal access token"
+msgstr ""
+
+msgid "Experimental: Enable Residual stress analysis"
+msgstr "實驗性功能: 啟用殘留應力分析"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
+msgstr ""
 
 msgid "Developer"
 msgstr "開發者"
@@ -15527,8 +15773,8 @@ msgstr "有可用的新網路外掛。您要安裝它嗎？"
 msgid "A new Network plug-in (%s) is available. Do you want to install it?"
 msgstr "有新的網路外掛程式（%s）可用。要安裝嗎？"
 
-msgid "New version of Orca Slicer"
-msgstr "新版本的 Orca Slicer"
+msgid "New version of Helio Orca Slicer"
+msgstr ""
 
 msgid "Check on Microsoft Store"
 msgstr "在 Microsoft Store 上檢視"
@@ -15654,6 +15900,757 @@ msgstr "無法傳送。按一下「重試」再次嘗試傳送。若重試無效
 
 msgid "reconnect"
 msgstr "重新連線"
+
+msgid "Legal & Activation Terms"
+msgstr "法律與啟用條款"
+
+msgid "Got it"
+msgstr "知道了"
+
+msgid "Failed to get Helio PAT, Click Refresh to obtain it again."
+msgstr "取得 Helio PAT 失敗，請按一下「重新整理」重新取得。"
+
+msgid "Failed to obtain PAT. The quantity limit has been reached, so it cannot be obtained. Click the refresh button to re-obtain PAT."
+msgstr "取得 PAT 失敗。已達到數量上限，無法取得。請按一下「重新整理」按鈕重新取得 PAT。"
+
+msgid "You are activating Helio Additive's advanced simulation services."
+msgstr "您正在啟用 Helio Additive 的進階模擬服務。"
+
+msgid "Software Service Terms && Conditions"
+msgstr "軟體服務條款與條件"
+
+msgid "^"
+msgstr "^"
+
+msgid "Helio Additive"
+msgstr "Helio Additive"
+
+msgid "Helio Additive Privacy Agreement"
+msgstr "Helio Additive 隱私權協議"
+
+msgid "Helio Additive User Agreement"
+msgstr "Helio Additive 使用者協議"
+
+msgid "Unless otherwise specified, Bambu Lab only provides support for the software features officially provided. The slicing evaluation and slicing optimization features based on "
+msgstr "除另有說明外，Bambu Lab 僅為官方提供的軟體功能提供支援。基於 "
+
+msgid "'s cloud service in this software will be developed, operated, provided, and maintained by "
+msgstr "的雲端服務在本軟體中將由 "
+
+msgid ". Helio Additive is responsible for the effectiveness and availability of this service. The optimization feature of this service may modify the default print commands, posing a risk of printer damage. These features will collect necessary user information and data to achieve relevant service functions. Subscriptions and payments may be involved. Please visit "
+msgstr "。Helio Additive 負責本服務的有效性與可用性。本服務的最佳化功能可能會修改預設列印指令，存在損壞印表機的風險。這些功能將收集必要的使用者資訊與資料，以實現相關服務功能。可能涉及訂閱與付款。請造訪 "
+
+msgid " and refer to the "
+msgstr " 並參閱 "
+
+msgid " and "
+msgstr " 和 "
+
+msgid " for detailed information."
+msgstr " 以取得詳細資訊。"
+
+msgid "Meanwhile, you understand that this product is provided to you \"as is\" based on "
+msgstr "您了解，本產品基於 "
+
+msgid "'s services, and Bambu Lab makes no express or implied warranties of any kind, nor can it control the service effects. To the fullest extent permitted by applicable law, Bambu Lab or its licensors/affiliates do not provide any express or implied representations or warranties, including but not limited to warranties regarding merchantability, satisfactory quality, fitness for a particular purpose, accuracy, confidentiality, and non-infringement of third-party rights. Due to the nature of network services, Bambu Lab cannot guarantee that the service will be available at all times, and Bambu Lab reserves the right to terminate the service based on relevant circumstances. You agree not to use this product and its related updates to engage in the following activities:"
+msgstr "的服務按「現狀」提供給您，Bambu Lab 不作任何明示或暗示的保證，也無法控制服務效果。在適用法律允許的最大範圍內，Bambu Lab 或其授權方/關係企業不提供任何明示或暗示的陳述或保證，包括但不限於適售性、令人滿意的品質、特定用途適用性、準確性、機密性及不侵犯第三方權利的保證。由於網路服務的性質，Bambu Lab 無法保證服務隨時可用，並保留依相關情況終止服務的權利。您同意不將本產品及其相關更新用於從事以下活動:"
+
+msgid "1. Copy or use any part of this product outside the authorized scope of Helio Additive and Bambu Lab;"
+msgstr "1. 在 Helio Additive 和 Bambu Lab 授權範圍之外複製或使用本產品的任何部分；"
+
+msgid "2. Attempt to disrupt, bypass, alter, invalidate, or evade any Digital Rights Management system related to and/or an integral part of this product;"
+msgstr "2. 試圖破壞、繞過、變更、使無效或規避與本產品相關和/或作為其組成部分的任何數位版權管理系統；"
+
+msgid "3. Using this software and services for any improper or illegal activities."
+msgstr "3. 將本軟體及服務用於任何不當或非法活動。"
+
+msgid "When you confirm to enable this feature, it means that you have confirmed and agreed to the above statements."
+msgstr "當您確認啟用此功能時，即表示您已確認並同意上述聲明。"
+
+msgid "Special Note && Privacy Policy"
+msgstr "特別說明與隱私權政策"
+
+msgid "This service is provided and hosted by a third party, Helio Additive. All data collection and processing activities are solely managed by Helio Additive, and Orca Slicer assumes no responsibility in this regard. By clicking \"Agree and Proceed\", you agree to Helio Additive's privacy policy."
+msgstr "本服務由第三方 Helio Additive 提供與代管。所有資料收集與處理活動均由 Helio Additive 獨自管理，Orca Slicer 對此不承擔任何責任。按一下「同意並繼續」即表示您同意 Helio Additive 的隱私權政策。"
+
+msgid ""
+"I have read and agree to the terms\n"
+"and policies."
+msgstr ""
+"我已閱讀並同意條款\n"
+"與政策。"
+
+msgid "Agree and Proceed"
+msgstr "同意並繼續"
+
+msgid "Activation Successful!"
+msgstr "啟用成功！"
+
+msgid "Helio Additive is now active. You have unlocked free optimizations!"
+msgstr "Helio Additive 現已啟用。您已解鎖免費最佳化！"
+
+msgid "Applies only when first activated"
+msgstr "僅在首次啟用時適用"
+
+msgid "Run Your First Optimization"
+msgstr "執行您的第一次最佳化"
+
+msgid "You're nearly there! Now that Helio is activated, your first optimization run for faster, more reliable printing takes only minutes! (Now referred to as 'Enhance' or 'Enhancement')"
+msgstr "即將完成！Helio 已啟用，您的第一次最佳化執行只需幾分鐘，即可實現更快、更可靠的列印！（現稱為「Enhance」或「強化」）"
+
+msgid ""
+"Add an object to the build plate, select a material and printer that Helio supports, then slice.\n"
+"\n"
+msgstr ""
+"將物件加入列印平台，選擇 Helio 支援的材料與印表機，然後切片。\n"
+"\n"
+
+msgid "Supported printers and materials"
+msgstr "支援的印表機與材料"
+
+msgid "Copy PAT"
+msgstr "複製 PAT"
+
+msgid ""
+"Personal Access Token (PAT)\n"
+"\n"
+"A secure credential that verifies your identity with Helio services. It's automatically used by OrcaSlicer for optimizations and simulations.\n"
+"\n"
+"You may need to copy this to:\n"
+"• Integrate Helio with other slicers or tools\n"
+"• Use the Helio API directly\n"
+"• Provide to support when troubleshooting"
+msgstr ""
+"個人存取權杖 (PAT)\n"
+"\n"
+"一種安全憑證，用於驗證您在 Helio 服務中的身分。OrcaSlicer 會自動將其用於最佳化與模擬。\n"
+"\n"
+"您可能需要將其複製到:\n"
+"• 將 Helio 與其他切片軟體或工具整合\n"
+"• 直接使用 Helio API\n"
+"• 疑難排解時提供給技術支援"
+
+msgid "Copy successful!"
+msgstr "複製成功！"
+
+msgid "History"
+msgstr "歷史記錄"
+
+msgid "View and download recent optimizations and simulations"
+msgstr "檢視並下載最近的最佳化與模擬"
+
+msgid "Terms of Use"
+msgstr "使用條款"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations."
+msgstr "啟用後，Helio 將在模擬期間執行殘留應力分析。"
+
+msgid "Activation Successful"
+msgstr "啟用成功"
+
+msgid "Assess"
+msgstr "評估"
+
+msgid "Formerly referred to as 'Simulate' or 'Simulation'"
+msgstr "原稱「Simulate」或「模擬」"
+
+msgid "See where it will fail"
+msgstr "查看將在何處失敗"
+
+msgid "Enhance"
+msgstr "強化"
+
+msgid "Formerly referred to as 'Optimize' or 'Optimization'"
+msgstr "原稱「Optimize」或「最佳化」"
+
+msgid "Auto-fix with new speeds"
+msgstr "使用新速度自動修正"
+
+msgid "Environment Temperature"
+msgstr "環境溫度"
+
+msgid "Chamber Temperature"
+msgstr "機殼溫度"
+
+msgid "Refers to the environment temperature of the print (i.e. A-series - room temperature). Changing chamber temperature when running an assessment/simulation allows you to play around with different temperature scenarios."
+msgstr "指列印時的環境溫度（如 A 系列 - 室溫）。在執行評估/模擬時變更機殼溫度，可讓您測試不同的溫度情境。"
+
+msgid "Optional. More accurate temperatures ensures better results."
+msgstr "選填。更準確的溫度可獲得更好的結果。"
+
+msgid "Helio's advanced feature for power users: available post purchase on its official website."
+msgstr "Helio 為進階使用者提供的進階功能：購買後可於其官方網站取得。"
+
+msgid "Account Status"
+msgstr "帳戶狀態"
+
+msgid "Subscription:"
+msgstr "訂閱:"
+
+msgid "Loading subscription status..."
+msgstr "正在載入訂閱狀態..."
+
+msgid "Monthly quota:"
+msgstr "每月配額:"
+
+msgid "Add-ons:"
+msgstr "附加元件:"
+
+msgid "Plans / Upgrades"
+msgstr "方案 / 升級"
+
+msgid "Manage Account"
+msgstr "管理帳戶"
+
+msgid "Environment Settings"
+msgstr "環境設定"
+
+msgid "Uses the chamber temperature from Filament settings when available; otherwise estimates it from the build plate temperature."
+msgstr "若可用，則使用耗材設定中的機殼溫度；否則根據熱床溫度估算。"
+
+msgid "Optimization Settings"
+msgstr "最佳化設定"
+
+msgid "Now referred to as 'Enhance' or 'Enhancement'"
+msgstr "現稱為「Enhance」或「強化」"
+
+msgid "Helio default (recommended)"
+msgstr "Helio 預設（建議）"
+
+msgid "Slicer default"
+msgstr "切片軟體預設"
+
+msgid "Limits"
+msgstr "限制"
+
+msgid "Set your own speed and flow rate limits - or rely on Helio's custom limit settings. With unsupported materials you need to supply your own data or rely on the slicer's built in data."
+msgstr "設定您自己的速度與流量限制，或依賴 Helio 的自訂限制設定。對於不支援的材料，您需要提供自己的資料，或依賴切片軟體內建的資料。"
+
+msgid "Min Velocity"
+msgstr "最小速度"
+
+msgid "Max Velocity"
+msgstr "最大速度"
+
+msgid "Min Volumetric Speed"
+msgstr "最小體積速度"
+
+msgid "Max Volumetric Speed"
+msgstr "最大體積流量"
+
+msgid "Last Trace ID: "
+msgstr "最後追蹤 ID: "
+
+msgid "Click for more details"
+msgstr "按一下以查看更多詳細資訊"
+
+msgid "Enhancement will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Optimize' or 'Optimization')"
+msgstr "強化只需幾分鐘即可完成，視物件大小而定。（後台正在進行大量運算）（原稱「Optimize」或「最佳化」）"
+
+msgid "Assessment will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Simulate' or 'Simulation')"
+msgstr "評估只需幾分鐘即可完成，視物件大小而定。（後台正在進行大量運算）（原稱「Simulate」或「模擬」）"
+
+msgid "Start Free Trial"
+msgstr "開始免費試用"
+
+msgid "Activate your free trial to unlock premium enhancements"
+msgstr "啟用免費試用以解鎖進階強化功能"
+
+msgid "Go to our storefront to purchase more enhancements"
+msgstr "前往我們的商店購買更多強化次數"
+
+msgid "Free Trial"
+msgstr "免費試用"
+
+msgid "Free Trial Expired"
+msgstr "免費試用已到期"
+
+msgid "Your free trial has ended. Explore our plans to continue using premium features."
+msgstr "您的免費試用已結束。請查看我們的方案以繼續使用進階功能。"
+
+msgid "Start your free trial to unlock premium enhancements and faster, warp-free prints!"
+msgstr "開始免費試用，解鎖進階強化功能，獲得更快速且無翹曲的列印！"
+
+msgid "Unlimited*"
+msgstr "無限制*"
+
+msgid "*Fair usage terms apply - click to learn more"
+msgstr "*適用合理使用條款，按一下了解詳情"
+
+msgid "Restrict Helio's fixes to only certain layers, or keep them for all layers - the choice is yours! (Layer 1 attached to the bed is typically skipped.)"
+msgstr "可將 Helio 的修正限制在特定層，或保留於所有層，由您決定！（附著在熱床上的第 1 層通常會被略過。）"
+
+msgid "Print Priority"
+msgstr "列印優先順序"
+
+msgid "Loading print priority options..."
+msgstr "正在載入列印優先順序選項..."
+
+msgid "Fetching material-specific options from Helio API..."
+msgstr "正在從 Helio API 取得特定材料的選項..."
+
+msgid "Preserve Surface Finish"
+msgstr "保留表面光潔度"
+
+msgid "Speed & Strength"
+msgstr "速度與強度"
+
+msgid ""
+"Speed & Strength: Optimizes outer walls for improved performance.\n"
+"Preserve Surface Finish: Maintains original wall speeds to preserve visual finish.\n"
+"\n"
+"Note: Using fallback options - couldn't fetch material-specific settings from API."
+msgstr ""
+"速度與強度: 最佳化外牆以提升效能。\n"
+"保留表面光潔度: 保留原始外牆速度以維持視覺效果。\n"
+"\n"
+"注意: 使用備用選項，無法從 API 取得特定材料的設定。"
+
+msgid "No print priority options available for this material"
+msgstr "此材料沒有可用的列印優先順序選項"
+
+msgid "This material does not support print priority optimization."
+msgstr "此材料不支援列印優先順序最佳化。"
+
+msgid "Optimizes outer walls for improved performance."
+msgstr "最佳化外牆以提升效能。"
+
+msgid "Maintains original wall speeds to preserve visual finish."
+msgstr "保留原始外牆速度以維持視覺效果。"
+
+msgid "Enhance Surface Gloss"
+msgstr "強化表面光澤"
+
+msgid "Optimizes for enhanced surface gloss."
+msgstr "最佳化以強化表面光澤。"
+
+msgid ""
+"Failed to load print priority options from Helio API.\n"
+"Using standard optimization method instead (same as before print priority feature)."
+msgstr ""
+"無法從 Helio API 載入列印優先順序選項。\n"
+"將改用標準最佳化方法（與加入列印優先順序功能前相同）。"
+
+msgid "Failed to obtain Helio PAT. The number of issued PATs has reached the upper limit. Please pay attention to the information on the Helio official website. Click Refresh to get it again once it is available."
+msgstr "無法取得 Helio PAT。已核發的 PAT 數量已達上限。請留意 Helio 官方網站的相關資訊。可用後，按一下「重新整理」重新取得。"
+
+msgid "HELIO ADDITIVE"
+msgstr "HELIO ADDITIVE"
+
+msgid "Print Time Improvement"
+msgstr "列印時間改善"
+
+msgid "Average Improvement"
+msgstr "平均改善"
+
+msgid "Consistency Improvement"
+msgstr "一致性改善"
+
+msgid "Estimate of improvement in print time before and after enhancement"
+msgstr "強化前後列印時間改善的估計值"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - average for the part"
+msgstr "強化後本零件的強度與翹曲改善程度（零件平均值）"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - change in overall consistency"
+msgstr "強化後本零件的強度與翹曲改善程度（整體一致性變化）"
+
+msgid "Your gcode has been improved for the best possible print. To further improve your print please check out our wiki for tips & tricks on what to do next."
+msgstr "您的 G-code 已最佳化，以獲得最佳列印效果。如需進一步改善列印效果，請查看我們的 Wiki，了解技巧與後續步驟。"
+
+msgid "Rate the enhancement based on your expectations. 5 stars means awesome! 1 star means it didn't add much value for you."
+msgstr "請依您的期望為強化效果評分。5 星表示非常好！1 星表示對您的幫助不大。"
+
+msgid "Save the enhanced gcode locally"
+msgstr "將強化後的 G-code 儲存到本機"
+
+msgid "Print Plate"
+msgstr "列印平台"
+
+msgid "Print the enhanced part immediately"
+msgstr "立即列印強化後的零件"
+
+msgid "View Details"
+msgstr "檢視詳細資料"
+
+msgid "Verify Print Success Results"
+msgstr "驗證列印成功結果"
+
+msgid "Simulates the thermal process to confirm your part will print without failure."
+msgstr "模擬熱製程，以確認您的零件可以成功列印而不會失敗。"
+
+msgid "Now referred to as 'Assess' or 'Assessment'"
+msgstr "現稱為「Assess」或「評估」"
+
+msgid "Time saved: "
+msgstr "節省時間: "
+
+msgid "From "
+msgstr "從 "
+
+msgid "Expected Outcome:"
+msgstr "預期結果:"
+
+msgid "Analysis:"
+msgstr "分析:"
+
+msgid "Additional observations:"
+msgstr "其他觀察:"
+
+msgid "Fix suggestions"
+msgstr "修正建議"
+
+msgid "With Enhance Speed & Quality:"
+msgstr "使用強化速度與品質:"
+
+msgid "This is the time that can be saved if you run the Helio Additive Enhance feature. Click the Enhance Speed and Quality button to proceed."
+msgstr "若您執行 Helio Additive 強化功能，可節省這些時間。按一下「強化速度與品質」按鈕繼續。"
+
+msgid "Enhance Speed & Quality"
+msgstr "強化速度與品質"
+
+msgid "Applies Helio's optimized speed/flow/fan strategy."
+msgstr "套用 Helio 最佳化的速度/流量/風扇策略。"
+
+msgid "✅ Will Print"
+msgstr "✅ 可以列印"
+
+msgid "⚠️ May Print with Issues"
+msgstr "⚠️ 可能列印但有問題"
+
+msgid "❌ Likely to Fail"
+msgstr "❌ 可能失敗"
+
+msgid "Thermal conditions are balanced. The part is printing within safe temperature limits."
+msgstr "熱條件平衡。零件正在安全溫度範圍內列印。"
+
+msgid "Material is cooling too rapidly before the next layer is applied. This can cause weak layer bonding, warping, or cracking."
+msgstr "材料在下一層鋪設前冷卻過快。這可能導致層間結合力變弱、翹曲或破裂。"
+
+msgid "Heat is building up in small layers faster than it can dissipate. This may cause sagging or loss of detail in fine features."
+msgstr "熱量在小層中累積的速度快於散出的速度。這可能導致下垂或精細特徵的細節遺失。"
+
+msgid "Ready to print — see suggestions"
+msgstr "可以列印，請查看建議"
+
+msgid "Ready to print"
+msgstr "可以列印"
+
+msgid "Too cold overall — see suggestions"
+msgstr "整體過冷，請查看建議"
+
+msgid "Too hot overall — see suggestions"
+msgstr "整體過熱，請查看建議"
+
+msgid "Your part is ready to print! Thermal conditions are within safe limits."
+msgstr "您的零件已可以列印！熱條件在安全範圍內。"
+
+msgid "Too cold (overall)"
+msgstr "整體過冷"
+
+msgid "The part cools too fast between layers on average. Some layers may behave differently—see observations."
+msgstr "平均而言，零件在層與層之間冷卻過快。部分層的表現可能不同，請查看觀察結果。"
+
+msgid "Too hot (overall)"
+msgstr "整體過熱"
+
+msgid "The part stays too warm between layers on average. Some layers may behave differently—see observations."
+msgstr "平均而言，零件在層與層之間保持過熱。部分層的表現可能不同，請查看觀察結果。"
+
+msgid "Suggestions"
+msgstr "建議"
+
+msgid "Quick fixes (beginner):"
+msgstr "快速修正（新手）:"
+
+msgid "Expert"
+msgstr "專家"
+
+msgid "Helio Flowchart"
+msgstr "Helio 流程圖"
+
+msgid "Fixing cold prints"
+msgstr "修正列印過冷問題"
+
+msgid "Welcome to Helio Additive"
+msgstr "歡迎使用 Helio Additive"
+
+msgid "Know Your Print Will Work — Before You Hit Print"
+msgstr "在按下列印前，了解您的列印將會成功"
+
+msgid "Physics-based analysis and optimization that makes prints faster, stronger, and far more reliable."
+msgstr "以物理為基礎的分析與最佳化，讓列印更快、更強、更可靠。"
+
+msgid "Unlock a world of faster, more reliable printing with Helio's state of the art physics based 3d printing simulation technology."
+msgstr "借助 Helio 先進的以物理為基礎的 3D 列印模擬技術，體驗更快速、更可靠的列印。"
+
+msgid "Fewer Failed Prints"
+msgstr "減少列印失敗"
+
+msgid "Catch issues before printing and improve first-try success."
+msgstr "在列印前發現問題，提高首次列印的成功率。"
+
+msgid "Faster Prints, Better Quality"
+msgstr "列印更快，品質更好"
+
+msgid "Automatically tune speed and extrusion without manual tweaking."
+msgstr "自動調整速度與擠出，無需手動調整。"
+
+msgid "Enable Helio Additive"
+msgstr "啟用 Helio Additive"
+
+msgid "Uninstall"
+msgstr "解除安裝"
+
+msgid "After slicing, click the Helio button to analyze your print."
+msgstr "切片後，按一下 Helio 按鈕分析您的列印。"
+
+msgid "Helio Additive does not change your printer's firmware."
+msgstr "Helio Additive 不會變更您印表機的韌體。"
+
+msgid "Designed to help prints succeed — even if you're new to 3D printing."
+msgstr "即使您是 3D 列印新手，也能協助列印成功。"
+
+msgid "Are you sure you want to uninstall Helio Additive? This will disable all Helio features."
+msgstr "您確定要解除安裝 Helio Additive 嗎？這將停用所有 Helio 功能。"
+
+msgid "Uninstall Helio Additive"
+msgstr "解除安裝 Helio Additive"
+
+msgid "Recent Helio Runs"
+msgstr "最近的 Helio 執行記錄"
+
+msgid "Showing recent completed optimizations and simulations"
+msgstr "顯示最近完成的最佳化與模擬"
+
+msgid "Loading recent runs..."
+msgstr "正在載入最近的執行記錄..."
+
+msgid "No Recent Runs Found"
+msgstr "找不到最近的執行記錄"
+
+msgid "No completed simulations or optimizations found"
+msgstr "找不到已完成的模擬或最佳化"
+
+msgid "Failed to Load History"
+msgstr "載入歷史記錄失敗"
+
+#, c-format, boost-format
+msgid "OPTIMIZATIONS (%d)"
+msgstr "最佳化 (%d)"
+
+#, c-format, boost-format
+msgid "SIMULATIONS (%d)"
+msgstr "模擬 (%d)"
+
+#, c-format, boost-format
+msgid "%d layers"
+msgstr "%d 層"
+
+#, c-format, boost-format
+msgid "Quality: %s | Consistency: %s"
+msgstr "品質: %s | 一致性: %s"
+
+msgid "Download Print G-code"
+msgstr "下載列印用 G-code"
+
+msgid "Download the optimized G-code for printing."
+msgstr "下載用於列印的最佳化 G-code。"
+
+msgid "Download Preview G-code"
+msgstr "下載預覽用 G-code"
+
+msgid "Download G-code with analysis data for preview only. Do not use it for printing."
+msgstr "僅下載含分析資料的 G-code 用於預覽，請勿用於列印。"
+
+msgid "Download the original G-code for printing. Simulation does not modify the print file."
+msgstr "下載用於列印的原始 G-code。模擬不會修改列印檔案。"
+
+msgid "View Results"
+msgstr "檢視結果"
+
+msgid "GCode URL is not available"
+msgstr "GCode 網址無法使用"
+
+msgid "Download Error"
+msgstr "下載錯誤"
+
+msgid "Save Preview G-code"
+msgstr "儲存預覽用 G-code"
+
+msgid "Save Print G-code"
+msgstr "儲存列印用 G-code"
+
+#, c-format, boost-format
+msgid ""
+"GCode file downloaded successfully!\n"
+"\n"
+"Saved to: %s"
+msgstr ""
+"GCode 檔案已成功下載！\n"
+"\n"
+"儲存至: %s"
+
+msgid "Download Complete"
+msgstr "下載完成"
+
+#, c-format, boost-format
+msgid ""
+"Failed to save the GCode file.\n"
+"\n"
+"Check the available disk space and try again.\n"
+"\n"
+"%s"
+msgstr ""
+"無法儲存 GCode 檔案。\n"
+"\n"
+"請檢查可用磁碟空間後再試一次。\n"
+"\n"
+"%s"
+
+#, c-format, boost-format
+msgid "Error saving file: %s"
+msgstr "儲存檔案時發生錯誤: %s"
+
+#, c-format, boost-format
+msgid ""
+"Failed to download GCode file.\n"
+"\n"
+"Error: %s"
+msgstr ""
+"下載 GCode 檔案失敗。\n"
+"\n"
+"錯誤: %s"
+
+msgid "Optimization Details"
+msgstr "最佳化詳細資料"
+
+msgid "Simulation Details"
+msgstr "模擬詳細資料"
+
+#, c-format, boost-format
+msgid "%d seconds ago"
+msgstr "%d 秒前"
+
+#, c-format, boost-format
+msgid "%d minutes ago"
+msgstr "%d 分鐘前"
+
+#, c-format, boost-format
+msgid "%d hours ago"
+msgstr "%d 小時前"
+
+#, c-format, boost-format
+msgid "%d days ago"
+msgstr "%d 天前"
+
+msgid "Print Outcome: WILL_PRINT"
+msgstr "列印結果: WILL_PRINT"
+
+msgid "Print Outcome: MAY_PRINT"
+msgstr "列印結果: MAY_PRINT"
+
+msgid "Print Outcome: LIKELY_FAIL"
+msgstr "列印結果: LIKELY_FAIL"
+
+msgid "Print Outcome: "
+msgstr "列印結果: "
+
+msgid "Helio returned an invalid upload signing response."
+msgstr "Helio 傳回了無效的上傳簽章回應。"
+
+msgid "Helio could not sign the file upload."
+msgstr "Helio 無法為檔案上傳簽章。"
+
+msgid "Failed to create GCodeV3"
+msgstr "建立 GCodeV3 失敗"
+
+msgid "Failed to parse response"
+msgstr "解析回應失敗"
+
+msgid "Helio simulation task failed"
+msgstr "Helio 模擬工作失敗"
+
+msgid "Helio optimization task failed"
+msgstr "Helio 最佳化工作失敗"
+
+msgid "Helio: Process Started"
+msgstr "Helio：已開始處理"
+
+msgid "Helio API endpoint is empty, please check the configuration."
+msgstr "Helio API 端點為空，請檢查設定。"
+
+msgid "Personal assecc token is empty, please fill in the correct token."
+msgstr "個人存取權杖為空，請填入正確的權杖。"
+
+msgid "Helio: Presigned URL Created"
+msgstr "Helio: 已建立預簽章 URL"
+
+#, boost-format
+msgid "Helio: Retrying upload... (attempt %1%/%2%)"
+msgstr "Helio: 正在重試上傳...（第 %1%/%2% 次嘗試）"
+
+msgid "Helio: file succesfully uploaded"
+msgstr "Helio: 檔案上傳成功"
+
+msgid "Please make sure you have the correct API key set in preferences."
+msgstr "請確認已在偏好設定中設定正確的 API 金鑰。"
+
+msgid "Helio: file upload failed"
+msgstr "Helio: 檔案上傳失敗"
+
+msgid "Helio: GCode created successfully"
+msgstr "Helio: GCode 建立成功"
+
+#, boost-format
+msgid "Helio: Retrying... (attempt %1%/%2%)"
+msgstr "Helio: 正在重試...（第 %1%/%2% 次嘗試）"
+
+msgid "Helio: simulation successfully created"
+msgstr "Helio: 模擬建立成功"
+
+msgid "Helio: simulation failed"
+msgstr "Helio: 模擬失敗"
+
+msgid "Helio: connection issue, retrying..."
+msgstr "Helio: 連線發生問題，正在重試..."
+
+msgid "Helio: simulation working"
+msgstr "Helio: 模擬進行中"
+
+msgid "Helio: Simulation check failed"
+msgstr "Helio: 模擬檢查失敗"
+
+msgid "Helio: Failed to create Simulation"
+msgstr "Helio: 建立模擬失敗"
+
+msgid "Helio: Failed to create GCode"
+msgstr "Helio: 建立 GCode 失敗"
+
+msgid "Helio: optimization successfully created"
+msgstr "Helio: 最佳化建立成功"
+
+msgid "Helio: optimization failed"
+msgstr "Helio: 最佳化失敗"
+
+msgid "Helio: optimization working"
+msgstr "Helio: 最佳化進行中"
+
+msgid "Helio: Optimzaion check failed"
+msgstr "Helio: 最佳化檢查失敗"
+
+msgid "Helio: Failed to create Optimization"
+msgstr "Helio: 建立最佳化失敗"
+
+#, boost-format
+msgid "Could not save the G-code file to %1%"
+msgstr "無法將 G-code 檔案儲存至 %1%"
+
+msgid "Helio: GCode downloaded successfully"
+msgstr "Helio: GCode 下載成功"
+
+msgid "Helio: GCode download failed"
+msgstr "Helio: GCode 下載失敗"
 
 msgid "Air Pump"
 msgstr "氣泵"
@@ -16553,6 +17550,27 @@ msgstr "處理檔案名稱格式範本失敗。"
 
 msgid "Printer technology"
 msgstr "列印裝置技術"
+
+msgid "Helio Printer ID"
+msgstr ""
+
+msgid "UUID of the printer provided by Helio"
+msgstr ""
+
+msgid "Initial room airtemp"
+msgstr ""
+
+msgid "Specifies the starting ambient air temperature within the room or environment where the printing process begins."
+msgstr ""
+
+msgid "°C"
+msgstr ""
+
+msgid "Layer Threshold"
+msgstr ""
+
+msgid "LFAM print height, denotes the threshold height at which the ambient temperature stabilizes."
+msgstr ""
 
 msgid "Printable area"
 msgstr "可列印區域"
@@ -25101,9 +26119,6 @@ msgstr "不支援校正"
 
 msgid "Flow Dynamics"
 msgstr "動態流量"
-
-msgid "Max Volumetric Speed"
-msgstr "最大體積流量"
 
 # AI Translated
 #, c-format, boost-format
@@ -40225,3 +41240,77 @@ msgid ""
 msgstr ""
 "避免翹曲\n"
 "您知道嗎？當列印容易翹曲的材料（如 ABS）時，適當提高熱床溫度可以降低翹曲的機率。"
+
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"像專家一樣駕馭尼龍與 PC（及其他進階材料）\n"
+"正在列印尼龍 612、聚碳酸酯或其他進階材料？Helio 幫您避免「差一點就成功」的失敗。"
+
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"列印速度最高提升 30%（安全可靠）\n"
+"真正提升產能，而非冒險的「速度模式」。原本需要 8 小時的列印，可能縮短到 ~5.6 小時。"
+
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"別再把寶貴的設計時間浪費在調校上\n"
+"試印次數更少，調校更快。無需多次試印，Helio 即可偵測問題，一次列印即成功。"
+
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"降低 ASA/ABS 及其他進階材料的翹曲\n"
+"翹曲會毀掉長時間的列印。Helio 在列印前就標示風險最高的部位；搭配「強化」功能，可將翹曲風險降至幾乎為零。"
+
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"按下列印前的品質檢查\n"
+"就像飛行前檢查一樣。例如：若 PC 支架的細肋位顯示 TQI 偏低，您就會知道在開始通宵列印前需要先調整。"
+
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"一鍵獲得更強的零件\n"
+"結合更牢固，脆性斷裂更少。例如：對於聚碳酸酯，最佳化後結果顯示抗拉強度提升 ~+65%。"
+
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"每次列印都省錢\n"
+"更快 + 更少失敗 = 實實在在的節省。"
+
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"首次即可可靠\n"
+"少些看守，輸出更可預測。例如：一間小型列印農場列印 PETG 零件，避免了「第 6 小時失敗」的意外，批次也能如期完成。"
+
+#~ msgid "OrcaSlicer needs an update"
+#~ msgstr "OrcaSlicer 需要更新"
+
+#~ msgid "New version of Orca Slicer"
+#~ msgstr "新版本的 Orca Slicer"
