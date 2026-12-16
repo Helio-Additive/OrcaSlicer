@@ -16630,6 +16630,7 @@ msgstr "Tác vụ mô phỏng Helio thất bại"
 msgid "Helio optimization task failed"
 msgstr "Tác vụ tối ưu hóa Helio thất bại"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: Đã bắt đầu xử lý"
 
@@ -40798,6 +40799,7 @@ msgstr ""
 "Tránh cong vênh\n"
 "Bạn có biết rằng khi in vật liệu dễ cong vênh như ABS, tăng nhiệt độ bàn nóng một cách thích hợp có thể giảm xác suất cong vênh không?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -40807,6 +40809,7 @@ msgstr ""
 "Làm chủ Nylon & PC (và các vật liệu tiên tiến khác) như chuyên gia\n"
 "Bạn đang in Nylon 612, Polycarbonate hoặc vật liệu tiên tiến khác? Helio giúp bạn tránh lỗi “suýt thành công”."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -40816,6 +40819,7 @@ msgstr ""
 "In nhanh hơn tới 30% (an toàn)\n"
 "Thông lượng thực tế, không phải “chế độ tốc độ” rủi ro. Bản in thường mất 8 giờ có thể giảm xuống còn ~5,6 giờ."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -40825,6 +40829,7 @@ msgstr ""
 "Đừng lãng phí thời gian thiết kế quý giá vào việc điều chỉnh\n"
 "Ít bản in thử hơn, tinh chỉnh nhanh hơn. Thay vì in thử nhiều lần, Helio phát hiện vấn đề để bạn in đúng ngay lần đầu."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -40834,6 +40839,7 @@ msgstr ""
 "Giảm cong vênh cho ASA/ABS và các vật liệu tiên tiến khác\n"
 "Cong vênh phá hỏng các bản in dài. Helio cho thấy nơi rủi ro cao nhất trước khi in và, với Nâng cao, giảm rủi ro cong vênh xuống gần như bằng không."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40842,6 +40848,7 @@ msgstr ""
 "Kiểm tra chất lượng trước khi nhấn In\n"
 "Hãy coi đây như bước kiểm tra trước khi bay. Ví dụ: nếu giá đỡ PC cho thấy TQI thấp ở các gân mỏng, bạn sẽ biết cần điều chỉnh trước khi bắt đầu bản in qua đêm."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40850,6 +40857,7 @@ msgstr ""
 "Chi tiết chắc hơn chỉ với một lần nhấp\n"
 "Liên kết tốt hơn, ít hỏng giòn hơn. Ví dụ: với Polycarbonate, kết quả cho thấy độ bền kéo ~+65% sau khi tối ưu hóa."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40858,6 +40866,7 @@ msgstr ""
 "Tiết kiệm chi phí mỗi lần in\n"
 "Nhanh hơn + ít lỗi hơn = tiết kiệm thực sự."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

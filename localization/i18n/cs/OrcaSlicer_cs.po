@@ -16149,6 +16149,7 @@ msgstr "Úloha simulace Helio selhala"
 msgid "Helio optimization task failed"
 msgstr "Úloha optimalizace Helio selhala"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: proces byl spuštěn"
 
@@ -40302,6 +40303,7 @@ msgstr ""
 "Zamezte kroucení\n"
 "Víte, že při tisku materiálů náchylných ke kroucení, jako je ABS, může vhodné zvýšení teploty vyhřívané desky snížit pravděpodobnost kroucení?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -40311,6 +40313,7 @@ msgstr ""
 "Nylon a PC (a další pokročilé materiály) jako profesionál\n"
 "Tisknete nylon 612, polykarbonát nebo jiné pokročilé materiály? Helio vám pomůže vyhnout se selhání typu „téměř to fungovalo“."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -40320,6 +40323,7 @@ msgstr ""
 "Tiskněte až o 30% rychleji (bezpečně)\n"
 "Skutečný výkon, ne riskantní „režim rychlosti“. Tisk, který obvykle trvá 8 hodin, se může zkrátit na ~5,6 hodiny."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -40329,6 +40333,7 @@ msgstr ""
 "Přestaňte plýtvat drahým časem návrhu laděním\n"
 "Méně zkušebních tisků, rychlejší doladění. Místo několika zkušebních tisků Helio odhalí problémy, a vy vytisknete správně na první pokus."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -40338,6 +40343,7 @@ msgstr ""
 "Snižte deformace u ASA/ABS a dalších pokročilých materiálů\n"
 "Deformace zničí dlouhé tisky. Helio ukáže, kde je riziko největší, ještě před tiskem, a s funkcí Vylepšit sníží riziko deformací téměř na nulu."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40346,6 +40352,7 @@ msgstr ""
 "Kontrola kvality před tiskem\n"
 "Představte si to jako předletovou kontrolu. Příklad: pokud držák z PC ukazuje nízké TQI v tenkých žebrech, víte, že je třeba upravit nastavení dřív, než spustíte tisk na přes noc."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40354,6 +40361,7 @@ msgstr ""
 "Pevnější díly jedním kliknutím\n"
 "Lepší spojení, méně křehkých selhání. Příklad: u polykarbonátu výsledky ukazují ~+65% pevnost v tahu po optimalizaci."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40362,6 +40370,7 @@ msgstr ""
 "Šetřete při každém tisku\n"
 "Rychlejší + méně selhání = skutečné úspory."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

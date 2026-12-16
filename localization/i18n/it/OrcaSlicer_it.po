@@ -15944,6 +15944,7 @@ msgstr "Attività di simulazione di Helio non riuscita"
 msgid "Helio optimization task failed"
 msgstr "Attività di ottimizzazione di Helio non riuscita"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: elaborazione avviata"
 
@@ -39860,6 +39861,7 @@ msgstr ""
 "Evita le deformazioni\n"
 "Sapevi che quando si stampano materiali soggetti a deformazioni come l'ABS, aumentare in modo appropriato la temperatura del piano riscaldato può ridurre la probabilità di deformazione?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -39869,6 +39871,7 @@ msgstr ""
 "Nylon e PC (e altri materiali avanzati) come un professionista\n"
 "Stai stampando nylon 612, policarbonato o altri materiali avanzati? Helio ti aiuta a evitare il fallimento del «quasi funzionava»."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -39878,6 +39881,7 @@ msgstr ""
 "Stampa fino al 30% più veloce (in sicurezza)\n"
 "Velocità reale, non una rischiosa «modalità veloce». Una stampa che normalmente richiede 8 ore potrebbe scendere a ~5,6 ore."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -39887,6 +39891,7 @@ msgstr ""
 "Smetti di sprecare tempo di progettazione prezioso nella calibrazione\n"
 "Meno stampe di prova, messa a punto più rapida. Invece di più stampe di test, Helio rileva i problemi e tu stampi bene al primo tentativo."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -39896,6 +39901,7 @@ msgstr ""
 "Riduci la deformazione su ASA/ABS e altri materiali avanzati\n"
 "La deformazione rovina le stampe lunghe. Helio mostra dove il rischio è più alto prima di stampare e, con Potenzia, riduce il rischio di deformazione a quasi zero."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -39904,6 +39910,7 @@ msgstr ""
 "Controllo qualità prima di premere Stampa\n"
 "Pensala come una verifica pre-volo. Esempio: se una staffa in PC mostra un TQI basso nelle nervature sottili, saprai di doverla regolare prima di avviare una stampa notturna."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -39912,6 +39919,7 @@ msgstr ""
 "Parti più resistenti con un clic\n"
 "Migliore adesione, meno rotture fragili. Esempio: per il policarbonato, i risultati mostrano ~+65% di resistenza a trazione dopo l'ottimizzazione."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -39920,6 +39928,7 @@ msgstr ""
 "Risparmia denaro a ogni stampa\n"
 "Più veloce + meno fallimenti = risparmio reale."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"
