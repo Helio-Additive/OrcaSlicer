@@ -104,9 +104,9 @@ static bool parse_warpage_value(std::string_view number, float& value)
     return true;
 }
 
-static bool parse_warpage_fields(std::string_view fields, std::array<float, 9>& values)
+static bool parse_warpage_fields(std::string_view fields, std::array<float, 2>& values)
 {
-    static constexpr std::array<std::string_view, 9> keys = { "wdm", "wdx", "wdy", "wdz", "wr", "wtg", "wts", "whs", "wls" };
+    static constexpr std::array<std::string_view, 2> keys = { "wr", "whs" };
     bool parsed = false;
 
     while (!fields.empty()) {
@@ -2780,8 +2780,8 @@ void GCodeProcessorResult::reset() {
     printer_extruder_id.clear();
     // SKIPPABLE per-type accumulated time.
     skippable_part_time.clear();
-    warpage_wdm_p95 = NAN;
-    warpage_whs_p95 = NAN;
+    has_thermal_index = false;
+    has_warpage.fill(false);
 
     //BBS: add mutex for protection of gcode result
     unlock();
@@ -4260,7 +4260,7 @@ void GCodeProcessor::process_gcode_line(const GCodeReader::GCodeLine& line, bool
         standalone_comment.remove_prefix(comment_begin);
     const bool is_standalone_helio_comment = boost::starts_with(standalone_comment, ";helioadditive=");
     if (m_pending_helio_gcode_id && is_standalone_helio_comment) {
-        std::array<float, 9> warpage_fields{ NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN };
+        std::array<float, 2> warpage_fields{ NAN, NAN };
         if (parse_warpage_fields(standalone_comment.substr(sizeof(";helioadditive=") - 1), warpage_fields)) {
             m_is_helio_gcode = true;
             // calculate_time() may insert speed vertices while processing a move.
@@ -4271,15 +4271,11 @@ void GCodeProcessor::process_gcode_line(const GCodeReader::GCodeLine& line, bool
                  it->type != EMoveType::Color_change && it->type != EMoveType::Pause_Print &&
                  it->type != EMoveType::Custom_GCode; ++it) {
                 auto& move = *it;
-                if (!std::isnan(warpage_fields[0])) move.warpage_displacement    = warpage_fields[0];
-                if (!std::isnan(warpage_fields[1])) move.warpage_disp_x          = warpage_fields[1];
-                if (!std::isnan(warpage_fields[2])) move.warpage_disp_y          = warpage_fields[2];
-                if (!std::isnan(warpage_fields[3])) move.warpage_disp_z          = warpage_fields[3];
-                if (!std::isnan(warpage_fields[4])) move.warpage_risk            = warpage_fields[4];
-                if (!std::isnan(warpage_fields[5])) move.warpage_ti_gradient     = warpage_fields[5];
-                if (!std::isnan(warpage_fields[6])) move.warpage_thermal_strain  = warpage_fields[6];
-                if (!std::isnan(warpage_fields[7])) move.warpage_hull_shrinkage  = warpage_fields[7];
-                if (!std::isnan(warpage_fields[8])) move.warpage_layer_shrinkage = warpage_fields[8];
+                if (!std::isnan(warpage_fields[0])) move.warpage_risk           = warpage_fields[0];
+                if (!std::isnan(warpage_fields[1])) move.warpage_hull_shrinkage = warpage_fields[1];
+                if (move.type == EMoveType::Extrude)
+                    for (size_t i = 0; i < warpage_fields.size(); ++i)
+                        m_result.has_warpage[i] |= !std::isnan(warpage_fields[i]);
             }
         }
     }
@@ -4556,16 +4552,6 @@ void GCodeProcessor::process_tags(const std::string_view comment, bool producers
 
     // Helio thermal index and warpage fields are handled while processing moves so
     // they are available before the corresponding vertex is stored.
-
-    auto parse_warpage_percentile = [comment](const std::string_view prefix, float& value) {
-        if (!boost::starts_with(comment, prefix))
-            return false;
-        parse_warpage_value(comment.substr(prefix.size()), value);
-        return true;
-    };
-    if (parse_warpage_percentile(" WARPAGE_WDM_P95=", m_result.warpage_wdm_p95) ||
-        parse_warpage_percentile(" WARPAGE_WHS_P95=", m_result.warpage_whs_p95))
-        return;
 
     // ;Z: -- the layer Z tag non-BBL printers write.  Only read on a belt printer,
     // where the preview labels its layers with it (GCodeViewer::load_as_gcode);
@@ -7803,13 +7789,6 @@ void GCodeProcessor::store_move_vertex(EMoveType type, EMovePathType path_type, 
         m_thermal_index_max,
         m_warpage_fields[0],
         m_warpage_fields[1],
-        m_warpage_fields[2],
-        m_warpage_fields[3],
-        m_warpage_fields[4],
-        m_warpage_fields[5],
-        m_warpage_fields[6],
-        m_warpage_fields[7],
-        m_warpage_fields[8],
         { 0.0f, 0.0f }, // time
         static_cast<float>(m_layer_id), //layer_duration: set later
         std::max<unsigned int>(1, m_layer_id) - 1,
@@ -7817,6 +7796,14 @@ void GCodeProcessor::store_move_vertex(EMoveType type, EMovePathType path_type, 
         m_object_label_id,
         m_print_z
     });
+
+    // Helio: record which values the extrusions have, so the preview need not scan for them.
+    if (type == EMoveType::Extrude) {
+        // Moves without a thermal index keep the -200 sentinel.
+        m_result.has_thermal_index |= m_thermal_index_mean > -100.0f;
+        for (size_t i = 0; i < m_warpage_fields.size(); ++i)
+            m_result.has_warpage[i] |= !std::isnan(m_warpage_fields[i]);
+    }
 
     if (type == EMoveType::Seam) {
         m_seams_count++;

@@ -53,8 +53,8 @@ Key data flow:
 - `HelioPlateResult` — per-plate result storage on `PartPlate`
 - `HelioCompletionEvent` — carries the thermal preview path, printable path, and quality metrics to the UI thread
 - Thermal Index — parsed from `;helioadditive=` gcode comments in `GCodeProcessor`
-- Warpage metrics — parsed from the same `;helioadditive=` comments (keys `wdm`, `wdx`,
-  `wdy`, `wdz`, `wr`, `wtg`, `wts`, `whs`, `wls`) and from `WARPAGE_*` header tags
+- Warpage metrics — parsed from the same `;helioadditive=` comments (keys `wr`
+  and `whs`; the other keys and the `WARPAGE_*` header tags are ignored)
 - The preview result keeps `preview_gcode_path` as its filename because its line offsets belong
   to the annotated file. Export and printer upload resolve `printable_gcode_path` instead
 - Optimization artifacts remain separate: the original OrcaSlicer G-code is retained unchanged,
@@ -321,10 +321,10 @@ known-limitation note in the release notes) until support is confirmed.
 
 #### `src/slic3r/GUI/LibVGCode/LibVGCodeWrapper.cpp` (+8/-8)
 - **4 positional initializer lists modified**: appended `curr.thermal_index_mean, curr.thermal_index_min, curr.thermal_index_max` to `PathVertex` aggregate initializations
-- Then appended the **9 `curr.warpage_*` floats** after those, so each of the 4 lists now
-  carries **12 trailing floats**
+- Then appended `curr.warpage_risk, curr.warpage_hull_shrinkage` after those, so each of the
+  4 lists now carries **5 trailing floats**
 - Very fragile — if upstream changes `PathVertex` fields or reorders initializer, these break
-- **The failure is silent, and 12 same-typed values make it likelier.** All 12 are `float`,
+- **The failure is silent, because the values share one type.** All 5 are `float`,
   so dropping one, duplicating one, or getting the order wrong still *compiles*: the values
   simply land in the wrong members and the viewer paints wrong colours. There is no
   compiler error to catch it and no test that would. When resolving a conflict here, check
@@ -463,14 +463,16 @@ releases, and `MAX_WALK` steps), so neither is a statement about the whole histo
   while a move is processed, and it skips `Color_change` / `Pause_Print` / `Custom_GCode`
   vertices, which borrow the following move's ID without belonging to it. Omitted fields must
   not overwrite inline values
-- **In `process_tags()`**: ` WARPAGE_WDM_P95=` / ` WARPAGE_WHS_P95=` set the two whole-print
-  percentiles on the result
-- **In `store_move_vertex()`**: 12 positional values appended to the `MoveVertex` aggregate —
-  3 thermal index, then `m_warpage_fields[0..8]`. Same hazard as Rule 5: all 12 are floats, so
+- **In `store_move_vertex()`**: 5 positional values appended to the `MoveVertex` aggregate —
+  3 thermal index, then `m_warpage_fields[0..1]`. Same hazard as Rule 5: all 5 are floats, so
   a wrong order compiles and corrupts the visualisation
+- **Which values are present**: `store_move_vertex()` and the standalone-comment backfill in
+  `process_gcode_line()` set `has_thermal_index` / `has_warpage` on the result for extrusions.
+  The preview menu reads these instead of scanning every move, so a resolution that drops
+  either site hides the Helio views without a compiler error
 - **File-scope helpers**: `parse_warpage_value()` (rejects non-finite and trailing garbage,
-  leaving the previous value intact) and `parse_warpage_fields()` (the `wdm,wdx,wdy,wdz,wr,wtg,wts,whs,wls`
-  key list, whose **order defines the index of every `m_warpage_fields[]` use above**)
+  leaving the previous value intact) and `parse_warpage_fields()` (the `wr,whs`
+  key list; the server also writes seven other keys, which the preview ignores, whose **order defines the index of every `m_warpage_fields[]` use above**)
 - **Role-time accounting** — Helio's, and easy to mistake for upstream's when resolving, since
   nothing in it says `helio`: `TimeMachine::reset()` clears `roles_time`,
   `TimeMachine::calculate_time()` accumulates into it for non-prepare blocks,
@@ -485,7 +487,7 @@ always **keep both sides**, since each line resets a member the other side does 
 
 | function | Helio's lines |
 |---|---|
-| `GCodeProcessorResult::reset()` | `is_helio_gcode = false;` and `warpage_wdm_p95 / warpage_whs_p95 = NAN;` |
+| `GCodeProcessorResult::reset()` | `is_helio_gcode = false;` plus the `has_thermal_index` / `has_warpage` resets |
 | `GCodeProcessor::reset()` | `m_is_helio_gcode = false;` and `m_pending_helio_gcode_id.reset();` |
 | `GCodeProcessor::TimeMachine::reset()` | `roles_time.fill(0.0f);` |
 
@@ -497,15 +499,14 @@ and shows up as stale annotation or a stale pressure-advance value on the *secon
 session.
 
 #### `src/libslic3r/GCode/GCodeProcessor.hpp` (+34/-0 over 8 hunks; the old `+4` was stale — re-measure as above)
-- Added to `GCodeProcessorResult`: `bool is_helio_gcode`, `float warpage_wdm_p95`,
-  `float warpage_whs_p95` (both `NAN`-initialised; `whs` is retained for future use — the hull
-  shrinkage view currently uses a fixed 0..1 colour scale)
-- Added to `MoveVertex`: `thermal_index_mean/min/max` floats, then the 9 `warpage_*` floats
+- Added to `GCodeProcessorResult`: `bool is_helio_gcode`, `bool has_thermal_index`,
+  `std::array<bool, 2> has_warpage`
+- Added to `MoveVertex`: `thermal_index_mean/min/max` floats, then `warpage_risk` and `warpage_hull_shrinkage`
 - Added to `PrintEstimatedStatistics`' per-mode struct: `roles_times`, cleared and
   `shrink_to_fit()`-ed in its `reset()`
 - Added to `TimeMachine`: `std::array<float, erCount> roles_time`
 - Added member variables: `m_thermal_index_mean/min/max`,
-  `std::array<float, 9> m_warpage_fields`, `m_is_helio_gcode`,
+  `std::array<float, 2> m_warpage_fields`, `m_is_helio_gcode`,
   `std::optional<unsigned int> m_pending_helio_gcode_id`
 - Added method: `get_roles_times(ETimeMode)`
 - `#include <cmath>` is Helio's and is load-bearing — the `NAN` initialisers above live in this
@@ -519,8 +520,8 @@ session.
 
 #### `src/libvgcode/src/ViewerImpl.hpp` (+2)
 - 3 new members: `m_thermal_index_mean_range`, `m_thermal_index_min_range`, `m_thermal_index_max_range`
-- Plus `std::array<ColorRange, 9> m_warpage_ranges` — indexed positionally in the order the
-  `EViewType` warpage values are declared, so the enum order and the array index must agree
+- Plus `std::array<ColorRange, 2> m_warpage_ranges` — residual stress index, then hull shrinkage
+  index, both on a fixed 0..1 scale
 
 #### `src/slic3r/GUI/Widgets/TextInput.hpp` (+63)
 - Added `#include <memory>`, `#include <vector>`, forward declaration
@@ -563,25 +564,16 @@ Helio-only test suite needs the same two hunks.
 
 #### `src/libvgcode/include/PathVertex.hpp` (+4)
 - Appended 3 floats to `PathVertex` struct: `thermal_index_mean/min/max`
-- Then appended 9 more: `warpage_displacement`, `warpage_disp_x/y/z`, `warpage_risk`,
-  `warpage_ti_gradient`, `warpage_thermal_strain`, `warpage_hull_shrinkage`,
-  `warpage_layer_shrinkage` — **12 appended floats in total**. The TI three default to
-  `-200.0f` and use a `< -100.0f` sentinel; the warpage nine default to `NAN` and use
-  `std::isnan()`. Do not unify these — the TI sentinel is a real value in the palette range
-- Hull shrinkage deliberately uses the same green-to-red sequential palette as the other
-  non-directional warpage magnitudes. Do not restore the former dark palette during an upstream sync
-- Z displacement is also a non-negative magnitude: keep its sequential palette and `0..WDM_P95`
-  range. Only the signed X/Y displacement components use the diverging `-WDM_P95..+WDM_P95` range
+- Then appended `warpage_risk` and `warpage_hull_shrinkage` — **5 appended floats in total**.
+  The TI three default to `-200.0f` and use a `< -100.0f` sentinel; the two warpage values
+  default to `NAN` and use `std::isnan()`. Do not unify these — the TI sentinel is a real value
+  in the palette range
+- Hull shrinkage deliberately uses the same green-to-red sequential palette as the residual
+  stress index. Do not restore the former dark palette during an upstream sync
 
 #### `src/libvgcode/include/Types.hpp` (+2)
 - Appended 3 enum values to `EViewType`: `ThermalIndexMean`, `ThermalIndexMin`, `ThermalIndexMax`
-- Then 9 more for warpage: `WarpageDisplacement`, `WarpageDispX/Y/Z`, `WarpageRisk`,
-  `WarpageTIGradient`, `WarpageThermalStrain`, `WarpageHullShrinkage`,
-  `WarpageLayerShrinkage` — **12 in total, all inserted before `Tool`**
-- `GCodeViewer.cpp`'s `is_warpage_view()` tests the range
-  `>= WarpageDisplacement && <= WarpageLayerShrinkage`, so **the nine must stay
-  contiguous and in order**. Splitting them, or letting an upstream view type land
-  between them, silently widens or breaks that test
+- Then `WarpageRisk` and `WarpageHullShrinkage` — **5 in total, all inserted before `Tool`**
 - Inserting before `Tool` shifts the numeric value of `Tool` and `COUNT`. That is safe
   today because `EViewType` is never serialized — it appears nowhere in `src/libslic3r/`
   and no `AppConfig` key stores it. If upstream ever starts persisting the view type,
@@ -688,7 +680,7 @@ Files where Helio code is inserted within upstream functions: `Plater.cpp`, `Mai
 
 ### Rule 4: Switch Statement Cases
 Files: `GCodeViewer.cpp`, `ViewerImpl.cpp`.
-- Add `ThermalIndexMean/Min/Max` and the 9 `Warpage*` cases alongside upstream's existing cases
+- Add `ThermalIndexMean/Min/Max` and the 2 `Warpage*` cases alongside upstream's existing cases
 - If upstream reordered `EViewType` enum, match new order
 - If upstream added new view types, ensure TI and warpage cases don't conflict
 - Each simulation view type needs a case in **four** places, and a conflict resolution that
@@ -704,11 +696,11 @@ Files: `GCodeViewer.cpp`, `ViewerImpl.cpp`.
 
 ### Rule 5: Positional Initializer Lists
 File: `LibVGCodeWrapper.cpp`.
-- 4 `PathVertex` aggregate initializations have `thermal_index_mean/min/max` plus the 9
-  `warpage_*` floats appended — **12 trailing floats each**
+- 4 `PathVertex` aggregate initializations have `thermal_index_mean/min/max` plus
+  `warpage_risk` and `warpage_hull_shrinkage` appended — **5 trailing floats each**
 - If upstream changes `PathVertex` struct layout, these MUST be reordered to match
 - If upstream switches from aggregate to designated initializers, convert accordingly
-- Because all 12 are the same type, a wrong order or a dropped value compiles cleanly and
+- Because all 5 are the same type, a wrong order or a dropped value compiles cleanly and
   corrupts the visualization silently. Verify against `PathVertex.hpp` field-by-field;
   matching the *count* is not enough
 
