@@ -5866,31 +5866,10 @@ msgstr ""
 msgid "Thermal Index (max)"
 msgstr ""
 
-msgid "Warpage displacement"
-msgstr ""
-
-msgid "Warpage displacement X"
-msgstr ""
-
-msgid "Warpage displacement Y"
-msgstr ""
-
-msgid "Warpage displacement Z"
-msgstr ""
-
 msgid "Residual Stress Index"
 msgstr ""
 
-msgid "Warpage TI gradient"
-msgstr ""
-
-msgid "Warpage thermal strain"
-msgstr ""
-
 msgid "Hull Shrinkage Index"
-msgstr ""
-
-msgid "Warpage layer shrinkage"
 msgstr ""
 
 msgid "Noop"
@@ -6173,18 +6152,6 @@ msgid "Volumetric flow rate (mm³/s)"
 msgstr ""
 
 msgid "Actual volumetric flow rate (mm³/s)"
-msgstr ""
-
-msgid "Warpage displacement (mm)"
-msgstr ""
-
-msgid "Warpage displacement X (mm)"
-msgstr ""
-
-msgid "Warpage displacement Y (mm)"
-msgstr ""
-
-msgid "Warpage displacement Z (mm)"
 msgstr ""
 
 msgid "Seams"

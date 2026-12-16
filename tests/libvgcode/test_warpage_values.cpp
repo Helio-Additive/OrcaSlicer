@@ -42,32 +42,16 @@ TEST_CASE("warpage validity filtering keeps color ranges finite", "[libvgcode][w
         REQUIRE(std::isfinite(legend_value));
 }
 
-TEST_CASE("all nine warpage fields reject non-finite values", "[libvgcode][warpage]")
+TEST_CASE("warpage views reject non-finite values", "[libvgcode][warpage]")
 {
-    const std::array<float, 3> invalid_values = {
-        std::numeric_limits<float>::infinity(),
-        -std::numeric_limits<float>::infinity(),
-        std::numeric_limits<float>::quiet_NaN()
-    };
-    const std::array<EViewType, 9> view_types = {
-        EViewType::WarpageDisplacement, EViewType::WarpageDispX, EViewType::WarpageDispY,
-        EViewType::WarpageDispZ, EViewType::WarpageRisk, EViewType::WarpageTIGradient,
-        EViewType::WarpageThermalStrain, EViewType::WarpageHullShrinkage, EViewType::WarpageLayerShrinkage
-    };
-    for (float invalid_value : invalid_values) {
+    for (float invalid_value : { std::numeric_limits<float>::infinity(), -std::numeric_limits<float>::infinity(),
+                                 std::numeric_limits<float>::quiet_NaN() }) {
         PathVertex vertex;
-        vertex.warpage_displacement = invalid_value;
-        vertex.warpage_disp_x = invalid_value;
-        vertex.warpage_disp_y = invalid_value;
-        vertex.warpage_disp_z = invalid_value;
-        vertex.warpage_risk = invalid_value;
-        vertex.warpage_ti_gradient = invalid_value;
-        vertex.warpage_thermal_strain = invalid_value;
+        vertex.warpage_risk           = invalid_value;
         vertex.warpage_hull_shrinkage = invalid_value;
-        vertex.warpage_layer_shrinkage = invalid_value;
 
         Viewer viewer;
-        for (EViewType view_type : view_types) {
+        for (EViewType view_type : { EViewType::WarpageRisk, EViewType::WarpageHullShrinkage }) {
             viewer.set_view_type(view_type);
             REQUIRE(viewer.get_vertex_color(vertex) == DUMMY_COLOR);
         }
@@ -98,14 +82,12 @@ TEST_CASE("hull shrinkage coloring does not require thermal index data", "[libvg
     REQUIRE(viewer.get_vertex_color(vertex) == range.get_color_at(vertex.warpage_hull_shrinkage));
 }
 
-TEST_CASE("warpage hull and layer shrinkage use distinct fields", "[libvgcode][warpage]")
+TEST_CASE("residual stress and hull shrinkage use distinct fields", "[libvgcode][warpage]")
 {
     PathVertex vertex;
-    vertex.warpage_hull_shrinkage  = 0.0311f;
-    vertex.warpage_layer_shrinkage = 0.0003f;
+    vertex.warpage_risk           = 0.422f;
+    vertex.warpage_hull_shrinkage = 0.0311f;
 
-    REQUIRE_THAT(get_warpage_value(vertex, EViewType::WarpageHullShrinkage),
-                 Catch::Matchers::WithinAbs(0.0311f, 0.000001f));
-    REQUIRE_THAT(get_warpage_value(vertex, EViewType::WarpageLayerShrinkage),
-                 Catch::Matchers::WithinAbs(0.0003f, 0.000001f));
+    REQUIRE(get_warpage_value(vertex, EViewType::WarpageRisk) == 0.422f);
+    REQUIRE(get_warpage_value(vertex, EViewType::WarpageHullShrinkage) == 0.0311f);
 }

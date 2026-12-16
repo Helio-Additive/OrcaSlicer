@@ -30,7 +30,7 @@ private:
 };
 
 std::vector<GCodeProcessorResult::MoveVertex> process_gcode(const char* gcode, bool* is_helio_gcode = nullptr,
-              std::array<float, 2>* percentiles = nullptr)
+              bool* has_thermal_index = nullptr, std::array<bool, 2>* has_warpage = nullptr)
 {
     // Other tests change this shared tag mode (for example WipeTower2).
     // These fixtures use BBL tags; restore the caller's mode even on exceptions.
@@ -52,8 +52,10 @@ std::vector<GCodeProcessorResult::MoveVertex> process_gcode(const char* gcode, b
     auto&& result = processor.extract_result();
     if (is_helio_gcode != nullptr)
         *is_helio_gcode = result.is_helio_gcode;
-    if (percentiles != nullptr)
-        *percentiles = { result.warpage_wdm_p95, result.warpage_whs_p95 };
+    if (has_thermal_index != nullptr)
+        *has_thermal_index = result.has_thermal_index;
+    if (has_warpage != nullptr)
+        *has_warpage = result.has_warpage;
     return std::move(result.moves);
 }
 
@@ -76,43 +78,33 @@ TEST_CASE("A following Helio comment adds warpage data to the current path", "[G
         ";helioadditive=(wdm=0.0231,wdx=-0.0012,wdy=0.0046,wdz=0.0227,wr=0.422,wtg=-12.3457,wts=0.009449,whs=0.0187,wls=0.009449,element.index=42)\n"
         "G1 X20 E1 ;helioadditive=ti.max=0.9,ti.min=0.8,ti.mean=0.85\n"
         "; unrelated comment\n"
-        ";helioadditive=wdm=1.0\n"
+        ";helioadditive=wr=1.0\n"
         "G1 X30 E1\n"
         ";helioadditive=whs=0.2110\n"
         "G1 X40 E1 ;helioadditive=(ti.max=0.7,ti.min=0.3,ti.mean=0.5,element.index=40)\n"
-        "  ;helioadditive=(wdm=0.04,wls=0.004)\n"
-        "G1 X50 E1 ;helioadditive=(wdx=0.05,wdy=0.06)\n"
+        "  ;helioadditive=(wr=0.04,wls=0.004)\n"
+        "G1 X50 E1 ;helioadditive=(whs=0.05)\n"
         ";helioadditive=(wr=0.7)\n"
-        "G1 X60 E1 ;helioadditive=(wdm=inf,wdx=0.08,wdy=-inf)\n"
-        ";helioadditive=(wdx=nan,wr=inf)\n");
+        "G1 X60 E1 ;helioadditive=(wr=-inf,whs=0.08)\n"
+        ";helioadditive=(whs=nan,wr=inf)\n");
 
     const auto& annotated = extrusion_at(moves, 10.0f);
     CHECK_THAT(annotated.thermal_index_max, WithinAbs(80.0f, 0.001f));
     CHECK_THAT(annotated.thermal_index_min, WithinAbs(20.0f, 0.001f));
     CHECK_THAT(annotated.thermal_index_mean, WithinAbs(40.0f, 0.001f));
-    CHECK_THAT(annotated.warpage_displacement, WithinAbs(0.0231f, 0.000001f));
-    CHECK_THAT(annotated.warpage_disp_x, WithinAbs(-0.0012f, 0.000001f));
-    CHECK_THAT(annotated.warpage_disp_y, WithinAbs(0.0046f, 0.000001f));
-    CHECK_THAT(annotated.warpage_disp_z, WithinAbs(0.0227f, 0.000001f));
     CHECK_THAT(annotated.warpage_risk, WithinAbs(0.422f, 0.000001f));
-    CHECK_THAT(annotated.warpage_ti_gradient, WithinAbs(-12.3457f, 0.000001f));
-    CHECK_THAT(annotated.warpage_thermal_strain, WithinAbs(0.009449f, 0.000001f));
     CHECK_THAT(annotated.warpage_hull_shrinkage, WithinAbs(0.0187f, 0.000001f));
-    CHECK_THAT(annotated.warpage_layer_shrinkage, WithinAbs(0.009449f, 0.000001f));
 
     const auto& separated = extrusion_at(moves, 20.0f);
     CHECK_THAT(separated.thermal_index_mean, WithinAbs(85.0f, 0.001f));
-    CHECK(std::isnan(separated.warpage_displacement));
+    CHECK(std::isnan(separated.warpage_risk));
 
     const auto& partially_backfilled = extrusion_at(moves, 50.0f);
-    CHECK_THAT(partially_backfilled.warpage_disp_x, WithinAbs(0.05f, 0.000001f));
-    CHECK_THAT(partially_backfilled.warpage_disp_y, WithinAbs(0.06f, 0.000001f));
+    CHECK_THAT(partially_backfilled.warpage_hull_shrinkage, WithinAbs(0.05f, 0.000001f));
     CHECK_THAT(partially_backfilled.warpage_risk, WithinAbs(0.7f, 0.000001f));
 
     const auto& non_finite = extrusion_at(moves, 60.0f);
-    CHECK(std::isnan(non_finite.warpage_displacement));
-    CHECK_THAT(non_finite.warpage_disp_x, WithinAbs(0.08f, 0.000001f));
-    CHECK(std::isnan(non_finite.warpage_disp_y));
+    CHECK_THAT(non_finite.warpage_hull_shrinkage, WithinAbs(0.08f, 0.000001f));
     CHECK(std::isnan(non_finite.warpage_risk));
 
     const auto& warpage_only = extrusion_at(moves, 30.0f);
@@ -121,8 +113,7 @@ TEST_CASE("A following Helio comment adds warpage data to the current path", "[G
 
     const auto& indented = extrusion_at(moves, 40.0f);
     CHECK_THAT(indented.thermal_index_mean, WithinAbs(50.0f, 0.001f));
-    CHECK_THAT(indented.warpage_displacement, WithinAbs(0.04f, 0.000001f));
-    CHECK_THAT(indented.warpage_layer_shrinkage, WithinAbs(0.004f, 0.000001f));
+    CHECK_THAT(indented.warpage_risk, WithinAbs(0.04f, 0.000001f));
 }
 
 TEST_CASE("Warpage-only metadata identifies Helio G-code", "[GCode][Helio]")
@@ -211,10 +202,7 @@ TEST_CASE("Standalone warpage metadata survives planner vertex insertions", "[GC
         REQUIRE(move.gcode_id < expected_by_line.size());
         const float expected = expected_by_line[move.gcode_id];
         REQUIRE(std::isfinite(expected));
-        for (float value : { move.warpage_displacement, move.warpage_disp_x, move.warpage_disp_y,
-                            move.warpage_disp_z, move.warpage_risk, move.warpage_ti_gradient,
-                            move.warpage_thermal_strain, move.warpage_hull_shrinkage,
-                            move.warpage_layer_shrinkage }) {
+        for (float value : { move.warpage_risk, move.warpage_hull_shrinkage }) {
             CHECK_THAT(value, WithinAbs(expected, 0.000001f));
         }
     }
@@ -274,10 +262,7 @@ TEST_CASE("Standalone warpage metadata does not annotate events sharing the move
             ++events;
             REQUIRE(move.gcode_id == extrusion.gcode_id);
         }
-        for (float value : { move.warpage_displacement, move.warpage_disp_x, move.warpage_disp_y,
-                            move.warpage_disp_z, move.warpage_risk, move.warpage_ti_gradient,
-                            move.warpage_thermal_strain, move.warpage_hull_shrinkage,
-                            move.warpage_layer_shrinkage }) {
+        for (float value : { move.warpage_risk, move.warpage_hull_shrinkage }) {
             if (is_event)
                 CHECK(std::isnan(value));
             else
@@ -287,31 +272,29 @@ TEST_CASE("Standalone warpage metadata does not annotate events sharing the move
     REQUIRE(events == 1);
 }
 
-TEST_CASE("Warpage percentiles accept complete finite numbers", "[GCode][Helio]")
+TEST_CASE("Parsing records which Helio values the G-code has", "[GCode][Helio]")
 {
-    std::array<float, 2> percentiles;
-    process_gcode("M83\nG1 X1 E1\n; WARPAGE_WDM_P95=5e-1\n; WARPAGE_WHS_P95=0.25\n", nullptr, &percentiles);
-    CHECK_THAT(percentiles[0], WithinAbs(0.5f, 0.000001f));
-    CHECK_THAT(percentiles[1], WithinAbs(0.25f, 0.000001f));
-    process_gcode("M83\nG1 X1 E1\n; WARPAGE_WDM_P95=0\n; WARPAGE_WHS_P95=0\n", nullptr, &percentiles);
-    CHECK(percentiles[0] == 0.0f);
-    CHECK(percentiles[1] == 0.0f);
-}
+    bool                thermal = true;
+    std::array<bool, 2> warpage = { true, true };
 
-TEST_CASE("Invalid warpage percentiles preserve the previous value", "[GCode][Helio]")
-{
-    const size_t field = GENERATE(size_t(0), size_t(1));
-    const auto invalid = GENERATE("", "abc", "0.5xyz", "nan", "inf", "-inf", "1e40", "1e999");
-    const bool has_previous = GENERATE(false, true);
-    const std::string tag = field == 0 ? "; WARPAGE_WDM_P95=" : "; WARPAGE_WHS_P95=";
-    const std::string gcode = std::string("M83\nG1 X1 E1\n") +
-        (has_previous ? tag + "0.25\n" : "") + tag + invalid + "\n";
-    CAPTURE(field, invalid, has_previous);
-    std::array<float, 2> percentiles;
-    process_gcode(gcode.c_str(), nullptr, &percentiles);
-    if (has_previous)
-        CHECK_THAT(percentiles[field], WithinAbs(0.25f, 0.000001f));
-    else
-        CHECK(std::isnan(percentiles[field]));
-    CHECK(std::isnan(percentiles[1 - field]));
+    process_gcode("M83\nG1 X10 E1\n", nullptr, &thermal, &warpage);
+    CHECK_FALSE(thermal);
+    CHECK(warpage == std::array<bool, 2>{ false, false });
+
+    process_gcode("M83\nG1 X10 E1 ;helioadditive=(ti.max=0.8,ti.min=0.2,ti.mean=0.4)\n", nullptr, &thermal, &warpage);
+    CHECK(thermal);
+    CHECK(warpage == std::array<bool, 2>{ false, false });
+
+    // Inline value, then a standalone record after the move.
+    process_gcode("M83\nG1 X10 E1 ;helioadditive=(wr=0.4)\n", nullptr, &thermal, &warpage);
+    CHECK_FALSE(thermal);
+    CHECK(warpage == std::array<bool, 2>{ true, false });
+    process_gcode("M83\nG1 X10 E1\n;helioadditive=(whs=0.2)\n", nullptr, &thermal, &warpage);
+    CHECK_FALSE(thermal);
+    CHECK(warpage == std::array<bool, 2>{ false, true });
+
+    // Values on travel moves and values the preview does not use do not count.
+    process_gcode("M83\nG1 X10\n;helioadditive=(wr=0.4,whs=0.2)\nG1 X20 E1\n;helioadditive=(wdm=0.1)\n", nullptr, &thermal, &warpage);
+    CHECK_FALSE(thermal);
+    CHECK(warpage == std::array<bool, 2>{ false, false });
 }
