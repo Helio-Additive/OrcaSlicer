@@ -15502,6 +15502,7 @@ msgstr "Задача симуляции Helio завершилась с ошиб
 msgid "Helio optimization task failed"
 msgstr "Задача оптимизации Helio завершилась с ошибкой"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: процесс запущен"
 
@@ -39403,6 +39404,7 @@ msgstr ""
 "Предотвращение коробления материала\n"
 "Знаете ли вы, что при печати материалами, склонными к короблению, таких как ABS, повышение температуры подогреваемого стола может снизить эту вероятность?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -39412,6 +39414,7 @@ msgstr ""
 "Нейлон и PC (и другие современные материалы) — как профи\n"
 "Печатаете нейлон 612, поликарбонат или другие современные материалы? Helio поможет избежать провала «почти получилось»."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -39421,6 +39424,7 @@ msgstr ""
 "Печать до 30% быстрее (безопасно)\n"
 "Реальная производительность, а не рискованный «режим скорости». Печать, которая обычно занимает 8 часов, может сократиться примерно до ~5,6 часа."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -39430,6 +39434,7 @@ msgstr ""
 "Перестаньте терять драгоценное время проектирования на настройку\n"
 "Меньше пробных печатей, быстрее подбор параметров. Вместо нескольких пробных печатей Helio выявляет проблемы, и деталь печатается правильно с первого раза."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -39439,6 +39444,7 @@ msgstr ""
 "Уменьшите коробление ASA/ABS и других современных материалов\n"
 "Коробление губит долгие печати. Helio показывает, где риск выше всего, ещё до печати, а с функцией «Улучшение» снижает риск коробления почти до нуля."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -39447,6 +39453,7 @@ msgstr ""
 "Проверка качества перед печатью\n"
 "Думайте об этом как о предполётной проверке. Пример: если держатель из PC показывает низкий TQI в тонких рёбрах, вы поймёте, что нужно настроить параметры до запуска ночной печати."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -39455,6 +39462,7 @@ msgstr ""
 "Прочные детали одним нажатием\n"
 "Лучшее сцепление, меньше хрупких разрушений. Пример: для поликарбоната результаты показывают ~+65% прочности на растяжение после оптимизации."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -39463,6 +39471,7 @@ msgstr ""
 "Экономьте на каждой печати\n"
 "Быстрее + меньше сбоев = реальная экономия."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

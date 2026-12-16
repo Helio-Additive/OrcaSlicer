@@ -16012,6 +16012,7 @@ msgstr "A Helio szimulációs feladat sikertelen"
 msgid "Helio optimization task failed"
 msgstr "A Helio optimalizálási feladat sikertelen"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: a folyamat elindult"
 
@@ -40026,6 +40027,7 @@ msgstr ""
 "Kunkorodás elkerülése\n"
 "Tudtad, hogy a kunkorodásra hajlamos anyagok (például ABS) nyomtatásakor az asztal hőmérsékletének növelése csökkentheti a kunkorodás valószínűségét?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -40035,6 +40037,7 @@ msgstr ""
 "Nylon és PC (és más haladó anyagok) profi módon nyomtatva\n"
 "Nylon 612-t, polikarbonátot vagy más haladó anyagot nyomtat? A Helio segít elkerülni a „majdnem sikerült” hibát."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -40044,6 +40047,7 @@ msgstr ""
 "Akár 30%-kal gyorsabb nyomtatás (biztonságosan)\n"
 "Valódi átbocsátóképesség, nem kockázatos „sebességmód”. Az a nyomtatás, amely általában 8 órát vesz igénybe, akár ~5,6 órára is csökkenhet."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -40053,6 +40057,7 @@ msgstr ""
 "Ne pazarolja a drága tervezési időt hangolásra\n"
 "Kevesebb próbanyomtatás, gyorsabb beállítás. A több próbanyomtatás helyett a Helio felismeri a problémákat, így elsőre jól nyomtathat."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -40062,6 +40067,7 @@ msgstr ""
 "Csökkentse a vetemedést ASA/ABS és más haladó anyagoknál\n"
 "A vetemedés tönkreteszi a hosszú nyomtatásokat. A Helio nyomtatás előtt megmutatja, hol a legnagyobb a kockázat, és a Fokozással a vetemedés kockázatát szinte nullára csökkenti."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40070,6 +40076,7 @@ msgstr ""
 "Minőségellenőrzés a nyomtatás előtt\n"
 "Gondoljon rá úgy, mint egy repülés előtti ellenőrzésre. Példa: ha egy PC-tartó vékony bordáiban alacsony TQI-t mutat, tudni fogja, hogy egy éjszakai nyomtatás előtt módosítania kell."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40078,6 +40085,7 @@ msgstr ""
 "Erősebb alkatrészek egyetlen kattintással\n"
 "Jobb tapadás, kevesebb törékeny meghibásodás. Példa: polikarbonátnál az eredmények az optimalizálás után ~+65% szakítószilárdságot mutatnak."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40086,6 +40094,7 @@ msgstr ""
 "Spóroljon minden nyomtatásnál\n"
 "Gyorsabb + kevesebb hiba = valódi megtakarítás."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

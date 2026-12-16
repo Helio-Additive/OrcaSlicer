@@ -16287,6 +16287,7 @@ msgstr "Helio 仿真任务失败"
 msgid "Helio optimization task failed"
 msgstr "Helio 优化任务失败"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio：已开始处理"
 
@@ -40675,6 +40676,7 @@ msgstr ""
 "避免翘曲\n"
 "您知道吗？打印ABS这类易翘曲材料时，适当提高热床温度可以降低翘曲的概率。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -40684,6 +40686,7 @@ msgstr ""
 "像专家一样驾驭尼龙和 PC（及其他高级材料）\n"
 "打印尼龙 612、聚碳酸酯或其他高级材料？Helio 帮你避免“差一点就成功”的失败。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -40693,6 +40696,7 @@ msgstr ""
 "打印速度最高提升 30%（安全可靠）\n"
 "真正提升吞吐量，而非冒险的“速度模式”。原本需要 8 小时的打印，可能缩短到 ~5.6 小时。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -40702,6 +40706,7 @@ msgstr ""
 "别再把宝贵的设计时间浪费在调参上\n"
 "试打印更少，调校更快。无需多次试打，Helio 即可检测问题，一次打印即成功。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -40711,6 +40716,7 @@ msgstr ""
 "降低 ASA/ABS 及其他高级材料的翘曲\n"
 "翘曲会毁掉长时间的打印。Helio 在打印前就标出风险最高的部位；配合“增强”功能，可将翘曲风险降至几乎为零。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40719,6 +40725,7 @@ msgstr ""
 "按下打印前的质量检查\n"
 "就像飞行前检查一样。例如：若 PC 支架的细筋位显示 TQI 偏低，你就会知道在开始通宵打印前需要先调整。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40727,6 +40734,7 @@ msgstr ""
 "一键获得更强的零件\n"
 "结合更牢固，脆性断裂更少。例如：对于聚碳酸酯，优化后结果显示抗拉强度提升 ~+65%。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40735,6 +40743,7 @@ msgstr ""
 "每次打印都省钱\n"
 "更快 + 更少失败 = 实实在在的节省。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"
