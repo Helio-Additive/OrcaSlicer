@@ -16128,6 +16128,7 @@ msgstr "Ha fallat la tasca de simulació de Helio"
 msgid "Helio optimization task failed"
 msgstr "Ha fallat la tasca d'optimització de Helio"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: s'ha iniciat el procés"
 
@@ -40190,6 +40191,7 @@ msgstr ""
 "Evitar la deformació( warping )\n"
 "Sabíeu que quan imprimiu materials propensos a deformar-se, com ara l'ABS, augmentar adequadament la temperatura del llit pot reduir la probabilitat de deformació?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -40199,6 +40201,7 @@ msgstr ""
 "Domina el nylon i el PC (i altres materials avançats) com un professional\n"
 "Imprimeixes nylon 612, policarbonat o altres materials avançats? Helio t'ajuda a evitar el fracàs de «gairebé ha funcionat»."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -40208,6 +40211,7 @@ msgstr ""
 "Imprimeix fins a un 30% més ràpid (amb seguretat)\n"
 "Aconsegueix un rendiment real, no un «mode de velocitat» arriscat. Una impressió que normalment triga 8 hores podria baixar a ~5,6 hores."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -40217,6 +40221,7 @@ msgstr ""
 "Deixa de perdre temps de disseny valuós ajustant\n"
 "Menys impressions de prova i un ajust més ràpid. En lloc de diverses impressions de prova, detecta problemes i imprimeix bé a la primera."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -40226,6 +40231,7 @@ msgstr ""
 "Redueix la deformació de l'ASA/ABS i altres materials avançats\n"
 "La deformació arruïna les impressions llargues. Helio mostra on és el risc més alt abans d'imprimir i, amb Millora, redueix el risc de deformació gairebé a zero."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40234,6 +40240,7 @@ msgstr ""
 "Control de qualitat abans de prémer Imprimir\n"
 "Pensa-ho com una revisió prèvia al vol. Per exemple: si un suport de PC mostra un TQI baix en les nervadures primes, sabràs que has d'ajustar-lo abans d'iniciar una impressió nocturna."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40242,6 +40249,7 @@ msgstr ""
 "Peces més resistents amb un clic\n"
 "Millor adhesió i menys fallades fràgils. Per exemple: per al policarbonat, els resultats mostren ~+65% de resistència a la tracció després de l'optimització."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40250,6 +40258,7 @@ msgstr ""
 "Estalvia diners en cada impressió\n"
 "Més ràpid + menys fallades = estalvi real."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

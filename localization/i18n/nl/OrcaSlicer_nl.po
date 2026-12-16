@@ -17035,6 +17035,7 @@ msgstr "Helio-simulatietaak mislukt"
 msgid "Helio optimization task failed"
 msgstr "Helio-optimalisatietaak mislukt"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: proces gestart"
 
@@ -42080,6 +42081,7 @@ msgstr ""
 "Kromtrekken voorkomen\n"
 "Wist je dat bij het printen van materialen die gevoelig zijn voor kromtrekken, zoals ABS, een juiste verhoging van de temperatuur van het warmtebed de kans op kromtrekken kan verkleinen?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -42089,6 +42091,7 @@ msgstr ""
 "Nylon en PC (en andere geavanceerde materialen) als een pro printen\n"
 "Nylon 612, polycarbonaat of andere geavanceerde materialen printen? Helio helpt je de ‘bijna goed gegaan’-mislukking te voorkomen."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -42098,6 +42101,7 @@ msgstr ""
 "Print tot 30% sneller (veilig)\n"
 "Echte doorvoer, geen riskante ‘snelheidsmodus’. Een print die normaal 8 uur duurt, kan terugvallen naar ~5,6 uur."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -42107,6 +42111,7 @@ msgstr ""
 "Verspil geen kostbare ontwerptijd aan afstemmen\n"
 "Minder testprints, sneller afstellen. In plaats van meerdere testprints detecteert Helio problemen, zodat je het in één keer goed print."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -42116,6 +42121,7 @@ msgstr ""
 "Verminder kromtrekken bij ASA/ABS en andere geavanceerde materialen\n"
 "Kromtrekken verpest lange prints. Helio toont vóór het printen waar het risico het grootst is en verlaagt met Verbeteren het risico op kromtrekken tot vrijwel nul."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -42124,6 +42130,7 @@ msgstr ""
 "Kwaliteitscontrole voordat je op Print drukt\n"
 "Zie het als een pre-flight check. Voorbeeld: als een PC-beugel een lage TQI toont in dunne ribben, weet je dat je moet aanpassen voordat je aan een nachtprint begint."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -42132,6 +42139,7 @@ msgstr ""
 "Sterkere onderdelen met één klik\n"
 "Betere hechting, minder brosse breuken. Voorbeeld: voor polycarbonaat tonen de resultaten na optimalisatie ~+65% treksterkte."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -42140,6 +42148,7 @@ msgstr ""
 "Bespaar bij elke print\n"
 "Sneller + minder mislukkingen = echte besparing."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

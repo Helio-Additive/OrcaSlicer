@@ -16482,6 +16482,7 @@ msgstr "Helio のシミュレーションタスクが失敗しました"
 msgid "Helio optimization task failed"
 msgstr "Helio の最適化タスクが失敗しました"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio：処理を開始しました"
 
@@ -41274,6 +41275,7 @@ msgstr ""
 "反りを避ける\n"
 "ABSのような反りやすい素材を印刷する場合、ヒートベッドの温度を適切に上げることで、反りが発生する確率を下げることができることをご存知ですか？"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -41283,6 +41285,7 @@ msgstr ""
 "ナイロンとPC（その他の先進材料）をプロのように印刷\n"
 "ナイロン612、ポリカーボネート、その他の先進材料を印刷しますか？Helioは「ほぼ成功」という失敗を防ぐのに役立ちます。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -41292,6 +41295,7 @@ msgstr ""
 "最大30%高速に印刷（安全に）\n"
 "危険な「スピードモード」ではなく、実際のスループットを得られます。通常8時間かかる印刷が、~5.6時間に短縮される可能性があります。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -41301,6 +41305,7 @@ msgstr ""
 "調整に貴重な設計時間を浪費しない\n"
 "試し印刷が減り、調整が速くなります。複数回の試し印刷の代わりにHelioが問題を検出し、初回から正しく印刷できます。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -41310,6 +41315,7 @@ msgstr ""
 "ASA/ABSなどの先進材料での反りを抑制\n"
 "反りは長時間のジョブを台無しにします。Helioは印刷前にリスクが最も高い箇所を示し、「エンハンス」を使えば反りのリスクをほぼゼロまで抑えます。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -41318,6 +41324,7 @@ msgstr ""
 "印刷ボタンを押す前の品質チェック\n"
 "フライト前の点検のようなものです。例：PCブラケットの薄いリブでTQIが低いと表示された場合、一晩の印刷を始める前に調整が必要だとわかります。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -41326,6 +41333,7 @@ msgstr ""
 "ワンクリックでより強い部品\n"
 "接着性が向上し、脆い破損が減ります。例：ポリカーボネートでは、最適化後に~+65%の引張強度が得られた結果が表示されます。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -41334,6 +41342,7 @@ msgstr ""
 "毎回お得に節約\n"
 "速く、失敗が少ない＝実質的な節約。"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

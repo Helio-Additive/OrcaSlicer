@@ -15937,6 +15937,7 @@ msgstr "งานจำลองของ Helio ล้มเหลว"
 msgid "Helio optimization task failed"
 msgstr "งานปรับให้เหมาะสมของ Helio ล้มเหลว"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: เริ่มกระบวนการแล้ว"
 
@@ -39856,6 +39857,7 @@ msgstr ""
 "หลีกเลี่ยงการบิดเบี้ยว\n"
 "คุณรู้หรือไม่ว่าเมื่อพิมพ์วัสดุที่มีแนวโน้มที่จะเกิดการบิดเบี้ยว เช่น ABS การเพิ่มอุณหภูมิฐานพิมพ์อย่างเหมาะสมสามารถลดความน่าจะเป็นของการบิดเบี้ยวได้"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -39865,6 +39867,7 @@ msgstr ""
 "ใช้ไนลอนและ PC (และวัสดุขั้นสูงอื่น ๆ) อย่างมืออาชีพ\n"
 "กำลังพิมพ์ไนลอน 612, โพลีคาร์บอเนต หรือวัสดุขั้นสูงอื่น ๆ อยู่หรือไม่? Helio ช่วยให้คุณหลีกเลี่ยงความล้มเหลวแบบ “เกือบสำเร็จ”"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -39874,6 +39877,7 @@ msgstr ""
 "พิมพ์เร็วขึ้นได้ถึง 30% (อย่างปลอดภัย)\n"
 "ได้อัตราการพิมพ์จริง ไม่ใช่ “โหมดความเร็ว” ที่เสี่ยง งานพิมพ์ที่ปกติใช้เวลา 8 ชั่วโมงอาจลดลงเหลือราว ~5.6 ชั่วโมง"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -39883,6 +39887,7 @@ msgstr ""
 "หยุดเสียเวลาออกแบบอันมีค่าไปกับการปรับแต่ง\n"
 "พิมพ์ทดสอบน้อยลง ปรับตั้งค่าได้เร็วขึ้น แทนที่จะพิมพ์ทดสอบหลายครั้ง Helio ตรวจจับปัญหาให้ เพื่อให้พิมพ์ถูกต้องตั้งแต่ครั้งแรก"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -39892,6 +39897,7 @@ msgstr ""
 "ลดการบิดงอของ ASA/ABS และวัสดุขั้นสูงอื่น ๆ\n"
 "การบิดงอทำลายงานพิมพ์ยาว ๆ Helio แสดงจุดที่มีความเสี่ยงสูงสุดก่อนพิมพ์ และเมื่อใช้ “ปรับปรุง” จะช่วยลดความเสี่ยงการบิดงอให้เกือบเป็นศูนย์"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -39900,6 +39906,7 @@ msgstr ""
 "ตรวจสอบคุณภาพก่อนกดพิมพ์\n"
 "ให้คิดเหมือนการตรวจก่อนบิน ตัวอย่าง: หาก PC bracket แสดงค่า TQI ต่ำที่ซี่บาง ๆ คุณจะรู้ว่าต้องปรับก่อนเริ่มงานพิมพ์ข้ามคืน"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -39908,6 +39915,7 @@ msgstr ""
 "ชิ้นงานแข็งแรงขึ้นในคลิกเดียว\n"
 "การยึดเกาะดีขึ้น ความล้มเหลวแบบเปราะน้อยลง ตัวอย่าง: สำหรับโพลีคาร์บอเนต ผลลัพธ์แสดงความแข็งแรงดึง ~+65% หลังการปรับให้เหมาะสม"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -39916,6 +39924,7 @@ msgstr ""
 "ประหยัดเงินทุกครั้งที่พิมพ์\n"
 "เร็วขึ้น + ความล้มเหลวน้อยลง = การประหยัดที่แท้จริง"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

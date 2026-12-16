@@ -15859,6 +15859,7 @@ msgstr "Helio simülasyon görevi başarısız oldu"
 msgid "Helio optimization task failed"
 msgstr "Helio optimizasyon görevi başarısız oldu"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: işlem başlatıldı"
 
@@ -39956,6 +39957,7 @@ msgstr ""
 "Eğilmeyi önleyin\n"
 "ABS gibi bükülmeye yatkın malzemelere baskı yaparken, ısıtma yatağı sıcaklığının uygun şekilde arttırılmasının bükülme olasılığını azaltabileceğini biliyor muydunuz?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -39965,6 +39967,7 @@ msgstr ""
 "Naylon ve PC'yi (ve diğer gelişmiş malzemeleri) bir profesyonel gibi yazdırın\n"
 "Naylon 612, polikarbonat veya diğer gelişmiş malzemeleri mi yazdırıyorsunuz? Helio, „neredeyse işe yaramıştı“ hatasından kaçınmanıza yardımcı olur."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -39974,6 +39977,7 @@ msgstr ""
 "30%'a kadar daha hızlı yazdırın (güvenli şekilde)\n"
 "Riskli „hız modu“ yerine gerçek üretkenlik. Normalde 8 saat süren bir baskı ~5,6 saate kadar düşebilir."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -39983,6 +39987,7 @@ msgstr ""
 "Ayarlamada değerli tasarım zamanını boşa harcamayın\n"
 "Daha az deneme baskısı, daha hızlı ince ayar. Birden fazla deneme baskısı yerine Helio sorunları tespit eder, böylece ilk seferde doğru yazdırırsınız."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -39992,6 +39997,7 @@ msgstr ""
 "ASA/ABS ve diğer gelişmiş malzemelerde eğrilmeyi azaltın\n"
 "Eğrilme uzun işleri mahveder. Helio, yazdırmadan önce riskin en yüksek olduğu yerleri gösterir ve Geliştir ile eğrilme riskini neredeyse sıfıra indirir."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -40000,6 +40006,7 @@ msgstr ""
 "Yazdır'a basmadan önce kalite kontrolü\n"
 "Bunu bir uçuş öncesi kontrol gibi düşünün. Örnek: bir PC braketinin ince kaburgalarında düşük TQI görürseniz, gece boyu süren bir baskıya başlamadan ayar yapmanız gerektiğini bilirsiniz."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -40008,6 +40015,7 @@ msgstr ""
 "Tek tıklamayla daha sağlam parçalar\n"
 "Daha iyi yapışma, daha az kırılgan arıza. Örnek: polikarbonat için sonuçlar, optimizasyondan sonra ~+65% çekme dayanımı gösterir."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -40016,6 +40024,7 @@ msgstr ""
 "Her baskıda para tasarrufu\n"
 "Daha hızlı + daha az arıza = gerçek tasarruf."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"

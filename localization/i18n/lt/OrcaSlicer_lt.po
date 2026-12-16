@@ -15998,6 +15998,7 @@ msgstr "Helio modeliavimo užduotis nepavyko"
 msgid "Helio optimization task failed"
 msgstr "Helio optimizavimo užduotis nepavyko"
 
+# AI Translated
 msgid "Helio: Process Started"
 msgstr "Helio: procesas pradėtas"
 
@@ -39896,6 +39897,7 @@ msgstr ""
 "Venkite deformacijų (warping)\n"
 "Ar žinojote, kad spausdinant medžiagas, kurios yra linkusios trauktis ir riestis (pvz., ABS), tinkamas kaitinamojo pagrindo temperatūros padidinimas gali sumažinti deformacijų (warping) tikimybę?"
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
 #: materials) Like a Pro]
 msgid ""
@@ -39905,6 +39907,7 @@ msgstr ""
 "Nailonas ir PC (ir kitos pažangios medžiagos) spausdinkite kaip profesionalas\n"
 "Spausdinate nailoną 612, polikarbonatą ar kitas pažangias medžiagas? Helio padeda išvengti gedimo „beveik pavyko“."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
 #: (Safely)]
 msgid ""
@@ -39914,6 +39917,7 @@ msgstr ""
 "Spausdinkite iki 30% greičiau (saugiai)\n"
 "Tikras pralaidumas, o ne rizikingas „greičio režimas“. Spausdinimas, kuris paprastai trunka 8 valandas, gali sutrumpėti iki ~5,6 valandos."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
 #: Tuning]
 msgid ""
@@ -39923,6 +39927,7 @@ msgstr ""
 "Nebeeikvokite brangaus projektavimo laiko derinimui\n"
 "Mažiau bandomųjų spausdinimų, greitesnis derinimas. Vietoj kelių bandymų Helio aptinka problemas, o jūs spausdinate teisingai iš karto."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
 #: advanced materials]
 msgid ""
@@ -39932,6 +39937,7 @@ msgstr ""
 "Sumažinkite ASA/ABS ir kitų pažangių medžiagų deformacijas\n"
 "Deformacijos sugadina ilgus darbus. Helio parodo, kur rizika didžiausia, prieš spausdinant, o naudodamas Tobulinti sumažina deformacijos riziką beveik iki nulio."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
 msgid ""
 "Quality Check Before You Hit Print\n"
@@ -39940,6 +39946,7 @@ msgstr ""
 "Kokybės patikra prieš spausdinimą\n"
 "Galvokite apie tai kaip apie prieškrypties patikrą. Pavyzdys: jei PC laikiklis plonose briaunose rodo žemą TQI, žinosite, kad reikia koreguoti prieš paleidžiant naktinį spausdinimą."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
 msgid ""
 "Stronger Parts With One Click\n"
@@ -39948,6 +39955,7 @@ msgstr ""
 "Stipresnės detalės vienu paspaudimu\n"
 "Geresnis sukibimas, mažiau trapių gedimų. Pavyzdys: polikarbonatui rezultatai po optimizavimo rodo ~+65% tempiamąjį stiprumą."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: Save Money Every Run]
 msgid ""
 "Save Money Every Run\n"
@@ -39956,6 +39964,7 @@ msgstr ""
 "Taupykite kiekvieno spausdinimo metu\n"
 "Greičiau + mažiau gedimų = tikras sutaupymas."
 
+# AI Translated
 #: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
 msgid ""
 "First-Time-Right Reliability\n"
