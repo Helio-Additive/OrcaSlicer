@@ -53,15 +53,8 @@ static bool same_simulation_data(const Slic3r::GCodeProcessorResult::MoveVertex&
     return lhs.thermal_index_mean == rhs.thermal_index_mean &&
            lhs.thermal_index_min == rhs.thermal_index_min &&
            lhs.thermal_index_max == rhs.thermal_index_max &&
-           same_simulation_value(lhs.warpage_displacement, rhs.warpage_displacement) &&
-           same_simulation_value(lhs.warpage_disp_x, rhs.warpage_disp_x) &&
-           same_simulation_value(lhs.warpage_disp_y, rhs.warpage_disp_y) &&
-           same_simulation_value(lhs.warpage_disp_z, rhs.warpage_disp_z) &&
            same_simulation_value(lhs.warpage_risk, rhs.warpage_risk) &&
-           same_simulation_value(lhs.warpage_ti_gradient, rhs.warpage_ti_gradient) &&
-           same_simulation_value(lhs.warpage_thermal_strain, rhs.warpage_thermal_strain) &&
-           same_simulation_value(lhs.warpage_hull_shrinkage, rhs.warpage_hull_shrinkage) &&
-           same_simulation_value(lhs.warpage_layer_shrinkage, rhs.warpage_layer_shrinkage);
+           same_simulation_value(lhs.warpage_hull_shrinkage, rhs.warpage_hull_shrinkage);
 }
 
 Vec3 convert(const Slic3r::Vec3f& v)
@@ -263,8 +256,6 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
     const Slic3r::Transform3d* belt_xform)
 {
     GCodeInputData ret;
-    ret.warpage_wdm_p95 = result.warpage_wdm_p95;
-    ret.warpage_whs_p95 = result.warpage_whs_p95;
 
     // Belt printers: optionally map each vertex DISPLAY position from machine
     // (G-code) space back to model/Cartesian space using the general belt
@@ -318,8 +309,7 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
                 /* ORCA: Add Acceleration visualization support */ curr.acceleration,
                 /* ORCA: Add Jerk visualization support */ curr.jerk,
         /* Helio: Thermal index from simulation */ curr.thermal_index_mean, curr.thermal_index_min, curr.thermal_index_max,
-                curr.warpage_displacement, curr.warpage_disp_x, curr.warpage_disp_y, curr.warpage_disp_z, curr.warpage_risk,
-                curr.warpage_ti_gradient, curr.warpage_thermal_strain, curr.warpage_hull_shrinkage, curr.warpage_layer_shrinkage };
+                curr.warpage_risk, curr.warpage_hull_shrinkage };
 #else
             const libvgcode::PathVertex vertex = { xform_pos(prev.position), curr.height, curr.width, curr.feedrate, prev.actual_feedrate,
                 curr.mm3_per_mm, curr.fan_speed, curr.temperature, convert(curr.extrusion_role), curr_type,
@@ -329,8 +319,7 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
                 /* ORCA: Add Acceleration visualization support */ curr.acceleration,
                 /* ORCA: Add Jerk visualization support */ curr.jerk,
         /* Helio: Thermal index from simulation */ curr.thermal_index_mean, curr.thermal_index_min, curr.thermal_index_max,
-                curr.warpage_displacement, curr.warpage_disp_x, curr.warpage_disp_y, curr.warpage_disp_z, curr.warpage_risk,
-                curr.warpage_ti_gradient, curr.warpage_thermal_strain, curr.warpage_hull_shrinkage, curr.warpage_layer_shrinkage };
+                curr.warpage_risk, curr.warpage_hull_shrinkage };
 #endif // VGCODE_ENABLE_COG_AND_TOOL_MARKERS
             ret.vertices.emplace_back(vertex);
         }
@@ -345,8 +334,7 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
             /* ORCA: Add Acceleration visualization support */ curr.acceleration,
             /* ORCA: Add Jerk visualization support */ curr.jerk,
             /* Helio: Thermal index from simulation */ curr.thermal_index_mean, curr.thermal_index_min, curr.thermal_index_max,
-            curr.warpage_displacement, curr.warpage_disp_x, curr.warpage_disp_y, curr.warpage_disp_z, curr.warpage_risk,
-            curr.warpage_ti_gradient, curr.warpage_thermal_strain, curr.warpage_hull_shrinkage, curr.warpage_layer_shrinkage };
+            curr.warpage_risk, curr.warpage_hull_shrinkage };
 #else
         const libvgcode::PathVertex vertex = { xform_pos(curr.position), curr.height, curr.width, curr.feedrate, curr.actual_feedrate,
             curr.mm3_per_mm, curr.fan_speed, curr.temperature, convert(curr.extrusion_role), curr_type,
@@ -356,8 +344,7 @@ GCodeInputData convert(const Slic3r::GCodeProcessorResult& result, const std::ve
             /* ORCA: Add Acceleration visualization support */ curr.acceleration,
             /* ORCA: Add Jerk visualization support */ curr.jerk,
             /* Helio: Thermal index from simulation */ curr.thermal_index_mean, curr.thermal_index_min, curr.thermal_index_max,
-            curr.warpage_displacement, curr.warpage_disp_x, curr.warpage_disp_y, curr.warpage_disp_z, curr.warpage_risk,
-            curr.warpage_ti_gradient, curr.warpage_thermal_strain, curr.warpage_hull_shrinkage, curr.warpage_layer_shrinkage };
+            curr.warpage_risk, curr.warpage_hull_shrinkage };
 #endif // VGCODE_ENABLE_COG_AND_TOOL_MARKERS
         ret.vertices.emplace_back(vertex);
     }

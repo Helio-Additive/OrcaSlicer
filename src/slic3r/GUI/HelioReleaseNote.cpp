@@ -253,7 +253,7 @@ void HelioStatementDialog::open_url(std::string type)
     std::string helio_privacy_link;
     std::string helio_tou_link;
 
-    if (GUI::wxGetApp().app_config->get("region") == "China") {
+    if (GUI::wxGetApp().app_config->get("language") == "zh_CN") {
         helio_privacy_link = "https://www.helioadditive.com/zh-cn/policies/privacy";
         helio_tou_link =  "https://www.helioadditive.com/zh-cn/policies/terms";
     }
@@ -396,12 +396,12 @@ void HelioStatementDialog::create_legal_page()
     terms_content_panel->SetBackgroundColour(wxColour(55, 55, 59));
     wxBoxSizer* terms_content_sizer = new wxBoxSizer(wxVERTICAL);
     
-    // Get URLs based on region
+    // Get URLs based on the UI language
     std::string helio_home_url = "https://www.helioadditive.com/";
     std::string helio_privacy_url;
     std::string helio_tou_url;
     
-    if (GUI::wxGetApp().app_config->get("region") == "China") {
+    if (GUI::wxGetApp().app_config->get("language") == "zh_CN") {
         helio_privacy_url = "https://www.helioadditive.com/zh-cn/policies/privacy";
         helio_tou_url = "https://www.helioadditive.com/zh-cn/policies/terms";
     } else {
@@ -808,7 +808,7 @@ void HelioStatementDialog::create_pat_page()
     LinkLabel* helio_privacy_link = nullptr;
     LinkLabel* helio_tou_link = nullptr;
     
-    if (GUI::wxGetApp().app_config->get("region") == "China") {
+    if (GUI::wxGetApp().app_config->get("language") == "zh_CN") {
         helio_privacy_link = new LinkLabel(page_pat_panel, _L("Privacy Policy"), "https://www.helioadditive.com/zh-cn/policies/privacy");
         helio_tou_link = new LinkLabel(page_pat_panel, _L("Terms of Use"), "https://www.helioadditive.com/zh-cn/policies/terms");
     } else {
@@ -2519,7 +2519,8 @@ void HelioInputDialog::update_action(int action)
                 auto edited_preset = wxGetApp().preset_bundle->prints.get_edited_preset().config;
                 layer_height = edited_preset.option<ConfigOptionFloat>("layer_height")->value;
             }
-            if (layer_height < 0.2) {
+            // Layer heights are differences of accumulated Z values, so a 0.2 layer can be 0.19999...
+            if (layer_height < 0.2 - EPSILON) {
                 only_advanced_settings = true;
                 use_advanced_settings = true;
                 m_combo_items["limits"]->SetSelection(LIMITS_SLICER_DEFAULT);

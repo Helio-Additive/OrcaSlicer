@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 22:11-0500\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Guislain Cyril, Thomas Lété\n"
@@ -6402,31 +6402,10 @@ msgstr ""
 msgid "Thermal Index (max)"
 msgstr ""
 
-msgid "Warpage displacement"
-msgstr ""
-
-msgid "Warpage displacement X"
-msgstr ""
-
-msgid "Warpage displacement Y"
-msgstr ""
-
-msgid "Warpage displacement Z"
-msgstr ""
-
 msgid "Residual Stress Index"
 msgstr ""
 
-msgid "Warpage TI gradient"
-msgstr ""
-
-msgid "Warpage thermal strain"
-msgstr ""
-
 msgid "Hull Shrinkage Index"
-msgstr ""
-
-msgid "Warpage layer shrinkage"
 msgstr ""
 
 msgid "Noop"
@@ -6722,18 +6701,6 @@ msgstr "Débit volumétrique (mm³/s)"
 
 msgid "Actual volumetric flow rate (mm³/s)"
 msgstr "Débit volumétrique réel (mm³/s)"
-
-msgid "Warpage displacement (mm)"
-msgstr ""
-
-msgid "Warpage displacement X (mm)"
-msgstr ""
-
-msgid "Warpage displacement Y (mm)"
-msgstr ""
-
-msgid "Warpage displacement Z (mm)"
-msgstr ""
 
 msgid "Seams"
 msgstr "Coutures"
@@ -15707,6 +15674,10 @@ msgstr "La tâche de simulation Helio a échoué"
 
 msgid "Helio optimization task failed"
 msgstr "La tâche d'optimisation Helio a échoué"
+
+# AI Translated
+msgid "Helio: Process Started"
+msgstr "Helio : traitement démarré"
 
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Le point de terminaison de l'API Helio est vide, veuillez vérifier la configuration."
@@ -38987,7 +38958,8 @@ msgstr ""
 "Divisez vos impressions en plaques\n"
 "Saviez-vous que vous pouvez diviser un modèle comportant de nombreuses pièces en plaques individuelles prêts à être imprimés ? Cela simplifie le processus de suivi de toutes les pièces."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -39059,7 +39031,8 @@ msgstr ""
 "Améliorer la solidité\n"
 "Saviez-vous que vous pouvez définir un plus grand nombre de parois et une densité de remplissage plus élevée pour améliorer la résistance du modèle ?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -39074,6 +39047,82 @@ msgid ""
 msgstr ""
 "Éviter la déformation\n"
 "Saviez-vous que lors de l’impression de matériaux susceptibles de se déformer, tels que l’ABS, une augmentation appropriée de la température du plateau chauffant peut réduire la probabilité de déformation?"
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"Maîtrisez le nylon et le PC (et d'autres matériaux avancés) comme un pro\n"
+"Vous imprimez du nylon 612, du polycarbonate ou d'autres matériaux avancés ? Helio vous aide à éviter l'échec du « presque réussi »."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"Imprimez jusqu'à 30% plus vite (en toute sécurité)\n"
+"Un vrai débit, pas un « mode vitesse » risqué. Une impression qui prend normalement 8 heures pourrait descendre à ~5,6 heures."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"Ne perdez plus de temps de conception précieux à régler\n"
+"Moins d'impressions d'essai, réglage plus rapide. Au lieu de multiples tests, Helio détecte les problèmes et vous imprimez bien du premier coup."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"Réduisez le gauchissement sur ASA/ABS et autres matériaux avancés\n"
+"Le gauchissement ruine les longues impressions. Helio indique où le risque est le plus élevé avant l'impression et, avec Améliorer, réduit le risque de gauchissement à presque zéro."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"Contrôle qualité avant de lancer l'impression\n"
+"Voyez cela comme une vérification avant le décollage. Exemple : si un support en PC affiche un TQI faible dans les nervures fines, vous saurez qu'il faut ajuster avant de lancer une impression de nuit."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"Des pièces plus solides en un clic\n"
+"Meilleure adhérence, moins de ruptures fragiles. Exemple : pour le polycarbonate, les résultats montrent ~+65% de résistance à la traction après optimisation."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"Économisez à chaque impression\n"
+"Plus rapide + moins d'échecs = de vraies économies."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"Fiabilité dès la première fois\n"
+"Moins de surveillance, résultats plus prévisibles. Exemple : une petite ferme d'impression qui produit des pièces en PETG évite les mauvaises surprises « échec à la 6e heure » et tient ses lots dans les délais."
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "OrcaSlicer doit être mis à jour"
