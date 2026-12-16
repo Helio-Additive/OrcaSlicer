@@ -88,6 +88,6 @@ TEST_CASE("residual stress and hull shrinkage use distinct fields", "[libvgcode]
     vertex.warpage_risk           = 0.422f;
     vertex.warpage_hull_shrinkage = 0.0311f;
 
-    REQUIRE(get_warpage_value(vertex, EViewType::WarpageRisk) == 0.422f);
-    REQUIRE(get_warpage_value(vertex, EViewType::WarpageHullShrinkage) == 0.0311f);
+    REQUIRE_THAT(get_warpage_value(vertex, EViewType::WarpageRisk), Catch::Matchers::WithinAbs(0.422f, 0.000001f));
+    REQUIRE_THAT(get_warpage_value(vertex, EViewType::WarpageHullShrinkage), Catch::Matchers::WithinAbs(0.0311f, 0.000001f));
 }
