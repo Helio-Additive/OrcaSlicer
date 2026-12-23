@@ -289,6 +289,20 @@ returns early when `helio_experimental_features_enabled()`, so experimental buil
 run Helio on those plates for testing while stable builds keep the block (and the
 known-limitation note in the release notes) until support is confirmed.
 
+**Project filaments sidebar uses a `wxGridSizer(2)` — intentional, keep it** (#186).
+Upstream lays the sidebar's filament combos out as two `wxBoxSizer` columns
+(`// BBS: filament double columns` in `init_filament_combo`, the removal path, column
+rebalancing and row-height code). Helio replaced that with `p->sizer_filaments = new
+wxGridSizer(2)`, which keeps rows aligned and keeps the filament numbers and labels in
+step when slots are added or removed — fixing the duplicate numbers and uneven row
+heights reported in #186. It arrived as `702b8f76` (cherry-picked from `ec168ac7` in
+#180, carried into the release branch by #126; `+43/-105` in `Plater.cpp`). No upstream
+release uses `wxGridSizer` here, so `upstream_content.sh` reports upstream's ~43
+column-layout lines as absent and lists `Plater.cpp` as undecidable (#227). That is this
+change, not lost upstream content. **At a sync, keep Helio's grid layout**; if upstream
+edits the column code, re-express the change on the grid rather than restoring the
+columns. The closing comment on #186 has a quick regression check.
+
 **Destructor and cleanup** (at end of file):
 - `Plater::~Plater()` — stops helio background thread
 - Clear helio result on gcode load and reslice
@@ -674,6 +688,8 @@ Files where Helio code is inserted within upstream functions: `Plater.cpp`, `Mai
 - The large handler block goes after `on_slicing_completed()` — find that function and insert after it
 - If upstream renamed `get_slice_result()`, update Helio calls to match
 - If upstream added parameters to functions Helio calls, add defaults
+- Keep the `wxGridSizer(2)` project-filaments sidebar (`sizer_filaments`); do not restore
+  upstream's `// BBS: filament double columns` box-sizer layout (#186, see the Plater.cpp entry)
 - `Plater::~Plater` is Helio's and must stay **below** the complete `Plater::priv`
   definition — it stops the Helio background thread and resets `p` before
   `~wxWindow()` runs `DestroyChildren()`. v2.5.0 added an upstream
