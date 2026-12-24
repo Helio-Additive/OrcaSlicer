@@ -1682,6 +1682,21 @@ push, so nothing unsigned reaches a protected branch. When resolving a conflict
 issue by hand, run the exact `git replace --graft` command from the issue body
 first, or you will face the full (inflated) conflict set instead of the real delta.
 
+**In a shallow clone the graft silently does nothing**: `.git/shallow` overrides
+`git replace` for commits on the shallow boundary, so the merge stops with "refusing to
+merge unrelated histories" (seen on the v2.5.4 sync). Stand-in commits give the same
+three-way merge without any history:
+
+```bash
+A=$(git commit-tree <prev_upstream>^{tree} -m base)
+H=$(git commit-tree <release_tip>^{tree} -p $A -m ours)
+C=$(git commit-tree <new_upstream>^{tree} -p $A -m theirs)
+git checkout -B tmp-sync $H && git merge --no-commit --no-ff $C
+```
+
+Commit the result with `git commit-tree <tree> -p <release_tip>`, so the stand-ins are
+never pushed.
+
 **Never** merge an upstream-sync PR with "Create a merge commit" — it both
 violates the signature rule and re-flattens on the following sync. Always squash.
 
