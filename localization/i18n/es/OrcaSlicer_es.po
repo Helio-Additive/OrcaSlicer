@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 02:27-0500\n"
+"POT-Creation-Date: 2026-12-24 09:23+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Ian A. Bassi <>\n"
 "Language-Team: \n"
@@ -5319,10 +5319,6 @@ msgid "Disable spiral vase mode and set top shell layers above zero to edit top 
 msgstr "Desactive el modo vaso en espiral y establezca «Capas de la cubierta superior» en un valor mayor que cero para editar «Espesor mínimo de la cubierta superior»."
 
 # AI Translated
-msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
-msgstr "Desactive el modo vaso en espiral y establezca «Capas inferiores de cubierta» en un valor mayor que cero para editar «Espesor mínimo de la cubierta inferior»."
-
-# AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
 msgstr "Establezca la aceleración por defecto en un valor mayor que cero para editar la aceleración de cada rol de extrusión."
 
@@ -7056,7 +7052,7 @@ msgstr "Volumen:"
 msgid "Size:"
 msgstr "Tamaño:"
 
-#, boost-format
+#, c-format, boost-format
 msgid "Conflicts of G-code paths have been found at layer %d, Z = %.2lfmm. Please separate the conflicted objects farther (%s <-> %s)."
 msgstr "Se han encontrado conflictos de rutas G-Code en la capa %d, Z = %.2lfmm. Por favor, separe más los objetos en conflicto (%s <-> %s)."
 
@@ -10621,6 +10617,11 @@ msgstr "Triángulos: %1%\n"
 
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Utiliza «Reparar modelo» para arreglar la malla."
+
+#. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
+#, boost-format
+msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
+msgstr ""
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -25762,14 +25763,8 @@ msgstr ""
 "Conjunto de perfiles de filamento del usuario.\n"
 "Se pueden compartir con otros."
 
-msgid "Only display printers with changes to printer, filament, and process presets are displayed."
-msgstr "Mostrar sólo los nombres de impresora con cambios en los perfiles de impresora, filamento y proceso."
-
 msgid "Only display the filament names with changes to filament presets."
 msgstr "Mostrar sólo los nombres de impresora con cambios en los perfiles de filamento."
-
-msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
-msgstr "Sólo se mostrarán los nombres de impresoras con perfiles de impresora de usuario, y cada perfil que elija se exportará como un archivo zip."
 
 msgid ""
 "Only the filament names with user filament presets will be displayed,\n"
@@ -39189,3 +39184,12 @@ msgstr ""
 
 #~ msgid "New version of Orca Slicer"
 #~ msgstr "Nueva versión de Orca Slicer"
+
+#~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
+#~ msgstr "Desactive el modo vaso en espiral y establezca «Capas inferiores de cubierta» en un valor mayor que cero para editar «Espesor mínimo de la cubierta inferior»."
+
+#~ msgid "Only display printers with changes to printer, filament, and process presets are displayed."
+#~ msgstr "Mostrar sólo los nombres de impresora con cambios en los perfiles de impresora, filamento y proceso."
+
+#~ msgid "Only printer names with user printer presets will be displayed, and each preset you choose will be exported as a ZIP archive."
+#~ msgstr "Sólo se mostrarán los nombres de impresoras con perfiles de impresora de usuario, y cada perfil que elija se exportará como un archivo zip."

@@ -304,9 +304,9 @@ ObjectList::ObjectList(wxWindow* parent) :
         else {
             selection_changed();
         }
-#ifndef __WXMSW__
+#ifdef __WXOSX__
         set_tooltip_for_item(this->get_mouse_position_in_control());
-#endif //__WXMSW__
+#endif //__WXOSX__
 
 #ifndef __WXOSX__
         list_manipulation(mouse_pos);
@@ -330,14 +330,14 @@ ObjectList::ObjectList(wxWindow* parent) :
     Bind(wxEVT_CHAR, [this](wxKeyEvent& event) { key_event(event); }); // doesn't work on OSX
 #endif
 
-#ifdef __WXMSW__
+#ifndef __WXOSX__
     GetMainWindow()->Bind(wxEVT_MOTION, [this](wxMouseEvent& event) {
         // BBS
         // this->SetFocus();
         set_tooltip_for_item(this->get_mouse_position_in_control());
         event.Skip();
     });
-#endif //__WXMSW__
+#endif //__WXOSX__
 
     Bind(wxEVT_DATAVIEW_ITEM_CONTEXT_MENU,  &ObjectList::OnContextMenu,     this);
 
@@ -683,7 +683,7 @@ MeshErrorsInfo ObjectList::get_mesh_errors_info(wxString* sidebar_info /*= nullp
 void ObjectList::set_tooltip_for_item(const wxPoint& pt)
 {
     wxDataViewItem item;
-    wxDataViewColumn* col;
+    wxDataViewColumn* col = nullptr;
     HitTest(pt, item, col);
 
     /* GetMainWindow() return window, associated with wxDataViewCtrl.
@@ -691,12 +691,32 @@ void ObjectList::set_tooltip_for_item(const wxPoint& pt)
      * Just this->SetToolTip(tooltip) => has no effect.
      */
 
-    if (!item || GetSelectedItemsCount() > 1)
-    {
-        GetMainWindow()->SetToolTip(""); // hide tooltip
+    wxString tooltip = "";
+    if (item && col && GetSelectedItemsCount() <= 1)
+        tooltip = get_tooltip_for_item(pt, item, col);
+
+    // Called on every mouse move: setting the same text again makes GTK query the tooltip again,
+    // so only set it when the text or the hovered cell changes. The cell matters too: the next
+    // row's identical tooltip must be set again for the tooltip to move there.
+    const bool same_text = GetMainWindow()->GetToolTipText() == tooltip;
+    if (same_text && item == m_tooltip_item && col == m_tooltip_col)
+        return;
+
+    m_tooltip_item = item;
+    m_tooltip_col  = col;
+#ifdef __WXGTK__
+    // GTK leaves a shown tooltip where it is when it is set to the same text. Remove it here so GTK
+    // hides it, and set the text on the next mouse move, which shows it again at the pointer.
+    if (same_text && !tooltip.empty()) {
+        GetMainWindow()->UnsetToolTip();
         return;
     }
+#endif
+    GetMainWindow()->SetToolTip(tooltip);
+}
 
+wxString ObjectList::get_tooltip_for_item(const wxPoint& pt, const wxDataViewItem& item, const wxDataViewColumn* col) const
+{
     wxString tooltip = "";
     ObjectDataViewModelNode* node = (ObjectDataViewModelNode*)item.GetID();
 
@@ -706,7 +726,7 @@ void ObjectList::set_tooltip_for_item(const wxPoint& pt)
             tooltip = _(L("Right click the icon to drop the object settings"));
 #else
             tooltip = _(L("Click the icon to reset all settings of the object"));
-#endif //__WXMSW__
+#endif //__WXOSX__
     }
     else if (col->GetModelColumn() == (unsigned int)colPrint) {
         if (node->IsPrintable() != piUndef)
@@ -714,7 +734,7 @@ void ObjectList::set_tooltip_for_item(const wxPoint& pt)
             tooltip = _(L("Right click the icon to drop the object printable property"));
 #else
             tooltip = _(L("Click the icon to toggle printable properties of the object"));
-#endif //__WXMSW__
+#endif //__WXOSX__
     }
     // BBS
     else if (col->GetModelColumn() == (unsigned int)colSupportPaint) {
@@ -732,15 +752,16 @@ void ObjectList::set_tooltip_for_item(const wxPoint& pt)
     }
     else if (col->GetModelColumn() == (unsigned int)colName && (pt.x >= 2 * wxGetApp().em_unit() && pt.x <= 4 * wxGetApp().em_unit()))
     {
+        // Only an item with a warning icon has mesh errors to describe; skip the work for the others.
         if (const ItemType type = m_objects_model->GetItemType(item);
-            type & (itObject | itVolume)) {
+            (type & (itObject | itVolume)) && m_objects_model->HasWarningIcon(item)) {
             int obj_idx = m_objects_model->GetObjectIdByItem(item);
             int vol_idx = type & itVolume ? m_objects_model->GetVolumeIdByItem(item) : -1;
             tooltip = get_mesh_errors_info(obj_idx, vol_idx).tooltip;
         }
     }
 
-    GetMainWindow()->SetToolTip(tooltip);
+    return tooltip;
 }
 
 int ObjectList::get_selected_obj_idx() const
@@ -1672,9 +1693,12 @@ void ObjectList::list_manipulation(const wxPoint& mouse_pos, bool evt_context_me
 	        extruder_editing();
 	}
 
-#ifndef __WXMSW__
+#ifdef __WXOSX__
     GetMainWindow()->SetToolTip(""); // hide tooltip
-#endif //__WXMSW__
+#else
+    // The click may have changed or removed the icon under the pointer: show its tooltip now, not after the next move.
+    set_tooltip_for_item(this->get_mouse_position_in_control());
+#endif //__WXOSX__
 }
 
 void ObjectList::show_context_menu(const bool evt_context_menu)
@@ -4454,8 +4478,17 @@ wxDataViewItemArray ObjectList::add_volumes_to_object_in_list(size_t obj_idx, st
     return items;
 }
 
+// The renderer keeps the edited item and reads it back when the editor loses focus, also after its node is deleted.
+void ObjectList::cancel_item_editing()
+{
+    for (unsigned int col = 0; col < GetColumnCount(); ++col)
+        if (wxDataViewRenderer* renderer = GetColumn(col)->GetRenderer(); renderer && renderer->GetEditorCtrl())
+            renderer->CancelEditing();
+}
+
 void ObjectList::delete_object_from_list()
 {
+    cancel_item_editing();
     auto item = GetSelection();
     if (!item)
         return;
@@ -4467,16 +4500,19 @@ void ObjectList::delete_object_from_list()
 
 void ObjectList::delete_object_from_list(const size_t obj_idx)
 {
+    cancel_item_editing();
     select_item([this, obj_idx]() { return m_objects_model->Delete(m_objects_model->GetItemById(obj_idx)); });
 }
 
 void ObjectList::delete_volume_from_list(const size_t obj_idx, const size_t vol_idx)
 {
+    cancel_item_editing();
     select_item([this, obj_idx, vol_idx]() { return m_objects_model->Delete(m_objects_model->GetItemByVolumeId(obj_idx, vol_idx)); });
 }
 
 void ObjectList::delete_instance_from_list(const size_t obj_idx, const size_t inst_idx)
 {
+    cancel_item_editing();
     select_item([this, obj_idx, inst_idx]() { return m_objects_model->Delete(m_objects_model->GetItemByInstanceId(obj_idx, inst_idx)); });
 }
 
@@ -4514,6 +4550,7 @@ void ObjectList::delete_from_model_and_list(const std::vector<ItemForDelete>& it
     if (items_for_delete.empty())
         return;
 
+    cancel_item_editing();
     m_prevent_list_events = true;
     //BBS
     bool need_update = false;
@@ -5165,6 +5202,8 @@ void ObjectList::update_selections()
                 int obj_idx = gl_vol->object_idx();
                 int vol_idx = gl_vol->volume_idx();
                 assert(obj_idx >= 0 && vol_idx >= 0);
+                if (obj_idx >= int(m_objects->size()) || vol_idx >= int(object(obj_idx)->volumes.size()))
+                    continue;
                 if (object(obj_idx)->volumes[vol_idx]->is_cut_connector())
                     sels.Add(m_objects_model->GetInfoItemByType(m_objects_model->GetItemById(obj_idx), InfoItemType::CutConnectors));
                 else {
@@ -6868,8 +6907,8 @@ void ObjectList::OnEditingStarted(wxDataViewEvent &event)
     auto column = GetColumn(col);
     const auto renderer = column->GetRenderer();
     if (!renderer->GetEditorCtrl()) {
-        renderer->StartEditing(item, GetItemRect(item, column));
-        if (col == colName) // TODO: for colName editing, disable shortcuts
+        // Layers and ranges open no editor, so no EDITING_DONE would restore the shortcuts.
+        if (renderer->StartEditing(item, GetItemRect(item, column)) && col == colName)
             SetAcceleratorTable(wxNullAcceleratorTable);
     }
 #ifdef __WXOSX__
@@ -6888,8 +6927,8 @@ void ObjectList::OnEditingDone(wxDataViewEvent &event)
             int plate_idx = -1;
             m_objects_model->GetItemType(event.GetItem(), plate_idx);
             if (plate_idx >= 0) {
-                auto plate = wxGetApp().plater()->get_partplate_list().get_plate(plate_idx);
-                m_objects_model->SetCurSelectedPlateFullName(plate_idx, plate->get_plate_name());
+                if (auto plate = wxGetApp().plater()->get_partplate_list().get_plate(plate_idx))
+                    m_objects_model->SetCurSelectedPlateFullName(plate_idx, plate->get_plate_name());
             }
         }
     }
@@ -7010,6 +7049,7 @@ void ObjectList::on_plate_added(PartPlate* part_plate)
 
 void ObjectList::on_plate_deleted(int plate_idx)
 {
+    cancel_item_editing();
     m_objects_model->DeletePlate(plate_idx);
 
     wxDataViewItemArray top_list;
@@ -7021,6 +7061,7 @@ void ObjectList::on_plate_deleted(int plate_idx)
 
 void ObjectList::reload_all_plates(bool notify_partplate)
 {
+    cancel_item_editing();
     m_prevent_canvas_selection_update = true;
 
     // Unselect all objects before deleting them, so that no change of selection is emitted during deletion.
