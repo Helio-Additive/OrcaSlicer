@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 14:21+0800\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2328,8 +2328,8 @@ msgstr "Emlékezz a választásomra"
 msgid "Click to download new version in default browser: %s"
 msgstr "Kattints az új verzió letöltéséhez az alapértelmezett böngészőben: %s"
 
-msgid "OrcaSlicer needs an update"
-msgstr "Az OrcaSlicert frissíteni kell"
+msgid "Helio Orca Slicer needs an upgrade"
+msgstr ""
 
 msgid "This is the newest version."
 msgstr "Ez a legújabb verzió."
@@ -2754,6 +2754,17 @@ msgstr "Megállítod és folytatod?"
 
 msgid "Ongoing uploads"
 msgstr "Folyamatban lévő feltöltések"
+
+msgid ""
+"This is an experimental build of OrcaSlicer with Helio Additive.\n"
+"\n"
+"It carries features that are still being developed. They are incomplete, they can change or disappear in a later build, and their results are not yet reliable enough to base a real print on.\n"
+"\n"
+"Use the regular release for production work. Experimental features are marked \"experimental\" where they appear."
+msgstr ""
+
+msgid "Experimental build"
+msgstr ""
 
 msgid "Select a G-code file:"
 msgstr "Válassz egy G-code fájlt:"
@@ -6516,6 +6527,21 @@ msgstr "Rétegidő (log)"
 msgid "Pressure Advance"
 msgstr "Pressure Advance"
 
+msgid "Thermal Index (mean)"
+msgstr ""
+
+msgid "Thermal Index (min)"
+msgstr ""
+
+msgid "Thermal Index (max)"
+msgstr ""
+
+msgid "Residual Stress Index"
+msgstr ""
+
+msgid "Hull Shrinkage Index"
+msgstr ""
+
 msgid "Noop"
 msgstr "Nincs művelet"
 
@@ -6624,6 +6650,15 @@ msgstr "Rántás: "
 msgid "PA: "
 msgstr "PA: "
 
+msgid "TI Mean: "
+msgstr ""
+
+msgid "TI Min: "
+msgstr ""
+
+msgid "TI Max: "
+msgstr ""
+
 msgid "mm/s"
 msgstr "mm/s"
 
@@ -6638,6 +6673,15 @@ msgstr "Anyagáramlás"
 
 msgid "Fan speed"
 msgstr "Ventilátor fordulatszám"
+
+msgid "TI Min"
+msgstr ""
+
+msgid "TI Mean"
+msgstr ""
+
+msgid "TI Max"
+msgstr ""
 
 msgid "Time"
 msgstr "Idő"
@@ -6799,6 +6843,9 @@ msgstr "Filamentcserék"
 
 msgid "Options"
 msgstr "Opciók"
+
+msgid "View Summary"
+msgstr ""
 
 msgid "Cost"
 msgstr "Költség"
@@ -7235,7 +7282,7 @@ msgid "Size:"
 msgstr "Méret:"
 
 # AI Translated
-#, c-format, boost-format
+#, boost-format
 msgid "Conflicts of G-code paths have been found at layer %d, Z = %.2lfmm. Please separate the conflicted objects farther (%s <-> %s)."
 msgstr "G-code útvonalütközés található a(z) %d. rétegen, Z = %.2lfmm. Helyezd távolabb egymástól az ütköző objektumokat (%s <-> %s)."
 
@@ -7466,8 +7513,14 @@ msgstr "Összes elküldése"
 msgid "Send to Multi-device"
 msgstr "Küldés több eszközre"
 
+msgid "Unlock faster, more reliable, warp-free prints with Helio Additive."
+msgstr ""
+
 msgid "Slice plate"
 msgstr "Tálca szeletelése"
+
+msgid "Slice with Helio"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "Gyorsbillentyűk"
@@ -7505,6 +7558,12 @@ msgstr "A nap tippjének megjelenítése"
 
 msgid "Check for Updates"
 msgstr "Frissítések keresése"
+
+msgid "Helio History"
+msgstr ""
+
+msgid "View Helio simulation and optimization history"
+msgstr ""
 
 #, c-format, boost-format
 msgid "&About %s"
@@ -9141,6 +9200,9 @@ msgstr "Ugrás ide:"
 msgid "Error:"
 msgstr "Hiba:"
 
+msgid "Helio Error:"
+msgstr ""
+
 msgid "Warning:"
 msgstr "Figyelem:"
 
@@ -10218,6 +10280,160 @@ msgstr "Hiba az újratöltés során"
 # AI Translated
 msgid "Reload all"
 msgstr "Összes újratöltése"
+
+msgid "Unsupported Materials Detected"
+msgstr ""
+
+msgid "Some of your selected materials are not directly supported by Helio:\n"
+msgstr ""
+
+msgid "Option 1: Proceed with a reference material"
+msgstr ""
+
+msgid "Select a similar material type to use for simulation:"
+msgstr ""
+
+msgid "Note: Using a reference material may result in approximate or erroneous results."
+msgstr ""
+
+msgid "Proceed Anyway"
+msgstr ""
+
+msgid "Option 2: Go back and change filament selection"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Change your filament selection to use a supported material, then try again."
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Option 3: Refresh supported materials & retry"
+msgstr ""
+
+msgid "Re-fetch the latest supported materials list from Helio and check compatibility again."
+msgstr ""
+
+msgid "Refresh & Retry"
+msgstr ""
+
+msgid "Refreshing supported materials..."
+msgstr ""
+
+msgid "Still synchronizing supported materials. Please try again in a moment."
+msgstr ""
+
+msgid "Refresh failed. Please try again later."
+msgstr ""
+
+msgid "Materials still unsupported. Please choose another option."
+msgstr ""
+
+msgid "A Helio simulation or optimization task is in progress."
+msgstr ""
+
+msgid "Invalid printer preset. Unable to slice with Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential printer match:\n"
+"\n"
+"Your printer: %s\n"
+"Matched printer: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Printer Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Your printer '%s' is not officially supported by Helio.\n"
+"Select a reference printer:"
+msgstr ""
+
+msgid "Unsupported Printer"
+msgstr ""
+
+msgid "The current printer preset cannot be sliced using Helio."
+msgstr ""
+
+msgid "Helio could not determine which nozzle each filament uses. Slice the plate again, then try Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential material match:\n"
+"\n"
+"Your material: %s\n"
+"Matched material: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Material Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid "Helio does not support material %s"
+msgstr ""
+
+msgid ""
+"Warning: Infill combination is currently unsupported by Helio.\n"
+"\n"
+"Proceeding with this setting enabled may return erroneous results.\n"
+"\n"
+"Do you want to continue anyway?"
+msgstr ""
+
+msgid "Helio Warning"
+msgstr ""
+
+msgid "Click the Optimize/Enhance button to start your first optimization."
+msgstr ""
+
+msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
+msgstr ""
+
+msgid "Execution Blocked"
+msgstr ""
+
+msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
+msgstr ""
+
+msgid "Please slice the current plate before starting Helio simulation or optimization."
+msgstr "A Helio szimuláció vagy optimalizálás indítása előtt szeletelje fel az aktuális lapot."
+
+msgid ""
+"No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
+"Please request a new Helio-PAT."
+msgstr ""
+
+msgid "Regenerate PAT"
+msgstr ""
+
+msgid "Failed to obtain Helio PAT, Click Refresh to obtain it again."
+msgstr ""
+
+msgid "Successfully obtained PAT."
+msgstr ""
+
+msgid "The printer list and material list are being synchronized. Please try again later."
+msgstr ""
+
+msgid "Synchronizing Helio"
+msgstr ""
+
+msgid "Helio could not load the supported printer and material lists. Please check your network connection and API settings, then try again."
+msgstr ""
+
+msgid "Helio Data Load Failed"
+msgstr ""
 
 msgid "There are warnings after slicing models:"
 msgstr "A modellek szeletelése a következő figyelmeztetéseket generálta:"
@@ -11711,6 +11927,36 @@ msgstr "Bekapcsolva az OrcaSlicert állítja be alapértelmezett alkalmazáskén
 
 msgid "Associate web links to OrcaSlicer"
 msgstr "Webhivatkozások társítása OrcaSlicerhez"
+
+msgid "Helio"
+msgstr ""
+
+msgid "Helio Cloud Slicing"
+msgstr ""
+
+msgid "Enable Helio processing"
+msgstr ""
+
+msgid "Enable Helio cloud simulation and optimization features"
+msgstr ""
+
+msgid "API Settings"
+msgstr ""
+
+msgid "Personal Access Token (PAT)"
+msgstr ""
+
+msgid "Your Helio API personal access token"
+msgstr ""
+
+msgid "Enter your Helio personal access token"
+msgstr ""
+
+msgid "Experimental: Enable Residual stress analysis"
+msgstr "Kísérleti: maradó feszültség elemzésének engedélyezése"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
+msgstr ""
 
 msgid "Developer"
 msgstr "Fejlesztő"
@@ -14973,8 +15219,8 @@ msgstr "Új hálózati bővítmény érhető el. Szeretnéd telepíteni?"
 msgid "A new Network plug-in (%s) is available. Do you want to install it?"
 msgstr "Új hálózati bővítmény (%s) érhető el. Szeretnéd telepíteni?"
 
-msgid "New version of Orca Slicer"
-msgstr "Az Orca Slicer új verziója"
+msgid "New version of Helio Orca Slicer"
+msgstr ""
 
 # AI Translated
 msgid "Check on Microsoft Store"
@@ -15092,6 +15338,758 @@ msgstr "A küldés sikertelen. Kattints az Újra gombra az ismételt küldési k
 
 msgid "reconnect"
 msgstr "újracsatlakozás"
+
+msgid "Legal & Activation Terms"
+msgstr "Jogi feltételek és aktiválási feltételek"
+
+msgid "Got it"
+msgstr "Rendben"
+
+msgid "Failed to get Helio PAT, Click Refresh to obtain it again."
+msgstr "A Helio PAT lekérése nem sikerült. Kattintson a Frissítés gombra az újbóli lekéréshez."
+
+msgid "Failed to obtain PAT. The quantity limit has been reached, so it cannot be obtained. Click the refresh button to re-obtain PAT."
+msgstr "A PAT lekérése nem sikerült. Elérte a mennyiségi korlátot, ezért nem kérhető le. Kattintson a frissítés gombra a PAT újbóli lekéréséhez."
+
+msgid "You are activating Helio Additive's advanced simulation services."
+msgstr "A Helio Additive speciális szimulációs szolgáltatásait aktiválja."
+
+msgid "Software Service Terms && Conditions"
+msgstr "Szoftverszolgáltatási feltételek && szerződési feltételek"
+
+msgid "^"
+msgstr "^"
+
+msgid "Helio Additive"
+msgstr "Helio Additive"
+
+msgid "Helio Additive Privacy Agreement"
+msgstr "Helio Additive adatvédelmi nyilatkozat"
+
+msgid "Helio Additive User Agreement"
+msgstr "Helio Additive felhasználási megállapodás"
+
+msgid "Unless otherwise specified, Bambu Lab only provides support for the software features officially provided. The slicing evaluation and slicing optimization features based on "
+msgstr "Eltérő megjelölés hiányában a Bambu Lab csak a hivatalosan biztosított szoftverfunkciókhoz nyújt támogatást. A szeletelési értékelési és optimalizálási funkciók, amelyek a Helio "
+
+msgid "'s cloud service in this software will be developed, operated, provided, and maintained by "
+msgstr "felhőszolgáltatásán alapulnak, ezt a szolgáltatást a Helio fejleszti, üzemelteti, nyújtja és tartja karban "
+
+msgid ". Helio Additive is responsible for the effectiveness and availability of this service. The optimization feature of this service may modify the default print commands, posing a risk of printer damage. These features will collect necessary user information and data to achieve relevant service functions. Subscriptions and payments may be involved. Please visit "
+msgstr ". A Helio Additive felel a szolgáltatás hatékonyságáért és elérhetőségéért. A szolgáltatás optimalizálási funkciója módosíthatja az alapértelmezett nyomtatási parancsokat, ami a nyomtató károsodásának kockázatát hordozza. Ezek a funkciók a kapcsolódó szolgáltatási funkciók biztosításához szükséges felhasználói adatokat gyűjtik. Előfizetések és fizetések is szerepelhetnek. Kérjük, keresse fel "
+
+msgid " and refer to the "
+msgstr " és olvassa el a "
+
+msgid " and "
+msgstr " és a "
+
+msgid " for detailed information."
+msgstr " részleteiért."
+
+msgid "Meanwhile, you understand that this product is provided to you \"as is\" based on "
+msgstr "Ugyanakkor tudomásul veszi, hogy ez a termék az Ön számára „olyan, amilyen” formában, a Helio "
+
+msgid "'s services, and Bambu Lab makes no express or implied warranties of any kind, nor can it control the service effects. To the fullest extent permitted by applicable law, Bambu Lab or its licensors/affiliates do not provide any express or implied representations or warranties, including but not limited to warranties regarding merchantability, satisfactory quality, fitness for a particular purpose, accuracy, confidentiality, and non-infringement of third-party rights. Due to the nature of network services, Bambu Lab cannot guarantee that the service will be available at all times, and Bambu Lab reserves the right to terminate the service based on relevant circumstances. You agree not to use this product and its related updates to engage in the following activities:"
+msgstr "szolgáltatásai alapján, a Bambu Lab pedig nem vállal semmilyen kifejezett vagy hallgatólagos garanciát, és nem tudja befolyásolni a szolgáltatás hatásait. Az alkalmazandó jog által megengedett legteljesebb mértékben a Bambu Lab és licencadói, illetve leányvállalatai nem tesznek semmilyen kifejezett vagy hallgatólagos nyilatkozatot vagy garanciát, beleértve, de nem kizárólagosan, a forgalmazhatóságra, a kielégítő minőségre, a meghatározott célra való alkalmasságra, a pontosságra, a bizalmasságra és harmadik felek jogainak meg nem sértésére vonatkozó garanciákat. A hálózati szolgáltatások természetéből adódóan a Bambu Lab nem tudja garantálni, hogy a szolgáltatás mindenkor elérhető lesz, és fenntartja a jogot a szolgáltatás megszüntetésére a körülményeknek megfelelően. Ön vállalja, hogy ezt a terméket és a hozzá kapcsolódó frissítéseket nem használja az alábbi tevékenységekhez:"
+
+msgid "1. Copy or use any part of this product outside the authorized scope of Helio Additive and Bambu Lab;"
+msgstr "1. A termék bármely részét a Helio Additive és a Bambu Lab engedélyezett hatókörén kívül másolni vagy használni;"
+
+msgid "2. Attempt to disrupt, bypass, alter, invalidate, or evade any Digital Rights Management system related to and/or an integral part of this product;"
+msgstr "2. A termékhez kapcsolódó és/vagy annak szerves részét képező bármely digitális jogkezelő rendszert megzavarni, megkerülni, módosítani, érvénytelensíteni vagy kijátszani;"
+
+msgid "3. Using this software and services for any improper or illegal activities."
+msgstr "3. Ezt a szoftvert és szolgáltatásokat bármilyen nem megfelelő vagy jogellenes tevékenységre használni."
+
+msgid "When you confirm to enable this feature, it means that you have confirmed and agreed to the above statements."
+msgstr "Amikor megerősíti a funkció engedélyezését, az azt jelenti, hogy megerősítette és elfogadta a fenti nyilatkozatokat."
+
+msgid "Special Note && Privacy Policy"
+msgstr "Különleges megjegyzés && adatvédelmi nyilatkozat"
+
+msgid "This service is provided and hosted by a third party, Helio Additive. All data collection and processing activities are solely managed by Helio Additive, and Orca Slicer assumes no responsibility in this regard. By clicking \"Agree and Proceed\", you agree to Helio Additive's privacy policy."
+msgstr "Ezt a szolgáltatást egy harmadik fél, a Helio Additive nyújtja és üzemelteti. Minden adatgyűjtési és -feldolgozási tevékenységet kizárólag a Helio Additive kezel, az Orca Slicer ezzel kapcsolatban nem vállal felelősséget. Az „Elfogadom és folytatom” gombra kattintva elfogadja a Helio Additive adatvédelmi szabályzatát."
+
+msgid ""
+"I have read and agree to the terms\n"
+"and policies."
+msgstr ""
+"Elolvastam a feltételeket\n"
+"és szabályzatokat, és egyetértek velük."
+
+msgid "Agree and Proceed"
+msgstr "Elfogadom és folytatom"
+
+msgid "Activation Successful!"
+msgstr "Az aktiválás sikeres!"
+
+msgid "Helio Additive is now active. You have unlocked free optimizations!"
+msgstr "A Helio Additive mostantól aktív. Ingyenes optimalizálásokat oldott fel!"
+
+msgid "Applies only when first activated"
+msgstr "Csak az első aktiváláskor érvényes"
+
+msgid "Run Your First Optimization"
+msgstr "Futtassa az első optimalizálást"
+
+msgid "You're nearly there! Now that Helio is activated, your first optimization run for faster, more reliable printing takes only minutes! (Now referred to as 'Enhance' or 'Enhancement')"
+msgstr "Majdnem kész! Most, hogy a Helio aktív, az első, gyorsabb és megbízhatóbb nyomtatást eredményező optimalizálás csak néhány percet vesz igénybe! (Ma már „Fokozás” vagy „Fokozás” néven hivatkozunk rá)"
+
+msgid ""
+"Add an object to the build plate, select a material and printer that Helio supports, then slice.\n"
+"\n"
+msgstr ""
+"Helyezzen egy objektumot a nyomtatólapra, válasszon a Helio által támogatott anyagot és nyomtatót, majd szeleteljen.\n"
+"\n"
+
+msgid "Supported printers and materials"
+msgstr "Támogatott nyomtatók és anyagok"
+
+msgid "Copy PAT"
+msgstr "PAT másolása"
+
+msgid ""
+"Personal Access Token (PAT)\n"
+"\n"
+"A secure credential that verifies your identity with Helio services. It's automatically used by OrcaSlicer for optimizations and simulations.\n"
+"\n"
+"You may need to copy this to:\n"
+"• Integrate Helio with other slicers or tools\n"
+"• Use the Helio API directly\n"
+"• Provide to support when troubleshooting"
+msgstr ""
+"Személyes hozzáférési token (PAT)\n"
+"\n"
+"Biztonságos hitelesítő adat, amely igazolja az Ön személyazonosságát a Helio szolgáltatásokban. Az OrcaSlicer automatikusan használja optimalizálásokhoz és szimulációkhoz.\n"
+"\n"
+"Szükség lehet arra, hogy ezt átmásolja:\n"
+"• a Helio integrálásához más szeletelőkkel vagy eszközökkel\n"
+"• a Helio API közvetlen használatához\n"
+"• a hibaelhárításhoz a támogatásnak"
+
+msgid "Copy successful!"
+msgstr "Másolás sikeres!"
+
+msgid "History"
+msgstr "Előzmények"
+
+msgid "View and download recent optimizations and simulations"
+msgstr "A legutóbbi optimalizálások és szimulációk megtekintése és letöltése"
+
+msgid "Terms of Use"
+msgstr "Felhasználási feltételek"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations."
+msgstr "Ha engedélyezve van, a Helio maradó feszültség elemzést végez a szimulációk során."
+
+msgid "Activation Successful"
+msgstr "Aktiválás sikeres"
+
+msgid "Assess"
+msgstr "Értékelés"
+
+msgid "Formerly referred to as 'Simulate' or 'Simulation'"
+msgstr "Korábban „Szimuláció” vagy „Szimulálás” néven hivatkoztunk rá"
+
+msgid "See where it will fail"
+msgstr "Lássa, hol fog meghibásodni"
+
+msgid "Enhance"
+msgstr "Fokozás"
+
+msgid "Formerly referred to as 'Optimize' or 'Optimization'"
+msgstr "Korábban „Optimalizálás” vagy „Optimalizálás” néven hivatkoztunk rá"
+
+msgid "Auto-fix with new speeds"
+msgstr "Automatikus javítás az új sebességekkel"
+
+msgid "Environment Temperature"
+msgstr "Környezeti hőmérséklet"
+
+msgid "Chamber Temperature"
+msgstr "Kamrahőmérséklet"
+
+msgid "Refers to the environment temperature of the print (i.e. A-series - room temperature). Changing chamber temperature when running an assessment/simulation allows you to play around with different temperature scenarios."
+msgstr "A nyomtatás környezeti hőmérsékletére vonatkozik (pl. az A-sorozatnál szobahőmérséklet). A kamrahőmérséklet megváltoztatása értékelés/szimuláció futtatásakor lehetővé teszi, hogy különböző hőmérsékleti forgatókönyveket próbáljon ki."
+
+msgid "Optional. More accurate temperatures ensures better results."
+msgstr "Opcionális. A pontosabb hőmérsékletek jobb eredményt biztosítanak."
+
+msgid "Helio's advanced feature for power users: available post purchase on its official website."
+msgstr "A Helio speciális funkciója haladó felhasználóknak: vásárlás után érhető el a hivatalos weboldalán."
+
+msgid "Account Status"
+msgstr "Fiók állapota"
+
+msgid "Subscription:"
+msgstr "Előfizetés:"
+
+msgid "Loading subscription status..."
+msgstr "Az előfizetés állapotának betöltése..."
+
+msgid "Monthly quota:"
+msgstr "Havi keret:"
+
+msgid "Add-ons:"
+msgstr "Kiegészítők:"
+
+msgid "Plans / Upgrades"
+msgstr "Csomagok / frissítések"
+
+msgid "Manage Account"
+msgstr "Fiók kezelése"
+
+msgid "Environment Settings"
+msgstr "Környezeti beállítások"
+
+msgid "Uses the chamber temperature from Filament settings when available; otherwise estimates it from the build plate temperature."
+msgstr "Ha elérhető, a filamentbeállításokban megadott kamrahőmérsékletet használja; egyébként a nyomtatólap hőmérsékletéből becsüli meg."
+
+msgid "Optimization Settings"
+msgstr "Optimalizálási beállítások"
+
+msgid "Now referred to as 'Enhance' or 'Enhancement'"
+msgstr "Ma már „Fokozás” vagy „Fokozás” néven hivatkozunk rá"
+
+msgid "Helio default (recommended)"
+msgstr "Helio alapértelmezett (ajánlott)"
+
+msgid "Slicer default"
+msgstr "Szeletelő alapértelmezett"
+
+msgid "Limits"
+msgstr "Korlátok"
+
+msgid "Set your own speed and flow rate limits - or rely on Helio's custom limit settings. With unsupported materials you need to supply your own data or rely on the slicer's built in data."
+msgstr "Állítsa be saját sebesség- és áramlási korlátait, vagy használja a Helio egyedi korlátbeállításait. Nem támogatott anyagok esetén saját adatokat kell megadnia, vagy a szeletelő beépített adatait kell használnia."
+
+msgid "Min Velocity"
+msgstr "Minimális sebesség"
+
+msgid "Max Velocity"
+msgstr "Maximális sebesség"
+
+msgid "Min Volumetric Speed"
+msgstr "Minimális volumetrikus sebesség"
+
+msgid "Max Volumetric Speed"
+msgstr "Max. volumetrikus sebesség"
+
+msgid "Last Trace ID: "
+msgstr "Utolsó nyomkövetési azonosító: "
+
+msgid "Click for more details"
+msgstr "Kattintson a további részletekért"
+
+msgid "Enhancement will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Optimize' or 'Optimization')"
+msgstr "A fokozás az objektum méretétől függően csak néhány percet vesz igénybe. (Sok számítás történik a háttérben) (Korábban „Optimalizálás” vagy „Optimalizáció” néven hivatkoztunk rá)"
+
+msgid "Assessment will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Simulate' or 'Simulation')"
+msgstr "Az értékelés az objektum méretétől függően csak néhány percet vesz igénybe. (Sok számítás történik a háttérben) (Korábban „Szimuláció” vagy „Szimulálás” néven hivatkoztunk rá)"
+
+msgid "Start Free Trial"
+msgstr "Ingyenes próbaverzió indítása"
+
+msgid "Activate your free trial to unlock premium enhancements"
+msgstr "Aktiválja az ingyenes próbaverziót a prémium fokozások feloldásához"
+
+msgid "Go to our storefront to purchase more enhancements"
+msgstr "További fokozásokat az áruházunkban vásárolhat"
+
+msgid "Free Trial"
+msgstr "Ingyenes próbaverzió"
+
+msgid "Free Trial Expired"
+msgstr "Az ingyenes próbaverzió lejárt"
+
+msgid "Your free trial has ended. Explore our plans to continue using premium features."
+msgstr "Az ingyenes próbaverziója véget ért. Tekintse meg csomagjainkat a prémium funkciók további használatához."
+
+msgid "Start your free trial to unlock premium enhancements and faster, warp-free prints!"
+msgstr "Indítsa el az ingyenes próbaverziót, és oldja fel a prémium fokozásokat és a gyorsabb, torzulásmentes nyomtatást!"
+
+msgid "Unlimited*"
+msgstr "Korlátlan*"
+
+msgid "*Fair usage terms apply - click to learn more"
+msgstr "*Tisztességes használati feltételek vonatkoznak rá – kattintson a bővebb információkért"
+
+msgid "Restrict Helio's fixes to only certain layers, or keep them for all layers - the choice is yours! (Layer 1 attached to the bed is typically skipped.)"
+msgstr "Korlátozhatja a Helio javításait bizonyos rétegekre, vagy minden rétegre alkalmazhatja – a döntés az Öné! (Az ágyhoz tapadó 1. réteget általában kihagyja.)"
+
+msgid "Print Priority"
+msgstr "Nyomtatási prioritás"
+
+msgid "Loading print priority options..."
+msgstr "A nyomtatási prioritási beállítások betöltése..."
+
+msgid "Fetching material-specific options from Helio API..."
+msgstr "Anyagspecifikus beállítások lekérése a Helio API-ból..."
+
+msgid "Preserve Surface Finish"
+msgstr "Felületi minőség megőrzése"
+
+msgid "Speed & Strength"
+msgstr "Sebesség és szilárdság"
+
+msgid ""
+"Speed & Strength: Optimizes outer walls for improved performance.\n"
+"Preserve Surface Finish: Maintains original wall speeds to preserve visual finish.\n"
+"\n"
+"Note: Using fallback options - couldn't fetch material-specific settings from API."
+msgstr ""
+"Sebesség és szilárdság: a külső falakat optimalizálja a jobb teljesítmény érdekében.\n"
+"Felületi minőség megőrzése: megtartja az eredeti falsebességeket a látványbeli kidolgozás megőrzéséhez.\n"
+"\n"
+"Megjegyzés: tartalék beállításokat használ – az anyagspecifikus beállításokat nem sikerült lekérni az API-ból."
+
+msgid "No print priority options available for this material"
+msgstr "Ehhez az anyaghoz nem érhetők el nyomtatási prioritási beállítások"
+
+msgid "This material does not support print priority optimization."
+msgstr "Ez az anyag nem támogatja a nyomtatási prioritás optimalizálását."
+
+msgid "Optimizes outer walls for improved performance."
+msgstr "A külső falakat optimalizálja a jobb teljesítmény érdekében."
+
+msgid "Maintains original wall speeds to preserve visual finish."
+msgstr "Megőrzi az eredeti falsebességeket a látványbeli kidolgozás megőrzéséhez."
+
+msgid "Enhance Surface Gloss"
+msgstr "Felületi fényesség fokozása"
+
+msgid "Optimizes for enhanced surface gloss."
+msgstr "A fokozott felületi fényességre optimalizál."
+
+msgid ""
+"Failed to load print priority options from Helio API.\n"
+"Using standard optimization method instead (same as before print priority feature)."
+msgstr ""
+"A nyomtatási prioritási beállításokat nem sikerült betölteni a Helio API-ból.\n"
+"Helyette a szokásos optimalizálási módszert használja (ugyanúgy, mint a nyomtatási prioritás funkció előtt)."
+
+msgid "Failed to obtain Helio PAT. The number of issued PATs has reached the upper limit. Please pay attention to the information on the Helio official website. Click Refresh to get it again once it is available."
+msgstr "A Helio PAT lekérése nem sikerült. A kiadott PAT-ok száma elérte a felső határt. Figyelje a Helio hivatalos weboldalának információit. Amint elérhető, kattintson a Frissítés gombra az újbóli lekéréshez."
+
+msgid "HELIO ADDITIVE"
+msgstr "HELIO ADDITIVE"
+
+msgid "Print Time Improvement"
+msgstr "Nyomtatási idő javulása"
+
+msgid "Average Improvement"
+msgstr "Átlagos javulás"
+
+msgid "Consistency Improvement"
+msgstr "Konzisztencia javulása"
+
+msgid "Estimate of improvement in print time before and after enhancement"
+msgstr "A nyomtatási idő várható javulása a fokozás előtt és után"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - average for the part"
+msgstr "A rész szilárdságának és vetemedésének javulási szintje a fokozás után – a rész átlaga"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - change in overall consistency"
+msgstr "A rész szilárdságának és vetemedésének javulási szintje a fokozás után – az összkonzisztencia változása"
+
+msgid "Your gcode has been improved for the best possible print. To further improve your print please check out our wiki for tips & tricks on what to do next."
+msgstr "A G-kódját a lehető legjobb nyomtatáshoz javítottuk. A nyomtatás további javításához tekintse meg wiki oldalunkat, ahol tippeket és trükköket talál a további teendőkhöz."
+
+msgid "Rate the enhancement based on your expectations. 5 stars means awesome! 1 star means it didn't add much value for you."
+msgstr "Értékelje a fokozást az elvárásai alapján. 5 csillag azt jelenti, hogy nagyszerű! 1 csillag azt jelenti, hogy Ön számára nem sok értéket adott."
+
+msgid "Save the enhanced gcode locally"
+msgstr "A fokozott G-kód helyi mentése"
+
+msgid "Print Plate"
+msgstr "Nyomtatólap"
+
+msgid "Print the enhanced part immediately"
+msgstr "A fokozott alkatrész azonnali nyomtatása"
+
+msgid "View Details"
+msgstr "Részletek megtekintése"
+
+msgid "Verify Print Success Results"
+msgstr "A nyomtatás sikerességének eredményeinek ellenőrzése"
+
+msgid "Simulates the thermal process to confirm your part will print without failure."
+msgstr "A hőfolyamatot szimulálja, hogy megerősítse, hogy az alkatrész hibamentesen fog nyomtatódni."
+
+msgid "Now referred to as 'Assess' or 'Assessment'"
+msgstr "Ma már „Értékelés” vagy „Értékelés” néven hivatkozunk rá"
+
+msgid "Time saved: "
+msgstr "Megtakarított idő: "
+
+msgid "From "
+msgstr "Ettől: "
+
+msgid "Expected Outcome:"
+msgstr "Várható eredmény:"
+
+msgid "Analysis:"
+msgstr "Elemzés:"
+
+msgid "Additional observations:"
+msgstr "További megfigyelések:"
+
+msgid "Fix suggestions"
+msgstr "Javítási javaslatok"
+
+msgid "With Enhance Speed & Quality:"
+msgstr "A sebesség és minőség fokozásával:"
+
+msgid "This is the time that can be saved if you run the Helio Additive Enhance feature. Click the Enhance Speed and Quality button to proceed."
+msgstr "Ez az az idő, amely megtakarítható, ha futtatja a Helio Additive fokozás funkcióját. A folytatáshoz kattintson a Sebesség és minőség fokozása gombra."
+
+msgid "Enhance Speed & Quality"
+msgstr "Sebesség és minőség fokozása"
+
+msgid "Applies Helio's optimized speed/flow/fan strategy."
+msgstr "Alkalmazza a Helio optimalizált sebesség-, áramlás- és ventilátorstratégiáját."
+
+msgid "✅ Will Print"
+msgstr "✅ Ki fog nyomtatódni"
+
+msgid "⚠️ May Print with Issues"
+msgstr "⚠️ Problémákkal nyomtatódhat"
+
+msgid "❌ Likely to Fail"
+msgstr "❌ Valószínűleg meghibásodik"
+
+msgid "Thermal conditions are balanced. The part is printing within safe temperature limits."
+msgstr "A hőviszonyok kiegyensúlyozottak. Az alkatrész biztonságos hőmérsékleti határokon belül nyomtatódik."
+
+msgid "Material is cooling too rapidly before the next layer is applied. This can cause weak layer bonding, warping, or cracking."
+msgstr "Az anyag túl gyorsan hűl le a következő réteg felvitele előtt. Ez gyenge rétegtapadást, vetemedést vagy repedést okozhat."
+
+msgid "Heat is building up in small layers faster than it can dissipate. This may cause sagging or loss of detail in fine features."
+msgstr "A hő gyorsabban halmozódik fel a kis rétegekben, mint ahogy el tud oszlani. Ez lecsüngést vagy a finom részletek elvesztését okozhatja."
+
+msgid "Ready to print — see suggestions"
+msgstr "Nyomtatásra kész – lásd a javaslatokat"
+
+msgid "Ready to print"
+msgstr "Nyomtatásra kész"
+
+msgid "Too cold overall — see suggestions"
+msgstr "Összességében túl hideg – lásd a javaslatokat"
+
+msgid "Too hot overall — see suggestions"
+msgstr "Összességében túl meleg – lásd a javaslatokat"
+
+msgid "Your part is ready to print! Thermal conditions are within safe limits."
+msgstr "Az alkatrésze nyomtatásra kész! A hőviszonyok biztonságos határokon belül vannak."
+
+msgid "Too cold (overall)"
+msgstr "Túl hideg (összességében)"
+
+msgid "The part cools too fast between layers on average. Some layers may behave differently—see observations."
+msgstr "Az alkatrész rétegek között átlagosan túl gyorsan hűl. Egyes rétegek eltérően viselkedhetnek – lásd a megfigyeléseket."
+
+msgid "Too hot (overall)"
+msgstr "Túl meleg (összességében)"
+
+msgid "The part stays too warm between layers on average. Some layers may behave differently—see observations."
+msgstr "Az alkatrész rétegek között átlagosan túl meleg marad. Egyes rétegek eltérően viselkedhetnek – lásd a megfigyeléseket."
+
+msgid "Suggestions"
+msgstr "Javaslatok"
+
+msgid "Quick fixes (beginner):"
+msgstr "Gyors javítások (kezdő):"
+
+msgid "Expert"
+msgstr "Haladó"
+
+msgid "Helio Flowchart"
+msgstr "Helio folyamatábra"
+
+msgid "Fixing cold prints"
+msgstr "Hideg nyomtatások javítása"
+
+msgid "Welcome to Helio Additive"
+msgstr "Üdvözöljük a Helio Additive alkalmazásban"
+
+msgid "Know Your Print Will Work — Before You Hit Print"
+msgstr "Tudja, hogy a nyomtatás sikerülni fog – mielőtt elindítja a nyomtatást"
+
+msgid "Physics-based analysis and optimization that makes prints faster, stronger, and far more reliable."
+msgstr "Fizikai alapú elemzés és optimalizálás, amely gyorsabbá, erősebbé és sokkal megbízhatóbbá teszi a nyomtatásokat."
+
+msgid "Unlock a world of faster, more reliable printing with Helio's state of the art physics based 3d printing simulation technology."
+msgstr "Fedezze fel a gyorsabb, megbízhatóbb nyomtatás világát a Helio korszerű, fizikai alapú 3D-nyomtatási szimulációs technológiájával."
+
+msgid "Fewer Failed Prints"
+msgstr "Kevesebb sikertelen nyomtatás"
+
+msgid "Catch issues before printing and improve first-try success."
+msgstr "Észlelje a problémákat nyomtatás előtt, és növelje az elsőre sikeres nyomtatások arányát."
+
+msgid "Faster Prints, Better Quality"
+msgstr "Gyorsabb nyomtatás, jobb minőség"
+
+msgid "Automatically tune speed and extrusion without manual tweaking."
+msgstr "Automatikusan hangolja a sebességet és az extrudálást kézi beállítás nélkül."
+
+msgid "Enable Helio Additive"
+msgstr "Helio Additive engedélyezése"
+
+msgid "Uninstall"
+msgstr "Eltávolítás"
+
+msgid "After slicing, click the Helio button to analyze your print."
+msgstr "A szeletelés után kattintson a Helio gombra a nyomtatás elemzéséhez."
+
+msgid "Helio Additive does not change your printer's firmware."
+msgstr "A Helio Additive nem változtatja meg a nyomtató firmware-jét."
+
+msgid "Designed to help prints succeed — even if you're new to 3D printing."
+msgstr "Úgy tervezték, hogy segítse a nyomtatások sikerét – akkor is, ha Ön kezdő a 3D-nyomtatásban."
+
+msgid "Are you sure you want to uninstall Helio Additive? This will disable all Helio features."
+msgstr "Biztosan el szeretné távolítani a Helio Additive alkalmazást? Ezzel letiltja az összes Helio funkciót."
+
+msgid "Uninstall Helio Additive"
+msgstr "Helio Additive eltávolítása"
+
+msgid "Recent Helio Runs"
+msgstr "Legutóbbi Helio futások"
+
+msgid "Showing recent completed optimizations and simulations"
+msgstr "A legutóbb befejezett optimalizálások és szimulációk megjelenítése"
+
+msgid "Loading recent runs..."
+msgstr "Legutóbbi futások betöltése..."
+
+msgid "No Recent Runs Found"
+msgstr "Nincs legutóbbi futás"
+
+msgid "No completed simulations or optimizations found"
+msgstr "Nem található befejezett szimuláció vagy optimalizálás"
+
+msgid "Failed to Load History"
+msgstr "Az előzmények betöltése nem sikerült"
+
+#, c-format, boost-format
+msgid "OPTIMIZATIONS (%d)"
+msgstr "OPTIMALIZÁLÁSOK (%d)"
+
+#, c-format, boost-format
+msgid "SIMULATIONS (%d)"
+msgstr "SZIMULÁCIÓK (%d)"
+
+#, c-format, boost-format
+msgid "%d layers"
+msgstr "%d réteg"
+
+#, c-format, boost-format
+msgid "Quality: %s | Consistency: %s"
+msgstr "Minőség: %s | Konzisztencia: %s"
+
+msgid "Download Print G-code"
+msgstr "Nyomtatási G-kód letöltése"
+
+msgid "Download the optimized G-code for printing."
+msgstr "Letöltés a nyomtatáshoz optimalizált G-kód."
+
+msgid "Download Preview G-code"
+msgstr "Előnézeti G-kód letöltése"
+
+msgid "Download G-code with analysis data for preview only. Do not use it for printing."
+msgstr "Csak előnézethez töltse le az elemzési adatokat tartalmazó G-kódot. Ne használja nyomtatáshoz."
+
+msgid "Download the original G-code for printing. Simulation does not modify the print file."
+msgstr "Töltse le az eredeti G-kódot nyomtatáshoz. A szimuláció nem módosítja a nyomtatási fájlt."
+
+msgid "View Results"
+msgstr "Eredmények megtekintése"
+
+msgid "GCode URL is not available"
+msgstr "A GCode URL nem érhető el"
+
+msgid "Download Error"
+msgstr "Letöltési hiba"
+
+msgid "Save Preview G-code"
+msgstr "Előnézeti G-kód mentése"
+
+msgid "Save Print G-code"
+msgstr "Nyomtatási G-kód mentése"
+
+#, c-format, boost-format
+msgid ""
+"GCode file downloaded successfully!\n"
+"\n"
+"Saved to: %s"
+msgstr ""
+"A GCode fájl letöltése sikeres!\n"
+"\n"
+"Mentve ide: %s"
+
+msgid "Download Complete"
+msgstr "Letöltés befejezve"
+
+#, c-format, boost-format
+msgid ""
+"Failed to save the GCode file.\n"
+"\n"
+"Check the available disk space and try again.\n"
+"\n"
+"%s"
+msgstr ""
+"A GCode fájl mentése nem sikerült.\n"
+"\n"
+"Ellenőrizze a szabad lemezterületet, és próbálja újra.\n"
+"\n"
+"%s"
+
+#, c-format, boost-format
+msgid "Error saving file: %s"
+msgstr "Hiba a fájl mentésekor: %s"
+
+#, c-format, boost-format
+msgid ""
+"Failed to download GCode file.\n"
+"\n"
+"Error: %s"
+msgstr ""
+"A GCode fájl letöltése nem sikerült.\n"
+"\n"
+"Hiba: %s"
+
+msgid "Optimization Details"
+msgstr "Optimalizálás részletei"
+
+msgid "Simulation Details"
+msgstr "Szimuláció részletei"
+
+#, c-format, boost-format
+msgid "%d seconds ago"
+msgstr "%d másodperce"
+
+#, c-format, boost-format
+msgid "%d minutes ago"
+msgstr "%d perce"
+
+#, c-format, boost-format
+msgid "%d hours ago"
+msgstr "%d órája"
+
+#, c-format, boost-format
+msgid "%d days ago"
+msgstr "%d napja"
+
+msgid "Print Outcome: WILL_PRINT"
+msgstr "Nyomtatási eredmény: WILL_PRINT"
+
+msgid "Print Outcome: MAY_PRINT"
+msgstr "Nyomtatási eredmény: MAY_PRINT"
+
+msgid "Print Outcome: LIKELY_FAIL"
+msgstr "Nyomtatási eredmény: LIKELY_FAIL"
+
+msgid "Print Outcome: "
+msgstr "Nyomtatási eredmény: "
+
+msgid "Helio returned an invalid upload signing response."
+msgstr "A Helio érvénytelen feltöltési aláírási választ adott."
+
+msgid "Helio could not sign the file upload."
+msgstr "A Helio nem tudta aláírni a fájlfeltöltést."
+
+msgid "Failed to create GCodeV3"
+msgstr "A GCodeV3 létrehozása nem sikerült"
+
+msgid "Failed to parse response"
+msgstr "A válasz feldolgozása nem sikerült"
+
+msgid "Helio simulation task failed"
+msgstr "A Helio szimulációs feladat sikertelen"
+
+msgid "Helio optimization task failed"
+msgstr "A Helio optimalizálási feladat sikertelen"
+
+# AI Translated
+msgid "Helio: Process Started"
+msgstr "Helio: a folyamat elindult"
+
+msgid "Helio API endpoint is empty, please check the configuration."
+msgstr "A Helio API végpont üres, ellenőrizze a konfigurációt."
+
+msgid "Personal assecc token is empty, please fill in the correct token."
+msgstr "A személyes hozzáférési token üres, adja meg a helyes tokent."
+
+msgid "Helio: Presigned URL Created"
+msgstr "Helio: előre aláírt URL létrehozva"
+
+#, boost-format
+msgid "Helio: Retrying upload... (attempt %1%/%2%)"
+msgstr "Helio: feltöltés újrapróbálása... (kísérlet %1%/%2%)"
+
+msgid "Helio: file succesfully uploaded"
+msgstr "Helio: a fájl feltöltése sikeres"
+
+msgid "Please make sure you have the correct API key set in preferences."
+msgstr "Ellenőrizze, hogy a beállításokban megfelelő API-kulcs legyen megadva."
+
+msgid "Helio: file upload failed"
+msgstr "Helio: a fájl feltöltése sikertelen"
+
+msgid "Helio: GCode created successfully"
+msgstr "Helio: a GCode sikeresen létrejött"
+
+#, boost-format
+msgid "Helio: Retrying... (attempt %1%/%2%)"
+msgstr "Helio: újrapróbálás... (kísérlet %1%/%2%)"
+
+msgid "Helio: simulation successfully created"
+msgstr "Helio: a szimuláció sikeresen létrejött"
+
+msgid "Helio: simulation failed"
+msgstr "Helio: a szimuláció sikertelen"
+
+msgid "Helio: connection issue, retrying..."
+msgstr "Helio: kapcsolati probléma, újrapróbálás..."
+
+msgid "Helio: simulation working"
+msgstr "Helio: szimuláció folyamatban"
+
+msgid "Helio: Simulation check failed"
+msgstr "Helio: a szimuláció ellenőrzése sikertelen"
+
+msgid "Helio: Failed to create Simulation"
+msgstr "Helio: a szimuláció létrehozása sikertelen"
+
+msgid "Helio: Failed to create GCode"
+msgstr "Helio: a GCode létrehozása sikertelen"
+
+msgid "Helio: optimization successfully created"
+msgstr "Helio: az optimalizálás sikeresen létrejött"
+
+msgid "Helio: optimization failed"
+msgstr "Helio: az optimalizálás sikertelen"
+
+msgid "Helio: optimization working"
+msgstr "Helio: optimalizálás folyamatban"
+
+msgid "Helio: Optimzaion check failed"
+msgstr "Helio: az optimalizálás ellenőrzése sikertelen"
+
+msgid "Helio: Failed to create Optimization"
+msgstr "Helio: az optimalizálás létrehozása sikertelen"
+
+#, boost-format
+msgid "Could not save the G-code file to %1%"
+msgstr "A G-kód fájlt nem sikerült elmenteni ide: %1%"
+
+msgid "Helio: GCode downloaded successfully"
+msgstr "Helio: a GCode letöltése sikeres"
+
+msgid "Helio: GCode download failed"
+msgstr "Helio: a GCode letöltése sikertelen"
 
 msgid "Air Pump"
 msgstr "Légszivattyú"
@@ -15951,6 +16949,27 @@ msgstr "Nem sikerült feldolgozni a filename_format sablont."
 
 msgid "Printer technology"
 msgstr "Nyomtató technológia"
+
+msgid "Helio Printer ID"
+msgstr ""
+
+msgid "UUID of the printer provided by Helio"
+msgstr ""
+
+msgid "Initial room airtemp"
+msgstr ""
+
+msgid "Specifies the starting ambient air temperature within the room or environment where the printing process begins."
+msgstr ""
+
+msgid "°C"
+msgstr ""
+
+msgid "Layer Threshold"
+msgstr ""
+
+msgid "LFAM print height, denotes the threshold height at which the ambient temperature stabilizes."
+msgstr ""
 
 msgid "Printable area"
 msgstr "Nyomtatható terület"
@@ -23947,9 +24966,6 @@ msgstr "Kalibrálás nem támogatott"
 
 msgid "Flow Dynamics"
 msgstr "Áramlásdinamika"
-
-msgid "Max Volumetric Speed"
-msgstr "Max. volumetrikus sebesség"
 
 #, c-format, boost-format
 msgid ""
@@ -39010,3 +40026,85 @@ msgid ""
 msgstr ""
 "Kunkorodás elkerülése\n"
 "Tudtad, hogy a kunkorodásra hajlamos anyagok (például ABS) nyomtatásakor az asztal hőmérsékletének növelése csökkentheti a kunkorodás valószínűségét?"
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"Nylon és PC (és más haladó anyagok) profi módon nyomtatva\n"
+"Nylon 612-t, polikarbonátot vagy más haladó anyagot nyomtat? A Helio segít elkerülni a „majdnem sikerült” hibát."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"Akár 30%-kal gyorsabb nyomtatás (biztonságosan)\n"
+"Valódi átbocsátóképesség, nem kockázatos „sebességmód”. Az a nyomtatás, amely általában 8 órát vesz igénybe, akár ~5,6 órára is csökkenhet."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"Ne pazarolja a drága tervezési időt hangolásra\n"
+"Kevesebb próbanyomtatás, gyorsabb beállítás. A több próbanyomtatás helyett a Helio felismeri a problémákat, így elsőre jól nyomtathat."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"Csökkentse a vetemedést ASA/ABS és más haladó anyagoknál\n"
+"A vetemedés tönkreteszi a hosszú nyomtatásokat. A Helio nyomtatás előtt megmutatja, hol a legnagyobb a kockázat, és a Fokozással a vetemedés kockázatát szinte nullára csökkenti."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"Minőségellenőrzés a nyomtatás előtt\n"
+"Gondoljon rá úgy, mint egy repülés előtti ellenőrzésre. Példa: ha egy PC-tartó vékony bordáiban alacsony TQI-t mutat, tudni fogja, hogy egy éjszakai nyomtatás előtt módosítania kell."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"Erősebb alkatrészek egyetlen kattintással\n"
+"Jobb tapadás, kevesebb törékeny meghibásodás. Példa: polikarbonátnál az eredmények az optimalizálás után ~+65% szakítószilárdságot mutatnak."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"Spóroljon minden nyomtatásnál\n"
+"Gyorsabb + kevesebb hiba = valódi megtakarítás."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"Elsőre jól működő megbízhatóság\n"
+"Kevesebb felügyelet, kiszámíthatóbb eredmény. Példa: egy kis nyomtatófarm, amely PETG alkatrészeket készít, elkerüli a „6. órában meghiúsul” jellegű meglepetéseket, és tartja a tételek ütemezését."
+
+#~ msgid "OrcaSlicer needs an update"
+#~ msgstr "Az OrcaSlicert frissíteni kell"
+
+#~ msgid "New version of Orca Slicer"
+#~ msgstr "Az Orca Slicer új verziója"

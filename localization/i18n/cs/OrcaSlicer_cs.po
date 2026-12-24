@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 14:21+0800\n"
+"POT-Creation-Date: 2026-12-15 02:27-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -2345,8 +2345,8 @@ msgstr "Zapamatovat moji volbu"
 msgid "Click to download new version in default browser: %s"
 msgstr "Kliknutím stáhnete novou verzi ve výchozím prohlížeči: %s"
 
-msgid "OrcaSlicer needs an update"
-msgstr "Orca Slicer potřebuje aktualizaci"
+msgid "Helio Orca Slicer needs an upgrade"
+msgstr ""
 
 msgid "This is the newest version."
 msgstr "Toto je nejnovější verze."
@@ -2775,6 +2775,17 @@ msgstr "Zastavit je a přesto pokračovat?"
 
 msgid "Ongoing uploads"
 msgstr "Probíhající nahrávání"
+
+msgid ""
+"This is an experimental build of OrcaSlicer with Helio Additive.\n"
+"\n"
+"It carries features that are still being developed. They are incomplete, they can change or disappear in a later build, and their results are not yet reliable enough to base a real print on.\n"
+"\n"
+"Use the regular release for production work. Experimental features are marked \"experimental\" where they appear."
+msgstr ""
+
+msgid "Experimental build"
+msgstr ""
 
 msgid "Select a G-code file:"
 msgstr "Vyberte G-code soubor:"
@@ -6566,6 +6577,21 @@ msgstr "Čas vrstvy (log)"
 msgid "Pressure Advance"
 msgstr "Pressure Advance"
 
+msgid "Thermal Index (mean)"
+msgstr ""
+
+msgid "Thermal Index (min)"
+msgstr ""
+
+msgid "Thermal Index (max)"
+msgstr ""
+
+msgid "Residual Stress Index"
+msgstr ""
+
+msgid "Hull Shrinkage Index"
+msgstr ""
+
 msgid "Noop"
 msgstr "Bez operace"
 
@@ -6677,6 +6703,15 @@ msgstr "Jerk: "
 msgid "PA: "
 msgstr "PA: "
 
+msgid "TI Mean: "
+msgstr ""
+
+msgid "TI Min: "
+msgstr ""
+
+msgid "TI Max: "
+msgstr ""
+
 msgid "mm/s"
 msgstr "mm/s"
 
@@ -6691,6 +6726,15 @@ msgstr "Průtok"
 
 msgid "Fan speed"
 msgstr "Rychlost ventilátoru"
+
+msgid "TI Min"
+msgstr ""
+
+msgid "TI Mean"
+msgstr ""
+
+msgid "TI Max"
+msgstr ""
 
 msgid "Time"
 msgstr "Čas"
@@ -6858,6 +6902,9 @@ msgstr "Výměny filamentu"
 
 msgid "Options"
 msgstr "Možnosti"
+
+msgid "View Summary"
+msgstr ""
 
 msgid "Cost"
 msgstr "Náklady"
@@ -7301,7 +7348,7 @@ msgid "Size:"
 msgstr "Velikost:"
 
 # AI Translated
-#, c-format, boost-format
+#, boost-format
 msgid "Conflicts of G-code paths have been found at layer %d, Z = %.2lfmm. Please separate the conflicted objects farther (%s <-> %s)."
 msgstr "Byly nalezeny konflikty drah G-code ve vrstvě %d, Z = %.2lf mm. Oddělte prosím konfliktní objekty více od sebe (%s <-> %s)."
 
@@ -7534,8 +7581,14 @@ msgstr "Odeslat vše"
 msgid "Send to Multi-device"
 msgstr "Odeslat na více zařízení"
 
+msgid "Unlock faster, more reliable, warp-free prints with Helio Additive."
+msgstr ""
+
 msgid "Slice plate"
 msgstr "Slicovat desku"
+
+msgid "Slice with Helio"
+msgstr ""
 
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové zkratky"
@@ -7573,6 +7626,12 @@ msgstr "Zobrazit tip dne"
 
 msgid "Check for Updates"
 msgstr "Zkontrolovat aktualizace"
+
+msgid "Helio History"
+msgstr ""
+
+msgid "View Helio simulation and optimization history"
+msgstr ""
 
 #, c-format, boost-format
 msgid "&About %s"
@@ -9222,6 +9281,9 @@ msgstr "Přejít na"
 msgid "Error:"
 msgstr "Chyba:"
 
+msgid "Helio Error:"
+msgstr ""
+
 msgid "Warning:"
 msgstr "Varování:"
 
@@ -10300,6 +10362,160 @@ msgstr "Chyba při opětovném načtení"
 # AI Translated
 msgid "Reload all"
 msgstr "Znovu načíst vše"
+
+msgid "Unsupported Materials Detected"
+msgstr ""
+
+msgid "Some of your selected materials are not directly supported by Helio:\n"
+msgstr ""
+
+msgid "Option 1: Proceed with a reference material"
+msgstr ""
+
+msgid "Select a similar material type to use for simulation:"
+msgstr ""
+
+msgid "Note: Using a reference material may result in approximate or erroneous results."
+msgstr ""
+
+msgid "Proceed Anyway"
+msgstr ""
+
+msgid "Option 2: Go back and change filament selection"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Change your filament selection to use a supported material, then try again."
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Option 3: Refresh supported materials & retry"
+msgstr ""
+
+msgid "Re-fetch the latest supported materials list from Helio and check compatibility again."
+msgstr ""
+
+msgid "Refresh & Retry"
+msgstr ""
+
+msgid "Refreshing supported materials..."
+msgstr ""
+
+msgid "Still synchronizing supported materials. Please try again in a moment."
+msgstr ""
+
+msgid "Refresh failed. Please try again later."
+msgstr ""
+
+msgid "Materials still unsupported. Please choose another option."
+msgstr ""
+
+msgid "A Helio simulation or optimization task is in progress."
+msgstr ""
+
+msgid "Invalid printer preset. Unable to slice with Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential printer match:\n"
+"\n"
+"Your printer: %s\n"
+"Matched printer: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Printer Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Your printer '%s' is not officially supported by Helio.\n"
+"Select a reference printer:"
+msgstr ""
+
+msgid "Unsupported Printer"
+msgstr ""
+
+msgid "The current printer preset cannot be sliced using Helio."
+msgstr ""
+
+msgid "Helio could not determine which nozzle each filament uses. Slice the plate again, then try Helio."
+msgstr ""
+
+#, c-format, boost-format
+msgid ""
+"Helio found a potential material match:\n"
+"\n"
+"Your material: %s\n"
+"Matched material: %s\n"
+"\n"
+"Do you want to use this match?"
+msgstr ""
+
+msgid "Helio Material Match Confirmation"
+msgstr ""
+
+#, c-format, boost-format
+msgid "Helio does not support material %s"
+msgstr ""
+
+msgid ""
+"Warning: Infill combination is currently unsupported by Helio.\n"
+"\n"
+"Proceeding with this setting enabled may return erroneous results.\n"
+"\n"
+"Do you want to continue anyway?"
+msgstr ""
+
+msgid "Helio Warning"
+msgstr ""
+
+msgid "Click the Optimize/Enhance button to start your first optimization."
+msgstr ""
+
+msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
+msgstr ""
+
+msgid "Execution Blocked"
+msgstr ""
+
+msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
+msgstr ""
+
+msgid "Please slice the current plate before starting Helio simulation or optimization."
+msgstr "Před spuštěním simulace nebo optimalizace Helio nejdříve nařežte aktuální podložku."
+
+msgid ""
+"No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
+"Please request a new Helio-PAT."
+msgstr ""
+
+msgid "Regenerate PAT"
+msgstr ""
+
+msgid "Failed to obtain Helio PAT, Click Refresh to obtain it again."
+msgstr ""
+
+msgid "Successfully obtained PAT."
+msgstr ""
+
+msgid "The printer list and material list are being synchronized. Please try again later."
+msgstr ""
+
+msgid "Synchronizing Helio"
+msgstr ""
+
+msgid "Helio could not load the supported printer and material lists. Please check your network connection and API settings, then try again."
+msgstr ""
+
+msgid "Helio Data Load Failed"
+msgstr ""
 
 msgid "There are warnings after slicing models:"
 msgstr "Po řezu modelů byla zjištěna varování:"
@@ -11806,6 +12022,36 @@ msgstr "Pokud je povoleno, OrcaSlicer bude nastaven jako výchozí aplikace pro 
 
 msgid "Associate web links to OrcaSlicer"
 msgstr "Přiřadit webové odkazy k OrcaSliceru"
+
+msgid "Helio"
+msgstr ""
+
+msgid "Helio Cloud Slicing"
+msgstr ""
+
+msgid "Enable Helio processing"
+msgstr ""
+
+msgid "Enable Helio cloud simulation and optimization features"
+msgstr ""
+
+msgid "API Settings"
+msgstr ""
+
+msgid "Personal Access Token (PAT)"
+msgstr ""
+
+msgid "Your Helio API personal access token"
+msgstr ""
+
+msgid "Enter your Helio personal access token"
+msgstr ""
+
+msgid "Experimental: Enable Residual stress analysis"
+msgstr "Experimentální: povolit analýzu zbytkového pnutí"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
+msgstr ""
 
 msgid "Developer"
 msgstr "Vývojář"
@@ -15110,8 +15356,8 @@ msgstr "Je k dispozici nový síťový plug-in. Chcete jej nainstalovat?"
 msgid "A new Network plug-in (%s) is available. Do you want to install it?"
 msgstr "Je dostupný nový síťový doplněk (%s). Chcete to nainstalovat?"
 
-msgid "New version of Orca Slicer"
-msgstr "Nová verze Orca Slicer"
+msgid "New version of Helio Orca Slicer"
+msgstr ""
 
 # AI Translated
 msgid "Check on Microsoft Store"
@@ -15229,6 +15475,758 @@ msgstr "Odeslání selhalo. Kliknutím na Opakovat zkuste odeslání znovu. Poku
 
 msgid "reconnect"
 msgstr "Znovu připojit"
+
+msgid "Legal & Activation Terms"
+msgstr "Právní podmínky a podmínky aktivace"
+
+msgid "Got it"
+msgstr "Rozumím"
+
+msgid "Failed to get Helio PAT, Click Refresh to obtain it again."
+msgstr "Nepodařilo se získat Helio PAT. Klikněte na Obnovit a získejte jej znovu."
+
+msgid "Failed to obtain PAT. The quantity limit has been reached, so it cannot be obtained. Click the refresh button to re-obtain PAT."
+msgstr "Nepodařilo se získat PAT. Byl dosažen limit počtu, takže jej nelze získat. Klikněte na tlačítko obnovení a získejte PAT znovu."
+
+msgid "You are activating Helio Additive's advanced simulation services."
+msgstr "Aktivujete pokročilé simulační služby Helio Additive."
+
+msgid "Software Service Terms && Conditions"
+msgstr "Podmínky softwarových služeb && podmínky"
+
+msgid "^"
+msgstr "^"
+
+msgid "Helio Additive"
+msgstr "Helio Additive"
+
+msgid "Helio Additive Privacy Agreement"
+msgstr "Zásady ochrany osobních údajů Helio Additive"
+
+msgid "Helio Additive User Agreement"
+msgstr "Uživatelská smlouva Helio Additive"
+
+msgid "Unless otherwise specified, Bambu Lab only provides support for the software features officially provided. The slicing evaluation and slicing optimization features based on "
+msgstr "Pokud není uvedeno jinak, Bambu Lab poskytuje podporu pouze pro oficiálně dodávané funkce softwaru. Funkce hodnocení a optimalizace řezání založené na cloudové službě "
+
+msgid "'s cloud service in this software will be developed, operated, provided, and maintained by "
+msgstr "Helio v tomto softwaru budou vyvíjeny, provozovány, poskytovány a udržovány společností "
+
+msgid ". Helio Additive is responsible for the effectiveness and availability of this service. The optimization feature of this service may modify the default print commands, posing a risk of printer damage. These features will collect necessary user information and data to achieve relevant service functions. Subscriptions and payments may be involved. Please visit "
+msgstr ". Helio Additive odpovídá za účinnost a dostupnost této služby. Funkce optimalizace této služby může měnit výchozí tiskové příkazy, což představuje riziko poškození tiskárny. Tyto funkce budou shromažďovat nezbytné uživatelské údaje a data pro zajištění příslušných služeb. Může jít o předplatná a platby. Navštivte prosím "
+
+msgid " and refer to the "
+msgstr " a přečtěte si "
+
+msgid " and "
+msgstr " a "
+
+msgid " for detailed information."
+msgstr " pro podrobné informace."
+
+msgid "Meanwhile, you understand that this product is provided to you \"as is\" based on "
+msgstr "Zároveň chápete, že tento produkt vám je poskytován „tak jak je“ na základě služeb "
+
+msgid "'s services, and Bambu Lab makes no express or implied warranties of any kind, nor can it control the service effects. To the fullest extent permitted by applicable law, Bambu Lab or its licensors/affiliates do not provide any express or implied representations or warranties, including but not limited to warranties regarding merchantability, satisfactory quality, fitness for a particular purpose, accuracy, confidentiality, and non-infringement of third-party rights. Due to the nature of network services, Bambu Lab cannot guarantee that the service will be available at all times, and Bambu Lab reserves the right to terminate the service based on relevant circumstances. You agree not to use this product and its related updates to engage in the following activities:"
+msgstr "Helio, a Bambu Lab neposkytuje žádné výslovné ani předpokládané záruky jakéhokoli druhu ani nemůže ovlivnit účinky služby. V nejširším rozsahu povoleném platnými zákony Bambu Lab ani jeho poskytovatelé licencí či přidružené společnosti neposkytují žádná výslovná ani předpokládaná prohlášení nebo záruky, včetně záruk týkajících se obchodovatelnosti, uspokojivé kvality, vhodnosti pro konkrétní účel, přesnosti, důvěrnosti a neporušení práv třetích stran. Vzhledem k povaze síťových služeb nemůže Bambu Lab zaručit, že služba bude vždy dostupná, a Bambu Lab si vyhrazuje právo službu ukončit podle okolností. Souhlasíte, že tento produkt a jeho související aktualizace nebudete používat k těmto činnostem:"
+
+msgid "1. Copy or use any part of this product outside the authorized scope of Helio Additive and Bambu Lab;"
+msgstr "1. Kopírovat nebo používat jakoukoli část tohoto produktu mimo autorizovaný rozsah společností Helio Additive a Bambu Lab;"
+
+msgid "2. Attempt to disrupt, bypass, alter, invalidate, or evade any Digital Rights Management system related to and/or an integral part of this product;"
+msgstr "2. Pokoušet se narušit, obejít, měnit, zneplatnit nebo obcházet jakýkoli systém správy digitálních práv související s tímto produktem a/nebo tvořící jeho nedílnou součást;"
+
+msgid "3. Using this software and services for any improper or illegal activities."
+msgstr "3. Používat tento software a služby k jakýmkoli nevhodným nebo nezákonným činnostem."
+
+msgid "When you confirm to enable this feature, it means that you have confirmed and agreed to the above statements."
+msgstr "Potvrzením povolení této funkce potvrzujete, že jste výše uvedená prohlášení potvrdili a souhlasíte s nimi."
+
+msgid "Special Note && Privacy Policy"
+msgstr "Zvláštní upozornění && Zásady ochrany osobních údajů"
+
+msgid "This service is provided and hosted by a third party, Helio Additive. All data collection and processing activities are solely managed by Helio Additive, and Orca Slicer assumes no responsibility in this regard. By clicking \"Agree and Proceed\", you agree to Helio Additive's privacy policy."
+msgstr "Tuto službu poskytuje a hostuje třetí strana, Helio Additive. Veškeré shromažďování a zpracování údajů spravuje výhradně Helio Additive a Orca Slicer za to nenese žádnou odpovědnost. Kliknutím na „Souhlasit a pokračovat“ souhlasíte se zásadami ochrany osobních údajů společnosti Helio Additive."
+
+msgid ""
+"I have read and agree to the terms\n"
+"and policies."
+msgstr ""
+"Přečetl(a) jsem podmínky\n"
+"a zásady a souhlasím s nimi."
+
+msgid "Agree and Proceed"
+msgstr "Souhlasit a pokračovat"
+
+msgid "Activation Successful!"
+msgstr "Aktivace byla úspěšná!"
+
+msgid "Helio Additive is now active. You have unlocked free optimizations!"
+msgstr "Helio Additive je nyní aktivní. Odemkli jste bezplatné optimalizace!"
+
+msgid "Applies only when first activated"
+msgstr "Platí pouze při první aktivaci"
+
+msgid "Run Your First Optimization"
+msgstr "Spusťte první optimalizaci"
+
+msgid "You're nearly there! Now that Helio is activated, your first optimization run for faster, more reliable printing takes only minutes! (Now referred to as 'Enhance' or 'Enhancement')"
+msgstr "Jste téměř hotovi! Nyní, když je Helio aktivní, zabere první optimalizace pro rychlejší a spolehlivější tisk jen pár minut! (Nyní označováno jako „Vylepšit“ nebo „Vylepšení“)"
+
+msgid ""
+"Add an object to the build plate, select a material and printer that Helio supports, then slice.\n"
+"\n"
+msgstr ""
+"Přidejte objekt na tiskovou podložku, vyberte materiál a tiskárnu podporované službou Helio a poté nařežte.\n"
+"\n"
+
+msgid "Supported printers and materials"
+msgstr "Podporované tiskárny a materiály"
+
+msgid "Copy PAT"
+msgstr "Kopírovat PAT"
+
+msgid ""
+"Personal Access Token (PAT)\n"
+"\n"
+"A secure credential that verifies your identity with Helio services. It's automatically used by OrcaSlicer for optimizations and simulations.\n"
+"\n"
+"You may need to copy this to:\n"
+"• Integrate Helio with other slicers or tools\n"
+"• Use the Helio API directly\n"
+"• Provide to support when troubleshooting"
+msgstr ""
+"Osobní přístupový token (PAT)\n"
+"\n"
+"Bezpečné přihlašovací údaje, které ověřují vaši identitu ve službách Helio. OrcaSlicer je automaticky používá pro optimalizace a simulace.\n"
+"\n"
+"Tento údaj možná budete potřebovat zkopírovat do:\n"
+"• integrace Helio s jinými slicery nebo nástroji\n"
+"• přímého použití Helio API\n"
+"• poskytnutí podpoře při řešení potíží"
+
+msgid "Copy successful!"
+msgstr "Kopírování proběhlo úspěšně!"
+
+msgid "History"
+msgstr "Historie"
+
+msgid "View and download recent optimizations and simulations"
+msgstr "Zobrazit a stáhnout nedávné optimalizace a simulace"
+
+msgid "Terms of Use"
+msgstr "Podmínky použití"
+
+msgid "When enabled, Helio performs residual stress analysis during simulations."
+msgstr "Je-li povoleno, Helio při simulacích provádí analýzu zbytkového pnutí."
+
+msgid "Activation Successful"
+msgstr "Aktivace úspěšná"
+
+msgid "Assess"
+msgstr "Posoudit"
+
+msgid "Formerly referred to as 'Simulate' or 'Simulation'"
+msgstr "Dříve označováno jako „Simulovat“ nebo „Simulace“"
+
+msgid "See where it will fail"
+msgstr "Zjistěte, kde selže"
+
+msgid "Enhance"
+msgstr "Vylepšit"
+
+msgid "Formerly referred to as 'Optimize' or 'Optimization'"
+msgstr "Dříve označováno jako „Optimalizovat“ nebo „Optimalizace“"
+
+msgid "Auto-fix with new speeds"
+msgstr "Automatická oprava novými rychlostmi"
+
+msgid "Environment Temperature"
+msgstr "Teplota prostředí"
+
+msgid "Chamber Temperature"
+msgstr "Teplota komory"
+
+msgid "Refers to the environment temperature of the print (i.e. A-series - room temperature). Changing chamber temperature when running an assessment/simulation allows you to play around with different temperature scenarios."
+msgstr "Týká se teploty prostředí tisku (tj. u řady A pokojová teplota). Změna teploty komory při spuštění posouzení nebo simulace umožňuje vyzkoušet různé teplotní scénáře."
+
+msgid "Optional. More accurate temperatures ensures better results."
+msgstr "Volitelné. Přesnější teploty zajistí lepší výsledky."
+
+msgid "Helio's advanced feature for power users: available post purchase on its official website."
+msgstr "Pokročilá funkce Helio pro pokročilé uživatele: dostupná po zakoupení na oficiálních webových stránkách."
+
+msgid "Account Status"
+msgstr "Stav účtu"
+
+msgid "Subscription:"
+msgstr "Předplatné:"
+
+msgid "Loading subscription status..."
+msgstr "Načítání stavu předplatného..."
+
+msgid "Monthly quota:"
+msgstr "Měsíční kvóta:"
+
+msgid "Add-ons:"
+msgstr "Doplňky:"
+
+msgid "Plans / Upgrades"
+msgstr "Tarify / Upgrady"
+
+msgid "Manage Account"
+msgstr "Spravovat účet"
+
+msgid "Environment Settings"
+msgstr "Nastavení prostředí"
+
+msgid "Uses the chamber temperature from Filament settings when available; otherwise estimates it from the build plate temperature."
+msgstr "Používá teplotu komory z nastavení filamentu, je-li k dispozici; jinak ji odhadne z teploty tiskové podložky."
+
+msgid "Optimization Settings"
+msgstr "Nastavení optimalizace"
+
+msgid "Now referred to as 'Enhance' or 'Enhancement'"
+msgstr "Nyní označováno jako „Vylepšit“ nebo „Vylepšení“"
+
+msgid "Helio default (recommended)"
+msgstr "Výchozí nastavení Helio (doporučeno)"
+
+msgid "Slicer default"
+msgstr "Výchozí nastavení sliceru"
+
+msgid "Limits"
+msgstr "Limity"
+
+msgid "Set your own speed and flow rate limits - or rely on Helio's custom limit settings. With unsupported materials you need to supply your own data or rely on the slicer's built in data."
+msgstr "Nastavte vlastní limity rychlosti a průtoku, nebo se spolehněte na nastavení limitů Helio. U nepodporovaných materiálů musíte zadat vlastní data nebo se spolehnout na vestavěná data slicera."
+
+msgid "Min Velocity"
+msgstr "Minimální rychlost"
+
+msgid "Max Velocity"
+msgstr "Maximální rychlost"
+
+msgid "Min Volumetric Speed"
+msgstr "Minimální objemová rychlost"
+
+msgid "Max Volumetric Speed"
+msgstr "Maximální objemová rychlost"
+
+msgid "Last Trace ID: "
+msgstr "Poslední ID stopy: "
+
+msgid "Click for more details"
+msgstr "Kliknutím zobrazíte další podrobnosti"
+
+msgid "Enhancement will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Optimize' or 'Optimization')"
+msgstr "Vylepšení zabere jen několik minut, podle velikosti objektu. (Na pozadí probíhá velký výpočetní výkon) (Dříve označováno jako „Optimalizovat“ nebo „Optimalizace“)"
+
+msgid "Assessment will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Simulate' or 'Simulation')"
+msgstr "Posouzení zabere jen několik minut, podle velikosti objektu. (Na pozadí probíhá velký výpočetní výkon) (Dříve označováno jako „Simulovat“ nebo „Simulace“)"
+
+msgid "Start Free Trial"
+msgstr "Spustit bezplatnou zkušební verzi"
+
+msgid "Activate your free trial to unlock premium enhancements"
+msgstr "Aktivujte bezplatnou zkušební verzi a odemkněte prémiová vylepšení"
+
+msgid "Go to our storefront to purchase more enhancements"
+msgstr "Další vylepšení si koupíte v našem obchodě"
+
+msgid "Free Trial"
+msgstr "Bezplatná zkušební verze"
+
+msgid "Free Trial Expired"
+msgstr "Platnost bezplatné zkušební verze vypršela"
+
+msgid "Your free trial has ended. Explore our plans to continue using premium features."
+msgstr "Vaše bezplatná zkušební verze skončila. Prohlédněte si naše tarify a pokračujte v používání prémiových funkcí."
+
+msgid "Start your free trial to unlock premium enhancements and faster, warp-free prints!"
+msgstr "Spusťte bezplatnou zkušební verzi a odemkněte prémiová vylepšení a rychlejší tisky bez deformací!"
+
+msgid "Unlimited*"
+msgstr "Neomezeně*"
+
+msgid "*Fair usage terms apply - click to learn more"
+msgstr "*Platí podmínky férového používání, kliknutím zjistíte více"
+
+msgid "Restrict Helio's fixes to only certain layers, or keep them for all layers - the choice is yours! (Layer 1 attached to the bed is typically skipped.)"
+msgstr "Omezte opravy Helio jen na určité vrstvy, nebo je ponechte pro všechny vrstvy. Volba je na vás! (Vrstva 1 přilnutá k podložce se obvykle přeskakuje.)"
+
+msgid "Print Priority"
+msgstr "Priorita tisku"
+
+msgid "Loading print priority options..."
+msgstr "Načítání možností priority tisku..."
+
+msgid "Fetching material-specific options from Helio API..."
+msgstr "Načítání možností pro daný materiál z Helio API..."
+
+msgid "Preserve Surface Finish"
+msgstr "Zachovat povrchovou úpravu"
+
+msgid "Speed & Strength"
+msgstr "Rychlost a pevnost"
+
+msgid ""
+"Speed & Strength: Optimizes outer walls for improved performance.\n"
+"Preserve Surface Finish: Maintains original wall speeds to preserve visual finish.\n"
+"\n"
+"Note: Using fallback options - couldn't fetch material-specific settings from API."
+msgstr ""
+"Rychlost a pevnost: optimalizuje vnější stěny pro lepší výkon.\n"
+"Zachovat povrchovou úpravu: zachovává původní rychlosti stěn pro zachování vzhledu.\n"
+"\n"
+"Poznámka: Používají se záložní možnosti, protože nastavení pro daný materiál se nepodařilo načíst z API."
+
+msgid "No print priority options available for this material"
+msgstr "Pro tento materiál nejsou k dispozici žádné možnosti priority tisku"
+
+msgid "This material does not support print priority optimization."
+msgstr "Tento materiál nepodporuje optimalizaci priority tisku."
+
+msgid "Optimizes outer walls for improved performance."
+msgstr "Optimalizuje vnější stěny pro lepší výkon."
+
+msgid "Maintains original wall speeds to preserve visual finish."
+msgstr "Zachovává původní rychlosti stěn pro zachování vzhledu."
+
+msgid "Enhance Surface Gloss"
+msgstr "Vylepšit lesk povrchu"
+
+msgid "Optimizes for enhanced surface gloss."
+msgstr "Optimalizuje pro vyšší lesk povrchu."
+
+msgid ""
+"Failed to load print priority options from Helio API.\n"
+"Using standard optimization method instead (same as before print priority feature)."
+msgstr ""
+"Nepodařilo se načíst možnosti priority tisku z Helio API.\n"
+"Místo toho se používá standardní metoda optimalizace (stejně jako před funkcí priority tisku)."
+
+msgid "Failed to obtain Helio PAT. The number of issued PATs has reached the upper limit. Please pay attention to the information on the Helio official website. Click Refresh to get it again once it is available."
+msgstr "Nepodařilo se získat Helio PAT. Počet vydaných PAT dosáhl horního limitu. Sledujte informace na oficiálních webových stránkách Helio. Až bude k dispozici, klikněte na Obnovit a získejte jej znovu."
+
+msgid "HELIO ADDITIVE"
+msgstr "HELIO ADDITIVE"
+
+msgid "Print Time Improvement"
+msgstr "Zlepšení doby tisku"
+
+msgid "Average Improvement"
+msgstr "Průměrné zlepšení"
+
+msgid "Consistency Improvement"
+msgstr "Zlepšení konzistence"
+
+msgid "Estimate of improvement in print time before and after enhancement"
+msgstr "Odhad zlepšení doby tisku před vylepšením a po něm"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - average for the part"
+msgstr "Míra zlepšení pevnosti a deformací u této části po vylepšení, průměr pro část"
+
+msgid "Level of Strength & Warping improvement for this part after enhancement - change in overall consistency"
+msgstr "Míra zlepšení pevnosti a deformací u této části po vylepšení, změna celkové konzistence"
+
+msgid "Your gcode has been improved for the best possible print. To further improve your print please check out our wiki for tips & tricks on what to do next."
+msgstr "Váš G-code byl vylepšen pro co nejlepší tisk. Pro další zlepšení tisku si prohlédněte naši wiki s tipy a triky, co dělat dál."
+
+msgid "Rate the enhancement based on your expectations. 5 stars means awesome! 1 star means it didn't add much value for you."
+msgstr "Ohodnoťte vylepšení podle svých očekávání. 5 hvězdiček znamená výborné! 1 hvězdička znamená, že pro vás příliš nepřidalo hodnotu."
+
+msgid "Save the enhanced gcode locally"
+msgstr "Uložit vylepšený G-code lokálně"
+
+msgid "Print Plate"
+msgstr "Tisknout podložku"
+
+msgid "Print the enhanced part immediately"
+msgstr "Vytisknout vylepšenou část ihned"
+
+msgid "View Details"
+msgstr "Zobrazit podrobnosti"
+
+msgid "Verify Print Success Results"
+msgstr "Ověřit výsledky úspěšnosti tisku"
+
+msgid "Simulates the thermal process to confirm your part will print without failure."
+msgstr "Simuluje tepelný proces a potvrzuje, že se díl vytiskne bez selhání."
+
+msgid "Now referred to as 'Assess' or 'Assessment'"
+msgstr "Nyní označováno jako „Posoudit“ nebo „Posouzení“"
+
+msgid "Time saved: "
+msgstr "Ušetřený čas: "
+
+msgid "From "
+msgstr "Z "
+
+msgid "Expected Outcome:"
+msgstr "Očekávaný výsledek:"
+
+msgid "Analysis:"
+msgstr "Analýza:"
+
+msgid "Additional observations:"
+msgstr "Další postřehy:"
+
+msgid "Fix suggestions"
+msgstr "Návrhy oprav"
+
+msgid "With Enhance Speed & Quality:"
+msgstr "S vylepšením rychlosti a kvality:"
+
+msgid "This is the time that can be saved if you run the Helio Additive Enhance feature. Click the Enhance Speed and Quality button to proceed."
+msgstr "Toto je čas, který lze ušetřit, pokud spustíte funkci Helio Additive Vylepšit. Pokračujte kliknutím na tlačítko Vylepšit rychlost a kvalitu."
+
+msgid "Enhance Speed & Quality"
+msgstr "Vylepšit rychlost a kvalitu"
+
+msgid "Applies Helio's optimized speed/flow/fan strategy."
+msgstr "Použije optimalizovanou strategii rychlosti, průtoku a ventilátoru podle Helio."
+
+msgid "✅ Will Print"
+msgstr "✅ Vytiskne se"
+
+msgid "⚠️ May Print with Issues"
+msgstr "⚠️ Může se vytisknout s potížemi"
+
+msgid "❌ Likely to Fail"
+msgstr "❌ Pravděpodobně selže"
+
+msgid "Thermal conditions are balanced. The part is printing within safe temperature limits."
+msgstr "Tepelné podmínky jsou vyrovnané. Díl se tiskne v bezpečných teplotních mezích."
+
+msgid "Material is cooling too rapidly before the next layer is applied. This can cause weak layer bonding, warping, or cracking."
+msgstr "Materiál se před nanesením další vrstvy ochlazuje příliš rychle. To může způsobit slabé spojení vrstev, deformace nebo praskliny."
+
+msgid "Heat is building up in small layers faster than it can dissipate. This may cause sagging or loss of detail in fine features."
+msgstr "Teplo se hromadí v malých vrstvách rychleji, než se stačí rozptýlit. To může způsobit prověšení nebo ztrátu detailů u jemných prvků."
+
+msgid "Ready to print — see suggestions"
+msgstr "Připraveno k tisku, viz návrhy"
+
+msgid "Ready to print"
+msgstr "Připraveno k tisku"
+
+msgid "Too cold overall — see suggestions"
+msgstr "Celkově příliš studené, viz návrhy"
+
+msgid "Too hot overall — see suggestions"
+msgstr "Celkově příliš horké, viz návrhy"
+
+msgid "Your part is ready to print! Thermal conditions are within safe limits."
+msgstr "Váš díl je připraven k tisku! Tepelné podmínky jsou v bezpečných mezích."
+
+msgid "Too cold (overall)"
+msgstr "Příliš studené (celkově)"
+
+msgid "The part cools too fast between layers on average. Some layers may behave differently—see observations."
+msgstr "Díl se mezi vrstvami v průměru ochlazuje příliš rychle. Některé vrstvy se mohou chovat jinak, viz postřehy."
+
+msgid "Too hot (overall)"
+msgstr "Příliš horké (celkově)"
+
+msgid "The part stays too warm between layers on average. Some layers may behave differently—see observations."
+msgstr "Díl mezi vrstvami v průměru zůstává příliš teplý. Některé vrstvy se mohou chovat jinak, viz postřehy."
+
+msgid "Suggestions"
+msgstr "Návrhy"
+
+msgid "Quick fixes (beginner):"
+msgstr "Rychlé opravy (začátečník):"
+
+msgid "Expert"
+msgstr "Expert"
+
+msgid "Helio Flowchart"
+msgstr "Vývojový diagram Helio"
+
+msgid "Fixing cold prints"
+msgstr "Oprava studených tisků"
+
+msgid "Welcome to Helio Additive"
+msgstr "Vítejte v Helio Additive"
+
+msgid "Know Your Print Will Work — Before You Hit Print"
+msgstr "Věděte, že tisk bude fungovat, ještě před tiskem"
+
+msgid "Physics-based analysis and optimization that makes prints faster, stronger, and far more reliable."
+msgstr "Analýza a optimalizace založené na fyzice, díky nimž jsou tisky rychlejší, pevnější a mnohem spolehlivější."
+
+msgid "Unlock a world of faster, more reliable printing with Helio's state of the art physics based 3d printing simulation technology."
+msgstr "Odemkněte svět rychlejšího a spolehlivějšího tisku díky špičkové simulační technologii 3D tisku založené na fyzice od Helio."
+
+msgid "Fewer Failed Prints"
+msgstr "Méně neúspěšných tisků"
+
+msgid "Catch issues before printing and improve first-try success."
+msgstr "Odhalte problémy před tiskem a zvyšte úspěšnost na první pokus."
+
+msgid "Faster Prints, Better Quality"
+msgstr "Rychlejší tisk, lepší kvalita"
+
+msgid "Automatically tune speed and extrusion without manual tweaking."
+msgstr "Automaticky nastaví rychlost a extruzi bez ručního ladění."
+
+msgid "Enable Helio Additive"
+msgstr "Povolit Helio Additive"
+
+msgid "Uninstall"
+msgstr "Odinstalovat"
+
+msgid "After slicing, click the Helio button to analyze your print."
+msgstr "Po nařezání klikněte na tlačítko Helio a analyzujte tisk."
+
+msgid "Helio Additive does not change your printer's firmware."
+msgstr "Helio Additive nemění firmware vaší tiskárny."
+
+msgid "Designed to help prints succeed — even if you're new to 3D printing."
+msgstr "Navrženo tak, aby tisky uspěly, i když jste v 3D tisku začátečník."
+
+msgid "Are you sure you want to uninstall Helio Additive? This will disable all Helio features."
+msgstr "Opravdu chcete odinstalovat Helio Additive? Tím se vypnou všechny funkce Helio."
+
+msgid "Uninstall Helio Additive"
+msgstr "Odinstalovat Helio Additive"
+
+msgid "Recent Helio Runs"
+msgstr "Nedávné běhy Helio"
+
+msgid "Showing recent completed optimizations and simulations"
+msgstr "Zobrazují se nedávno dokončené optimalizace a simulace"
+
+msgid "Loading recent runs..."
+msgstr "Načítání nedávných běhů..."
+
+msgid "No Recent Runs Found"
+msgstr "Nenalezeny žádné nedávné běhy"
+
+msgid "No completed simulations or optimizations found"
+msgstr "Nenalezeny žádné dokončené simulace ani optimalizace"
+
+msgid "Failed to Load History"
+msgstr "Historii se nepodařilo načíst"
+
+#, c-format, boost-format
+msgid "OPTIMIZATIONS (%d)"
+msgstr "OPTIMALIZACE (%d)"
+
+#, c-format, boost-format
+msgid "SIMULATIONS (%d)"
+msgstr "SIMULACE (%d)"
+
+#, c-format, boost-format
+msgid "%d layers"
+msgstr "%d vrstev"
+
+#, c-format, boost-format
+msgid "Quality: %s | Consistency: %s"
+msgstr "Kvalita: %s | Konzistence: %s"
+
+msgid "Download Print G-code"
+msgstr "Stáhnout G-code pro tisk"
+
+msgid "Download the optimized G-code for printing."
+msgstr "Stáhněte optimalizovaný G-code pro tisk."
+
+msgid "Download Preview G-code"
+msgstr "Stáhnout G-code pro náhled"
+
+msgid "Download G-code with analysis data for preview only. Do not use it for printing."
+msgstr "Stáhněte G-code s daty analýzy pouze pro náhled. Nepoužívejte jej k tisku."
+
+msgid "Download the original G-code for printing. Simulation does not modify the print file."
+msgstr "Stáhněte původní G-code pro tisk. Simulace nemění soubor pro tisk."
+
+msgid "View Results"
+msgstr "Zobrazit výsledky"
+
+msgid "GCode URL is not available"
+msgstr "Adresa URL G-kódu není k dispozici"
+
+msgid "Download Error"
+msgstr "Chyba stahování"
+
+msgid "Save Preview G-code"
+msgstr "Uložit G-code pro náhled"
+
+msgid "Save Print G-code"
+msgstr "Uložit G-code pro tisk"
+
+#, c-format, boost-format
+msgid ""
+"GCode file downloaded successfully!\n"
+"\n"
+"Saved to: %s"
+msgstr ""
+"Soubor GCode byl úspěšně stažen!\n"
+"\n"
+"Uloženo do: %s"
+
+msgid "Download Complete"
+msgstr "Stahování dokončeno"
+
+#, c-format, boost-format
+msgid ""
+"Failed to save the GCode file.\n"
+"\n"
+"Check the available disk space and try again.\n"
+"\n"
+"%s"
+msgstr ""
+"Soubor GCode se nepodařilo uložit.\n"
+"\n"
+"Zkontrolujte volné místo na disku a zkuste to znovu.\n"
+"\n"
+"%s"
+
+#, c-format, boost-format
+msgid "Error saving file: %s"
+msgstr "Chyba při ukládání souboru: %s"
+
+#, c-format, boost-format
+msgid ""
+"Failed to download GCode file.\n"
+"\n"
+"Error: %s"
+msgstr ""
+"Soubor GCode se nepodařilo stáhnout.\n"
+"\n"
+"Chyba: %s"
+
+msgid "Optimization Details"
+msgstr "Podrobnosti optimalizace"
+
+msgid "Simulation Details"
+msgstr "Podrobnosti simulace"
+
+#, c-format, boost-format
+msgid "%d seconds ago"
+msgstr "před %d sekundami"
+
+#, c-format, boost-format
+msgid "%d minutes ago"
+msgstr "před %d minutami"
+
+#, c-format, boost-format
+msgid "%d hours ago"
+msgstr "před %d hodinami"
+
+#, c-format, boost-format
+msgid "%d days ago"
+msgstr "před %d dny"
+
+msgid "Print Outcome: WILL_PRINT"
+msgstr "Výsledek tisku: WILL_PRINT"
+
+msgid "Print Outcome: MAY_PRINT"
+msgstr "Výsledek tisku: MAY_PRINT"
+
+msgid "Print Outcome: LIKELY_FAIL"
+msgstr "Výsledek tisku: LIKELY_FAIL"
+
+msgid "Print Outcome: "
+msgstr "Výsledek tisku: "
+
+msgid "Helio returned an invalid upload signing response."
+msgstr "Helio vrátilo neplatnou odpověď na podepsání nahrávání."
+
+msgid "Helio could not sign the file upload."
+msgstr "Helio nemohlo podepsat nahrávání souboru."
+
+msgid "Failed to create GCodeV3"
+msgstr "Nepodařilo se vytvořit GCodeV3"
+
+msgid "Failed to parse response"
+msgstr "Odpověď se nepodařilo zpracovat"
+
+msgid "Helio simulation task failed"
+msgstr "Úloha simulace Helio selhala"
+
+msgid "Helio optimization task failed"
+msgstr "Úloha optimalizace Helio selhala"
+
+# AI Translated
+msgid "Helio: Process Started"
+msgstr "Helio: proces byl spuštěn"
+
+msgid "Helio API endpoint is empty, please check the configuration."
+msgstr "Koncový bod Helio API je prázdný, zkontrolujte prosím konfiguraci."
+
+msgid "Personal assecc token is empty, please fill in the correct token."
+msgstr "Osobní přístupový token je prázdný, vyplňte prosím správný token."
+
+msgid "Helio: Presigned URL Created"
+msgstr "Helio: podepsaná adresa URL vytvořena"
+
+#, boost-format
+msgid "Helio: Retrying upload... (attempt %1%/%2%)"
+msgstr "Helio: opakování nahrávání... (pokus %1%/%2%)"
+
+msgid "Helio: file succesfully uploaded"
+msgstr "Helio: soubor byl úspěšně nahrán"
+
+msgid "Please make sure you have the correct API key set in preferences."
+msgstr "Ujistěte se, že máte v předvolbách nastaven správný klíč API."
+
+msgid "Helio: file upload failed"
+msgstr "Helio: nahrání souboru selhalo"
+
+msgid "Helio: GCode created successfully"
+msgstr "Helio: GCode byl úspěšně vytvořen"
+
+#, boost-format
+msgid "Helio: Retrying... (attempt %1%/%2%)"
+msgstr "Helio: opakování... (pokus %1%/%2%)"
+
+msgid "Helio: simulation successfully created"
+msgstr "Helio: simulace byla úspěšně vytvořena"
+
+msgid "Helio: simulation failed"
+msgstr "Helio: simulace selhala"
+
+msgid "Helio: connection issue, retrying..."
+msgstr "Helio: problém s připojením, opakování..."
+
+msgid "Helio: simulation working"
+msgstr "Helio: simulace probíhá"
+
+msgid "Helio: Simulation check failed"
+msgstr "Helio: kontrola simulace selhala"
+
+msgid "Helio: Failed to create Simulation"
+msgstr "Helio: simulaci se nepodařilo vytvořit"
+
+msgid "Helio: Failed to create GCode"
+msgstr "Helio: GCode se nepodařilo vytvořit"
+
+msgid "Helio: optimization successfully created"
+msgstr "Helio: optimalizace byla úspěšně vytvořena"
+
+msgid "Helio: optimization failed"
+msgstr "Helio: optimalizace selhala"
+
+msgid "Helio: optimization working"
+msgstr "Helio: optimalizace probíhá"
+
+msgid "Helio: Optimzaion check failed"
+msgstr "Helio: kontrola optimalizace selhala"
+
+msgid "Helio: Failed to create Optimization"
+msgstr "Helio: optimalizaci se nepodařilo vytvořit"
+
+#, boost-format
+msgid "Could not save the G-code file to %1%"
+msgstr "Soubor G-code se nepodařilo uložit do %1%"
+
+msgid "Helio: GCode downloaded successfully"
+msgstr "Helio: GCode byl úspěšně stažen"
+
+msgid "Helio: GCode download failed"
+msgstr "Helio: stažení GCode selhalo"
 
 msgid "Air Pump"
 msgstr "Vzduchové čerpadlo"
@@ -16094,6 +17092,27 @@ msgstr "Nepodařilo se zpracovat šablonu filename_format."
 
 msgid "Printer technology"
 msgstr "Technologie tiskárny"
+
+msgid "Helio Printer ID"
+msgstr ""
+
+msgid "UUID of the printer provided by Helio"
+msgstr ""
+
+msgid "Initial room airtemp"
+msgstr ""
+
+msgid "Specifies the starting ambient air temperature within the room or environment where the printing process begins."
+msgstr ""
+
+msgid "°C"
+msgstr ""
+
+msgid "Layer Threshold"
+msgstr ""
+
+msgid "LFAM print height, denotes the threshold height at which the ambient temperature stabilizes."
+msgstr ""
 
 msgid "Printable area"
 msgstr "Tisknutelná oblast"
@@ -24085,9 +25104,6 @@ msgstr "Kalibrace není podporována"
 
 msgid "Flow Dynamics"
 msgstr "Dynamika průtoku"
-
-msgid "Max Volumetric Speed"
-msgstr "Maximální objemová rychlost"
 
 #, c-format, boost-format
 msgid ""
@@ -39286,3 +40302,85 @@ msgid ""
 msgstr ""
 "Zamezte kroucení\n"
 "Víte, že při tisku materiálů náchylných ke kroucení, jako je ABS, může vhodné zvýšení teploty vyhřívané desky snížit pravděpodobnost kroucení?"
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Run Nylon & PC (and other advanced
+#: materials) Like a Pro]
+msgid ""
+"Run Nylon & PC (and other advanced materials) Like a Pro\n"
+"Printing Nylon 612 or Polycarbonate or other advanced materials? Helio helps you avoid the 'almost worked' failure."
+msgstr ""
+"Nylon a PC (a další pokročilé materiály) jako profesionál\n"
+"Tisknete nylon 612, polykarbonát nebo jiné pokročilé materiály? Helio vám pomůže vyhnout se selhání typu „téměř to fungovalo“."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Make Prints up to 30% Faster
+#: (Safely)]
+msgid ""
+"Make Prints up to 30% Faster (Safely)\n"
+"Get real throughput, not risky 'speed mode'. A print that normally takes 8 hours might drop to ~5.6 hours."
+msgstr ""
+"Tiskněte až o 30% rychleji (bezpečně)\n"
+"Skutečný výkon, ne riskantní „režim rychlosti“. Tisk, který obvykle trvá 8 hodin, se může zkrátit na ~5,6 hodiny."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stop Wasting Precious Design Time on
+#: Tuning]
+msgid ""
+"Stop Wasting Precious Design Time on Tuning\n"
+"Fewer trial prints, faster dial-in. Instead of multiple test prints, detect issues and print first time right."
+msgstr ""
+"Přestaňte plýtvat drahým časem návrhu laděním\n"
+"Méně zkušebních tisků, rychlejší doladění. Místo několika zkušebních tisků Helio odhalí problémy, a vy vytisknete správně na první pokus."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Cut Warping on ASA/ABS and other
+#: advanced materials]
+msgid ""
+"Cut Warping on ASA/ABS and other advanced materials\n"
+"Warping ruins long jobs. Helio shows where risk is highest before you print, and, with enhance, cuts the risk of warping to almost nil."
+msgstr ""
+"Snižte deformace u ASA/ABS a dalších pokročilých materiálů\n"
+"Deformace zničí dlouhé tisky. Helio ukáže, kde je riziko největší, ještě před tiskem, a s funkcí Vylepšit sníží riziko deformací téměř na nulu."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Quality Check Before You Hit Print]
+msgid ""
+"Quality Check Before You Hit Print\n"
+"Think of it like a pre-flight check. Example: if a PC bracket shows low TQI in thin ribs, you'll know to adjust before committing to an overnight run."
+msgstr ""
+"Kontrola kvality před tiskem\n"
+"Představte si to jako předletovou kontrolu. Příklad: pokud držák z PC ukazuje nízké TQI v tenkých žebrech, víte, že je třeba upravit nastavení dřív, než spustíte tisk na přes noc."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Stronger Parts With One Click]
+msgid ""
+"Stronger Parts With One Click\n"
+"Better bonding, fewer brittle failures. Example: for Polycarbonate, results show ~+65% tensile strength after optimization."
+msgstr ""
+"Pevnější díly jedním kliknutím\n"
+"Lepší spojení, méně křehkých selhání. Příklad: u polykarbonátu výsledky ukazují ~+65% pevnost v tahu po optimalizaci."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: Save Money Every Run]
+msgid ""
+"Save Money Every Run\n"
+"Faster + fewer failures = real savings."
+msgstr ""
+"Šetřete při každém tisku\n"
+"Rychlejší + méně selhání = skutečné úspory."
+
+# AI Translated
+#: resources/data/helio_hints.ini: [hint: First-Time-Right Reliability]
+msgid ""
+"First-Time-Right Reliability\n"
+"Less babysitting, more predictable output. Example: a small farm running PETG parts avoids 'fail at hour 6' surprises and keeps batches on schedule."
+msgstr ""
+"Spolehlivost na první pokus\n"
+"Méně dohledu, předvídatelnější výstup. Příklad: malá tisková farma, která tiskne díly z PETG, se vyhne překvapením typu „selhání v 6. hodině“ a dodrží plán dávek."
+
+#~ msgid "OrcaSlicer needs an update"
+#~ msgstr "Orca Slicer potřebuje aktualizaci"
+
+#~ msgid "New version of Orca Slicer"
+#~ msgstr "Nová verze Orca Slicer"
