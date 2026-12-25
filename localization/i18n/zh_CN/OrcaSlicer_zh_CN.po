@@ -10570,6 +10570,7 @@ msgstr ""
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
+# AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "请先对当前平板切片，然后再开始 Helio 仿真或优化。"
 
@@ -12161,6 +12162,7 @@ msgstr ""
 msgid "Enter your Helio personal access token"
 msgstr ""
 
+# AI Translated
 msgid "Experimental: Enable Residual stress analysis"
 msgstr "实验性功能: 启用残余应力分析"
 
@@ -15615,78 +15617,103 @@ msgstr "发送失败。单击“重试”再次尝试发送。如果重试无效
 msgid "reconnect"
 msgstr "重新连接"
 
+# AI Translated
 msgid "Legal & Activation Terms"
 msgstr "法律条款与激活条款"
 
+# AI Translated
 msgid "Got it"
 msgstr "知道了"
 
+# AI Translated
 msgid "Failed to get Helio PAT, Click Refresh to obtain it again."
 msgstr "获取 Helio PAT 失败，请点击“刷新”重新获取。"
 
+# AI Translated
 msgid "Failed to obtain PAT. The quantity limit has been reached, so it cannot be obtained. Click the refresh button to re-obtain PAT."
 msgstr "获取 PAT 失败。已达到数量上限，无法获取。请点击“刷新”按钮重新获取 PAT。"
 
+# AI Translated
 msgid "You are activating Helio Additive's advanced simulation services."
 msgstr "您正在激活 Helio Additive 的高级仿真服务。"
 
+# AI Translated
 msgid "Software Service Terms && Conditions"
 msgstr "软件服务条款与条件"
 
+# AI Translated
 msgid "^"
 msgstr "^"
 
+# AI Translated
 msgid "Helio Additive"
 msgstr "Helio Additive"
 
+# AI Translated
 msgid "Helio Additive Privacy Agreement"
 msgstr "Helio Additive 隐私协议"
 
+# AI Translated
 msgid "Helio Additive User Agreement"
 msgstr "Helio Additive 用户协议"
 
+# AI Translated
 msgid "Unless otherwise specified, Bambu Lab only provides support for the software features officially provided. The slicing evaluation and slicing optimization features based on "
 msgstr "除另有说明外，Bambu Lab 仅为官方提供的软件功能提供支持。基于 "
 
+# AI Translated
 msgid "'s cloud service in this software will be developed, operated, provided, and maintained by "
 msgstr "的云服务在本软件中将由 "
 
+# AI Translated
 msgid ". Helio Additive is responsible for the effectiveness and availability of this service. The optimization feature of this service may modify the default print commands, posing a risk of printer damage. These features will collect necessary user information and data to achieve relevant service functions. Subscriptions and payments may be involved. Please visit "
 msgstr "。Helio Additive 负责本服务的有效性和可用性。本服务的优化功能可能会修改默认打印指令，存在损坏打印机的风险。这些功能将收集必要的用户信息和数据，以实现相关服务功能。可能涉及订阅和付款。请访问 "
 
+# AI Translated
 msgid " and refer to the "
 msgstr " 并参阅 "
 
+# AI Translated
 msgid " and "
 msgstr " 和 "
 
+# AI Translated
 msgid " for detailed information."
 msgstr " 以获取详细信息。"
 
+# AI Translated
 msgid "Meanwhile, you understand that this product is provided to you \"as is\" based on "
 msgstr "您理解，本产品基于 "
 
+# AI Translated
 msgid "'s services, and Bambu Lab makes no express or implied warranties of any kind, nor can it control the service effects. To the fullest extent permitted by applicable law, Bambu Lab or its licensors/affiliates do not provide any express or implied representations or warranties, including but not limited to warranties regarding merchantability, satisfactory quality, fitness for a particular purpose, accuracy, confidentiality, and non-infringement of third-party rights. Due to the nature of network services, Bambu Lab cannot guarantee that the service will be available at all times, and Bambu Lab reserves the right to terminate the service based on relevant circumstances. You agree not to use this product and its related updates to engage in the following activities:"
 msgstr "的服务按“现状”提供给您，Bambu Lab 不作任何明示或暗示的保证，也无法控制服务效果。在适用法律允许的最大范围内，Bambu Lab 或其许可方/关联方不提供任何明示或暗示的陈述或保证，包括但不限于适销性、满意质量、特定用途适用性、准确性、保密性及不侵犯第三方权利的保证。由于网络服务的性质，Bambu Lab 无法保证服务随时可用，并保留根据相关情况终止服务的权利。您同意不将本产品及其相关更新用于从事以下活动:"
 
+# AI Translated
 msgid "1. Copy or use any part of this product outside the authorized scope of Helio Additive and Bambu Lab;"
 msgstr "1. 在 Helio Additive 和 Bambu Lab 授权范围之外复制或使用本产品的任何部分；"
 
+# AI Translated
 msgid "2. Attempt to disrupt, bypass, alter, invalidate, or evade any Digital Rights Management system related to and/or an integral part of this product;"
 msgstr "2. 试图破坏、绕过、更改、使无效或规避与本产品相关和/或作为其组成部分的任何数字版权管理系统；"
 
+# AI Translated
 msgid "3. Using this software and services for any improper or illegal activities."
 msgstr "3. 将本软件及服务用于任何不当或非法活动。"
 
+# AI Translated
 msgid "When you confirm to enable this feature, it means that you have confirmed and agreed to the above statements."
 msgstr "当您确认启用此功能时，即表示您已确认并同意上述声明。"
 
+# AI Translated
 msgid "Special Note && Privacy Policy"
 msgstr "特别说明与隐私政策"
 
+# AI Translated
 msgid "This service is provided and hosted by a third party, Helio Additive. All data collection and processing activities are solely managed by Helio Additive, and Orca Slicer assumes no responsibility in this regard. By clicking \"Agree and Proceed\", you agree to Helio Additive's privacy policy."
 msgstr "本服务由第三方 Helio Additive 提供和托管。所有数据收集和处理活动均由 Helio Additive 独自管理，Orca Slicer 对此不承担任何责任。点击“同意并继续”即表示您同意 Helio Additive 的隐私政策。"
 
+# AI Translated
 msgid ""
 "I have read and agree to the terms\n"
 "and policies."
@@ -15694,24 +15721,31 @@ msgstr ""
 "我已阅读并同意条款\n"
 "和政策。"
 
+# AI Translated
 msgid "Agree and Proceed"
 msgstr "同意并继续"
 
+# AI Translated
 msgid "Activation Successful!"
 msgstr "激活成功！"
 
+# AI Translated
 msgid "Helio Additive is now active. You have unlocked free optimizations!"
 msgstr "Helio Additive 现已激活。您已解锁免费优化！"
 
+# AI Translated
 msgid "Applies only when first activated"
 msgstr "仅在首次激活时适用"
 
+# AI Translated
 msgid "Run Your First Optimization"
 msgstr "运行您的首次优化"
 
+# AI Translated
 msgid "You're nearly there! Now that Helio is activated, your first optimization run for faster, more reliable printing takes only minutes! (Now referred to as 'Enhance' or 'Enhancement')"
 msgstr "即将完成！Helio 已激活，您的首次优化运行仅需几分钟，即可实现更快、更可靠的打印！（现称为“Enhance”或“增强”）"
 
+# AI Translated
 msgid ""
 "Add an object to the build plate, select a material and printer that Helio supports, then slice.\n"
 "\n"
@@ -15719,12 +15753,15 @@ msgstr ""
 "将对象添加到构建平台，选择 Helio 支持的材料和打印机，然后切片。\n"
 "\n"
 
+# AI Translated
 msgid "Supported printers and materials"
 msgstr "支持的打印机和材料"
 
+# AI Translated
 msgid "Copy PAT"
 msgstr "复制 PAT"
 
+# AI Translated
 msgid ""
 "Personal Access Token (PAT)\n"
 "\n"
@@ -15744,171 +15781,226 @@ msgstr ""
 "• 直接使用 Helio API\n"
 "• 故障排查时提供给技术支持"
 
+# AI Translated
 msgid "Copy successful!"
 msgstr "复制成功！"
 
+# AI Translated
 msgid "History"
 msgstr "历史记录"
 
+# AI Translated
 msgid "View and download recent optimizations and simulations"
 msgstr "查看并下载最近的优化和仿真"
 
+# AI Translated
 msgid "Terms of Use"
 msgstr "使用条款"
 
+# AI Translated
 msgid "When enabled, Helio performs residual stress analysis during simulations."
 msgstr "启用后，Helio 将在仿真期间执行残余应力分析。"
 
+# AI Translated
 msgid "Activation Successful"
 msgstr "激活成功"
 
+# AI Translated
 msgid "Assess"
 msgstr "评估"
 
+# AI Translated
 msgid "Formerly referred to as 'Simulate' or 'Simulation'"
 msgstr "原称“Simulate”或“仿真”"
 
+# AI Translated
 msgid "See where it will fail"
 msgstr "查看将在何处失败"
 
+# AI Translated
 msgid "Enhance"
 msgstr "增强"
 
+# AI Translated
 msgid "Formerly referred to as 'Optimize' or 'Optimization'"
 msgstr "原称“Optimize”或“优化”"
 
+# AI Translated
 msgid "Auto-fix with new speeds"
 msgstr "使用新速度自动修复"
 
+# AI Translated
 msgid "Environment Temperature"
 msgstr "环境温度"
 
+# AI Translated
 msgid "Chamber Temperature"
 msgstr "腔体温度"
 
+# AI Translated
 msgid "Refers to the environment temperature of the print (i.e. A-series - room temperature). Changing chamber temperature when running an assessment/simulation allows you to play around with different temperature scenarios."
 msgstr "指打印时的环境温度（如 A 系列 - 室温）。在运行评估/仿真时更改腔体温度，可让您测试不同的温度情景。"
 
+# AI Translated
 msgid "Optional. More accurate temperatures ensures better results."
 msgstr "可选。更准确的温度可获得更好的结果。"
 
+# AI Translated
 msgid "Helio's advanced feature for power users: available post purchase on its official website."
 msgstr "Helio 面向高级用户的高级功能：购买后可在其官方网站获取。"
 
+# AI Translated
 msgid "Account Status"
 msgstr "账户状态"
 
+# AI Translated
 msgid "Subscription:"
 msgstr "订阅:"
 
+# AI Translated
 msgid "Loading subscription status..."
 msgstr "正在加载订阅状态..."
 
+# AI Translated
 msgid "Monthly quota:"
 msgstr "每月配额:"
 
+# AI Translated
 msgid "Add-ons:"
 msgstr "附加组件:"
 
+# AI Translated
 msgid "Plans / Upgrades"
 msgstr "套餐 / 升级"
 
+# AI Translated
 msgid "Manage Account"
 msgstr "管理账户"
 
+# AI Translated
 msgid "Environment Settings"
 msgstr "环境设置"
 
+# AI Translated
 msgid "Uses the chamber temperature from Filament settings when available; otherwise estimates it from the build plate temperature."
 msgstr "若可用，则使用耗材设置中的腔体温度；否则根据热床温度估算。"
 
+# AI Translated
 msgid "Optimization Settings"
 msgstr "优化设置"
 
+# AI Translated
 msgid "Now referred to as 'Enhance' or 'Enhancement'"
 msgstr "现称为“Enhance”或“增强”"
 
+# AI Translated
 msgid "Helio default (recommended)"
 msgstr "Helio 默认（推荐）"
 
+# AI Translated
 msgid "Slicer default"
 msgstr "切片软件默认"
 
+# AI Translated
 msgid "Limits"
 msgstr "限制"
 
+# AI Translated
 msgid "Set your own speed and flow rate limits - or rely on Helio's custom limit settings. With unsupported materials you need to supply your own data or rely on the slicer's built in data."
 msgstr "设置您自己的速度和流量限制，或使用 Helio 的自定义限制设置。对于不受支持的材料，您需要提供自己的数据，或使用切片软件内置数据。"
 
+# AI Translated
 msgid "Min Velocity"
 msgstr "最小速度"
 
+# AI Translated
 msgid "Max Velocity"
 msgstr "最大速度"
 
+# AI Translated
 msgid "Min Volumetric Speed"
 msgstr "最小体积速度"
 
 msgid "Max Volumetric Speed"
 msgstr "最大体积流量"
 
+# AI Translated
 msgid "Last Trace ID: "
 msgstr "最后追踪 ID: "
 
+# AI Translated
 msgid "Click for more details"
 msgstr "点击查看更多详情"
 
+# AI Translated
 msgid "Enhancement will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Optimize' or 'Optimization')"
 msgstr "增强仅需几分钟即可完成，具体取决于对象大小。（后台正在进行大量计算）（原称“Optimize”或“优化”）"
 
+# AI Translated
 msgid "Assessment will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Simulate' or 'Simulation')"
 msgstr "评估仅需几分钟即可完成，具体取决于对象大小。（后台正在进行大量计算）（原称“Simulate”或“仿真”）"
 
+# AI Translated
 msgid "Start Free Trial"
 msgstr "开始免费试用"
 
+# AI Translated
 msgid "Activate your free trial to unlock premium enhancements"
 msgstr "激活免费试用以解锁高级增强功能"
 
+# AI Translated
 msgid "Go to our storefront to purchase more enhancements"
 msgstr "前往我们的商店购买更多增强次数"
 
+# AI Translated
 msgid "Free Trial"
 msgstr "免费试用"
 
+# AI Translated
 msgid "Free Trial Expired"
 msgstr "免费试用已过期"
 
+# AI Translated
 msgid "Your free trial has ended. Explore our plans to continue using premium features."
 msgstr "您的免费试用已结束。请查看我们的套餐以继续使用高级功能。"
 
+# AI Translated
 msgid "Start your free trial to unlock premium enhancements and faster, warp-free prints!"
 msgstr "开始免费试用，解锁高级增强功能，获得更快且无翘曲的打印！"
 
+# AI Translated
 msgid "Unlimited*"
 msgstr "无限制*"
 
+# AI Translated
 msgid "*Fair usage terms apply - click to learn more"
 msgstr "*适用合理使用条款，点击了解详情"
 
+# AI Translated
 msgid "Restrict Helio's fixes to only certain layers, or keep them for all layers - the choice is yours! (Layer 1 attached to the bed is typically skipped.)"
 msgstr "可将 Helio 的修复限制在特定层，或对所有层保留修复，由您决定！（附着在热床上的第 1 层通常会被跳过。）"
 
+# AI Translated
 msgid "Print Priority"
 msgstr "打印优先级"
 
+# AI Translated
 msgid "Loading print priority options..."
 msgstr "正在加载打印优先级选项..."
 
+# AI Translated
 msgid "Fetching material-specific options from Helio API..."
 msgstr "正在从 Helio API 获取特定材料的选项..."
 
+# AI Translated
 msgid "Preserve Surface Finish"
 msgstr "保持表面光洁度"
 
+# AI Translated
 msgid "Speed & Strength"
 msgstr "速度与强度"
 
+# AI Translated
 msgid ""
 "Speed & Strength: Optimizes outer walls for improved performance.\n"
 "Preserve Surface Finish: Maintains original wall speeds to preserve visual finish.\n"
@@ -15920,24 +16012,31 @@ msgstr ""
 "\n"
 "注意: 使用备用选项，无法从 API 获取特定材料的设置。"
 
+# AI Translated
 msgid "No print priority options available for this material"
 msgstr "此材料没有可用的打印优先级选项"
 
+# AI Translated
 msgid "This material does not support print priority optimization."
 msgstr "此材料不支持打印优先级优化。"
 
+# AI Translated
 msgid "Optimizes outer walls for improved performance."
 msgstr "优化外墙以提升性能。"
 
+# AI Translated
 msgid "Maintains original wall speeds to preserve visual finish."
 msgstr "保持原始外墙速度以保留视觉效果。"
 
+# AI Translated
 msgid "Enhance Surface Gloss"
 msgstr "增强表面光泽"
 
+# AI Translated
 msgid "Optimizes for enhanced surface gloss."
 msgstr "优化以增强表面光泽。"
 
+# AI Translated
 msgid ""
 "Failed to load print priority options from Helio API.\n"
 "Using standard optimization method instead (same as before print priority feature)."
@@ -15945,256 +16044,339 @@ msgstr ""
 "无法从 Helio API 加载打印优先级选项。\n"
 "将改用标准优化方法（与添加打印优先级功能之前相同）。"
 
+# AI Translated
 msgid "Failed to obtain Helio PAT. The number of issued PATs has reached the upper limit. Please pay attention to the information on the Helio official website. Click Refresh to get it again once it is available."
 msgstr "无法获取 Helio PAT。已签发的 PAT 数量已达上限。请关注 Helio 官方网站的相关信息。待可用后，点击“刷新”重新获取。"
 
+# AI Translated
 msgid "HELIO ADDITIVE"
 msgstr "HELIO ADDITIVE"
 
+# AI Translated
 msgid "Print Time Improvement"
 msgstr "打印时间改善"
 
+# AI Translated
 msgid "Average Improvement"
 msgstr "平均改善"
 
+# AI Translated
 msgid "Consistency Improvement"
 msgstr "一致性改善"
 
+# AI Translated
 msgid "Estimate of improvement in print time before and after enhancement"
 msgstr "增强前后打印时间改善的估计值"
 
+# AI Translated
 msgid "Level of Strength & Warping improvement for this part after enhancement - average for the part"
 msgstr "增强后本部件的强度和翘曲改善程度（部件平均值）"
 
+# AI Translated
 msgid "Level of Strength & Warping improvement for this part after enhancement - change in overall consistency"
 msgstr "增强后本部件的强度和翘曲改善程度（整体一致性变化）"
 
+# AI Translated
 msgid "Your gcode has been improved for the best possible print. To further improve your print please check out our wiki for tips & tricks on what to do next."
 msgstr "您的 G-code 已优化，以获得最佳打印效果。如需进一步改善打印效果，请查看我们的 Wiki，了解技巧和后续步骤。"
 
+# AI Translated
 msgid "Rate the enhancement based on your expectations. 5 stars means awesome! 1 star means it didn't add much value for you."
 msgstr "请根据您的期望为增强效果评分。5 星表示非常好！1 星表示对您的帮助不大。"
 
+# AI Translated
 msgid "Save the enhanced gcode locally"
 msgstr "将增强后的 G-code 保存到本地"
 
+# AI Translated
 msgid "Print Plate"
 msgstr "打印热床"
 
+# AI Translated
 msgid "Print the enhanced part immediately"
 msgstr "立即打印增强后的部件"
 
+# AI Translated
 msgid "View Details"
 msgstr "查看详情"
 
+# AI Translated
 msgid "Verify Print Success Results"
 msgstr "验证打印成功结果"
 
+# AI Translated
 msgid "Simulates the thermal process to confirm your part will print without failure."
 msgstr "模拟热过程，以确认您的部件可以成功打印而不会失败。"
 
+# AI Translated
 msgid "Now referred to as 'Assess' or 'Assessment'"
 msgstr "现称为“Assess”或“评估”"
 
+# AI Translated
 msgid "Time saved: "
 msgstr "节省时间: "
 
+# AI Translated
 msgid "From "
 msgstr "从 "
 
+# AI Translated
 msgid "Expected Outcome:"
 msgstr "预期结果:"
 
+# AI Translated
 msgid "Analysis:"
 msgstr "分析:"
 
+# AI Translated
 msgid "Additional observations:"
 msgstr "其他观察:"
 
+# AI Translated
 msgid "Fix suggestions"
 msgstr "修复建议"
 
+# AI Translated
 msgid "With Enhance Speed & Quality:"
 msgstr "使用增强速度和质量:"
 
+# AI Translated
 msgid "This is the time that can be saved if you run the Helio Additive Enhance feature. Click the Enhance Speed and Quality button to proceed."
 msgstr "如果您运行 Helio Additive 增强功能，可以节省这些时间。点击“增强速度和质量”按钮继续。"
 
+# AI Translated
 msgid "Enhance Speed & Quality"
 msgstr "增强速度与质量"
 
+# AI Translated
 msgid "Applies Helio's optimized speed/flow/fan strategy."
 msgstr "应用 Helio 优化的速度/流量/风扇策略。"
 
+# AI Translated
 msgid "✅ Will Print"
 msgstr "✅ 可以打印"
 
+# AI Translated
 msgid "⚠️ May Print with Issues"
 msgstr "⚠️ 可能打印但有问题"
 
+# AI Translated
 msgid "❌ Likely to Fail"
 msgstr "❌ 可能失败"
 
+# AI Translated
 msgid "Thermal conditions are balanced. The part is printing within safe temperature limits."
 msgstr "热条件平衡。部件正在安全温度范围内打印。"
 
+# AI Translated
 msgid "Material is cooling too rapidly before the next layer is applied. This can cause weak layer bonding, warping, or cracking."
 msgstr "材料在下一层铺设前冷却过快。这可能导致层间结合力弱、翘曲或开裂。"
 
+# AI Translated
 msgid "Heat is building up in small layers faster than it can dissipate. This may cause sagging or loss of detail in fine features."
 msgstr "热量在小层中累积的速度快于其散失的速度。这可能导致下垂或精细特征细节丢失。"
 
+# AI Translated
 msgid "Ready to print — see suggestions"
 msgstr "可以打印，请查看建议"
 
+# AI Translated
 msgid "Ready to print"
 msgstr "可以打印"
 
+# AI Translated
 msgid "Too cold overall — see suggestions"
 msgstr "整体过冷，请查看建议"
 
+# AI Translated
 msgid "Too hot overall — see suggestions"
 msgstr "整体过热，请查看建议"
 
+# AI Translated
 msgid "Your part is ready to print! Thermal conditions are within safe limits."
 msgstr "您的部件已可以打印！热条件在安全范围内。"
 
+# AI Translated
 msgid "Too cold (overall)"
 msgstr "整体过冷"
 
+# AI Translated
 msgid "The part cools too fast between layers on average. Some layers may behave differently—see observations."
 msgstr "平均而言，部件在层与层之间冷却过快。某些层的表现可能不同，请查看观察结果。"
 
+# AI Translated
 msgid "Too hot (overall)"
 msgstr "整体过热"
 
+# AI Translated
 msgid "The part stays too warm between layers on average. Some layers may behave differently—see observations."
 msgstr "平均而言，部件在层与层之间保持过热。某些层的表现可能不同，请查看观察结果。"
 
+# AI Translated
 msgid "Suggestions"
 msgstr "建议"
 
+# AI Translated
 msgid "Quick fixes (beginner):"
 msgstr "快速修复（新手）:"
 
+# AI Translated
 msgid "Expert"
 msgstr "专家"
 
+# AI Translated
 msgid "Helio Flowchart"
 msgstr "Helio 流程图"
 
+# AI Translated
 msgid "Fixing cold prints"
 msgstr "修复打印过冷问题"
 
+# AI Translated
 msgid "Welcome to Helio Additive"
 msgstr "欢迎使用 Helio Additive"
 
+# AI Translated
 msgid "Know Your Print Will Work — Before You Hit Print"
 msgstr "在点击打印前，了解您的打印将会成功"
 
+# AI Translated
 msgid "Physics-based analysis and optimization that makes prints faster, stronger, and far more reliable."
 msgstr "基于物理的分析与优化，让打印更快、更强、更可靠。"
 
+# AI Translated
 msgid "Unlock a world of faster, more reliable printing with Helio's state of the art physics based 3d printing simulation technology."
 msgstr "借助 Helio 先进的基于物理的 3D 打印仿真技术，体验更快速、更可靠的打印。"
 
+# AI Translated
 msgid "Fewer Failed Prints"
 msgstr "减少打印失败"
 
+# AI Translated
 msgid "Catch issues before printing and improve first-try success."
 msgstr "在打印前发现问题，提高首次打印的成功率。"
 
+# AI Translated
 msgid "Faster Prints, Better Quality"
 msgstr "打印更快，质量更好"
 
+# AI Translated
 msgid "Automatically tune speed and extrusion without manual tweaking."
 msgstr "自动调整速度和挤出，无需手动调节。"
 
+# AI Translated
 msgid "Enable Helio Additive"
 msgstr "启用 Helio Additive"
 
+# AI Translated
 msgid "Uninstall"
 msgstr "卸载"
 
+# AI Translated
 msgid "After slicing, click the Helio button to analyze your print."
 msgstr "切片后，点击 Helio 按钮分析您的打印。"
 
+# AI Translated
 msgid "Helio Additive does not change your printer's firmware."
 msgstr "Helio Additive 不会更改您打印机的固件。"
 
+# AI Translated
 msgid "Designed to help prints succeed — even if you're new to 3D printing."
 msgstr "即使您是 3D 打印新手，也能帮助打印成功。"
 
+# AI Translated
 msgid "Are you sure you want to uninstall Helio Additive? This will disable all Helio features."
 msgstr "您确定要卸载 Helio Additive 吗？这将禁用所有 Helio 功能。"
 
+# AI Translated
 msgid "Uninstall Helio Additive"
 msgstr "卸载 Helio Additive"
 
+# AI Translated
 msgid "Recent Helio Runs"
 msgstr "最近的 Helio 运行记录"
 
+# AI Translated
 msgid "Showing recent completed optimizations and simulations"
 msgstr "显示最近完成的优化和仿真"
 
+# AI Translated
 msgid "Loading recent runs..."
 msgstr "正在加载最近的运行记录..."
 
+# AI Translated
 msgid "No Recent Runs Found"
 msgstr "未找到最近的运行记录"
 
+# AI Translated
 msgid "No completed simulations or optimizations found"
 msgstr "未找到已完成的仿真或优化"
 
+# AI Translated
 msgid "Failed to Load History"
 msgstr "加载历史记录失败"
 
+# AI Translated
 #, c-format, boost-format
 msgid "OPTIMIZATIONS (%d)"
 msgstr "优化 (%d)"
 
+# AI Translated
 #, c-format, boost-format
 msgid "SIMULATIONS (%d)"
 msgstr "仿真 (%d)"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d layers"
 msgstr "%d 层"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Quality: %s | Consistency: %s"
 msgstr "质量: %s | 一致性: %s"
 
+# AI Translated
 msgid "Download Print G-code"
 msgstr "下载打印用 G-code"
 
+# AI Translated
 msgid "Download the optimized G-code for printing."
 msgstr "下载用于打印的优化 G-code。"
 
+# AI Translated
 msgid "Download Preview G-code"
 msgstr "下载预览用 G-code"
 
+# AI Translated
 msgid "Download G-code with analysis data for preview only. Do not use it for printing."
 msgstr "仅下载包含分析数据的 G-code 用于预览，请勿用于打印。"
 
+# AI Translated
 msgid "Download the original G-code for printing. Simulation does not modify the print file."
 msgstr "下载用于打印的原始 G-code。仿真不会修改打印文件。"
 
+# AI Translated
 msgid "View Results"
 msgstr "查看结果"
 
+# AI Translated
 msgid "GCode URL is not available"
 msgstr "GCode 网址不可用"
 
+# AI Translated
 msgid "Download Error"
 msgstr "下载错误"
 
+# AI Translated
 msgid "Save Preview G-code"
 msgstr "保存预览用 G-code"
 
+# AI Translated
 msgid "Save Print G-code"
 msgstr "保存打印用 G-code"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "GCode file downloaded successfully!\n"
@@ -16205,9 +16387,11 @@ msgstr ""
 "\n"
 "保存至: %s"
 
+# AI Translated
 msgid "Download Complete"
 msgstr "下载完成"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Failed to save the GCode file.\n"
@@ -16222,10 +16406,12 @@ msgstr ""
 "\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Error saving file: %s"
 msgstr "保存文件时出错: %s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Failed to download GCode file.\n"
@@ -16236,55 +16422,71 @@ msgstr ""
 "\n"
 "错误: %s"
 
+# AI Translated
 msgid "Optimization Details"
 msgstr "优化详情"
 
+# AI Translated
 msgid "Simulation Details"
 msgstr "仿真详情"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d seconds ago"
 msgstr "%d 秒前"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d minutes ago"
 msgstr "%d 分钟前"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d hours ago"
 msgstr "%d 小时前"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d days ago"
 msgstr "%d 天前"
 
+# AI Translated
 msgid "Print Outcome: WILL_PRINT"
 msgstr "打印结果: WILL_PRINT"
 
+# AI Translated
 msgid "Print Outcome: MAY_PRINT"
 msgstr "打印结果: MAY_PRINT"
 
+# AI Translated
 msgid "Print Outcome: LIKELY_FAIL"
 msgstr "打印结果: LIKELY_FAIL"
 
+# AI Translated
 msgid "Print Outcome: "
 msgstr "打印结果: "
 
+# AI Translated
 msgid "Helio returned an invalid upload signing response."
 msgstr "Helio 返回了无效的上传签名响应。"
 
+# AI Translated
 msgid "Helio could not sign the file upload."
 msgstr "Helio 无法为文件上传签名。"
 
+# AI Translated
 msgid "Failed to create GCodeV3"
 msgstr "创建 GCodeV3 失败"
 
+# AI Translated
 msgid "Failed to parse response"
 msgstr "解析响应失败"
 
+# AI Translated
 msgid "Helio simulation task failed"
 msgstr "Helio 仿真任务失败"
 
+# AI Translated
 msgid "Helio optimization task failed"
 msgstr "Helio 优化任务失败"
 
@@ -16292,78 +16494,102 @@ msgstr "Helio 优化任务失败"
 msgid "Helio: Process Started"
 msgstr "Helio：已开始处理"
 
+# AI Translated
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Helio API 端点为空，请检查配置。"
 
+# AI Translated
 msgid "Personal assecc token is empty, please fill in the correct token."
 msgstr "个人访问令牌为空，请填写正确的令牌。"
 
+# AI Translated
 msgid "Helio: Presigned URL Created"
 msgstr "Helio: 已创建预签名 URL"
 
+# AI Translated
 #, boost-format
 msgid "Helio: Retrying upload... (attempt %1%/%2%)"
 msgstr "Helio: 正在重试上传...（第 %1%/%2% 次尝试）"
 
+# AI Translated
 msgid "Helio: file succesfully uploaded"
 msgstr "Helio: 文件上传成功"
 
+# AI Translated
 msgid "Please make sure you have the correct API key set in preferences."
 msgstr "请确保在偏好设置中设置了正确的 API 密钥。"
 
+# AI Translated
 msgid "Helio: file upload failed"
 msgstr "Helio: 文件上传失败"
 
+# AI Translated
 msgid "Helio: GCode created successfully"
 msgstr "Helio: GCode 创建成功"
 
+# AI Translated
 #, boost-format
 msgid "Helio: Retrying... (attempt %1%/%2%)"
 msgstr "Helio: 正在重试...（第 %1%/%2% 次尝试）"
 
+# AI Translated
 msgid "Helio: simulation successfully created"
 msgstr "Helio: 仿真创建成功"
 
+# AI Translated
 msgid "Helio: simulation failed"
 msgstr "Helio: 仿真失败"
 
+# AI Translated
 msgid "Helio: connection issue, retrying..."
 msgstr "Helio: 连接出现问题，正在重试..."
 
+# AI Translated
 msgid "Helio: simulation working"
 msgstr "Helio: 仿真进行中"
 
+# AI Translated
 msgid "Helio: Simulation check failed"
 msgstr "Helio: 仿真检查失败"
 
+# AI Translated
 msgid "Helio: Failed to create Simulation"
 msgstr "Helio: 创建仿真失败"
 
+# AI Translated
 msgid "Helio: Failed to create GCode"
 msgstr "Helio: 创建 GCode 失败"
 
+# AI Translated
 msgid "Helio: optimization successfully created"
 msgstr "Helio: 优化创建成功"
 
+# AI Translated
 msgid "Helio: optimization failed"
 msgstr "Helio: 优化失败"
 
+# AI Translated
 msgid "Helio: optimization working"
 msgstr "Helio: 优化进行中"
 
+# AI Translated
 msgid "Helio: Optimzaion check failed"
 msgstr "Helio: 优化检查失败"
 
+# AI Translated
 msgid "Helio: Failed to create Optimization"
 msgstr "Helio: 创建优化失败"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the G-code file to %1%"
 msgstr "无法将 G-code 文件保存到 %1%"
 
+# AI Translated
 msgid "Helio: GCode downloaded successfully"
 msgstr "Helio: GCode 下载成功"
 
+# AI Translated
 msgid "Helio: GCode download failed"
 msgstr "Helio: GCode 下载失败"
 
