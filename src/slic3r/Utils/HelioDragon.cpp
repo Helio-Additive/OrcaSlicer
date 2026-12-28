@@ -30,6 +30,8 @@ namespace fs = boost::filesystem;
 #include "libslic3r/PrintBase.hpp"
 #include "libslic3r/Print.hpp"
 #include "libslic3r/LocalesUtils.hpp"
+#include "libslic3r/format.hpp"
+#include "libslic3r/Utils.hpp"
 #include <boost/log/trivial.hpp>
 #include "../GUI/PartPlate.hpp"
 #include "../GUI/GUI_App.hpp"
@@ -40,8 +42,57 @@ namespace fs = boost::filesystem;
 #include "wx/app.h"
 #include "cstdio"
 #include <thread>
+#include <random>
+#include <sstream>
+#include <wx/log.h>
+#include <wx/filefn.h>
+#include <boost/nowide/cstdio.hpp>
+#ifdef _WIN32
+#include <wx/msw/wrapwin.h>
+#include <boost/nowide/convert.hpp>
+#endif
 
 namespace Slic3r {
+
+std::string helio_write_staging_file(const std::string& path, const std::string& content)
+{
+    std::random_device rng;
+    for (int attempt = 0; attempt < 16; ++attempt) {
+        std::ostringstream name;
+        name << path << ".part-" << std::hex << rng() << rng();
+        const std::string staging = name.str();
+        const wxString    staging_wx = wxString::FromUTF8(staging);
+
+        wxLogNull no_log; // a taken name is retried below, not reported
+        wxFile    file;
+        // overwrite == false creates with O_EXCL, so an existing file is never opened or truncated.
+        if (!file.Create(staging_wx, false)) {
+            if (wxFileExists(staging_wx))
+                continue;
+            return {};
+        }
+        // None of these throws. Flush() reports a failed writeback, and Close() runs even when it fails.
+        const bool written = file.Write(content.data(), content.size()) == content.size();
+        const bool flushed = written && file.Flush();
+        const bool closed  = file.Close();
+        if (written && flushed && closed)
+            return staging;
+        wxRemoveFile(staging_wx);
+        return {};
+    }
+    return {};
+}
+
+bool helio_replace_file(const std::string& from, const std::string& to)
+{
+#ifdef _WIN32
+    return ::MoveFileExW(boost::nowide::widen(from).c_str(), boost::nowide::widen(to).c_str(),
+                         MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+#else
+    // rename(2) replaces the target atomically and leaves it untouched on failure.
+    return boost::nowide::rename(from.c_str(), to.c_str()) == 0;
+#endif
+}
 
 std::map<std::pair<std::string, bool>, std::vector<HelioQuery::PrintPriorityOption>> HelioQuery::global_print_priority_cache;
 
@@ -1107,177 +1158,6 @@ HelioQuery::PollResult HelioQuery::poll_gcode_status(const std::string& helio_ap
     return result;
 }
 
-// V2: single material — createGcodeV2 mutation
-HelioQuery::CreateGCodeResult HelioQuery::create_gcode(const std::string key,
-                                                       const std::string helio_api_url,
-                                                       const std::string helio_api_key,
-                                                       const std::string printer_id,
-                                                       const std::string filament_id, const std::atomic_bool& cancel_requested, const std::function<bool()>& wait_before_poll)
-{
-    HelioQuery::CreateGCodeResult res{};
-    std::string query_body_template = R"( {
-			"query": "mutation CreateGcode($input: CreateGcodeInputV2!) { createGcodeV2(input: $input) { id name sizeKb status progress } }",
-			"variables": {
-			  "input": {
-				"name": "%1%",
-				"printerId": "%2%",
-				"materialId": "%3%",
-				"gcodeKey": "%4%",
-				"isSingleShell": true
-			  }
-			}
-		  } )";
-
-    std::vector<std::string> key_split;
-    boost::split(key_split, key, boost::is_any_of("/"));
-    std::string gcode_name = key_split.back();
-    std::string query_body = (boost::format(query_body_template) % gcode_name % printer_id % filament_id % key).str();
-
-    auto http = Http::post(helio_api_url);
-
-    http.header("Content-Type", "application/json")
-        .header("Authorization", helio_api_key)
-        .header("HelioAdditive-Client-Name", SLIC3R_APP_NAME)
-        .header("HelioAdditive-Client-Version", helio_client_version())
-        .set_post_body(query_body);
-
-    if (GUI::wxGetApp().app_config->get("language") == "zh_CN") {
-        http.header("Accept-Language", "zh-CN");
-    }
-
-    http.on_progress([&cancel_requested](Http::Progress, bool& cancel) { cancel = cancel_requested.load(); })
-        .timeout_connect(20)
-        .timeout_max(100)
-        .on_header_callback([&res](std::string header_line) {
-            std::string lower_line;
-            for (unsigned char c : header_line) {
-                lower_line += static_cast<char>(std::tolower(c));
-            }
-            auto trace_id = extract_trace_id(lower_line);
-            if (!trace_id.empty()) {
-                res.trace_id = trace_id;
-            }
-        })
-        .on_complete([&res, helio_api_url, helio_api_key, &cancel_requested, &wait_before_poll](std::string body, unsigned status) {
-        res.status = status;
-        try {
-            json parsed_obj = json::parse(body);
-            if (parsed_obj.contains("errors")) {
-                std::string message = format_error(body);
-                res.error = message;
-                res.success = false;
-                return;
-            }
-
-            auto gcode = parsed_obj["data"]["createGcodeV2"];
-            if (gcode.is_null()) {
-                res.success = false;
-                res.error = _u8L("Failed to create GCodeV2");
-                return;
-            }
-
-            res.success = true;
-            res.id = gcode["id"];
-            res.name = gcode["name"];
-            res.sizeKb = gcode["sizeKb"];
-            res.status_str = gcode["status"];
-            res.progress = gcode["progress"];
-
-            // Check for errors in initial response
-            if (gcode.contains("errors") && !gcode["errors"].is_null()) {
-                auto errors_data = gcode["errors"];
-                if (errors_data.is_array() && !errors_data.empty()) {
-                    std::string error_message;
-                    for (size_t i = 0; i < errors_data.size(); ++i) {
-                        if (errors_data[i].is_string()) {
-                            std::string current_error = errors_data[i].get<std::string>();
-                            if (errors_data.size() > 1) {
-                                error_message += std::to_string(i + 1) + ". " + current_error;
-                                if (i != errors_data.size() - 1) {
-                                    error_message += "\n";
-                                }
-                            } else {
-                                error_message = current_error;
-                            }
-                        }
-                    }
-                    res.success = false;
-                    res.error = error_message;
-                    return;
-                }
-            }
-
-            int poll_count = 0;
-            while (res.status_str != "READY" && res.status_str != "ERROR" && res.status_str != "RESTRICTED" && poll_count < 60) {
-                if (cancel_requested.load() || wait_before_poll()) {
-                    res.success = false;
-                    return;
-                }
-
-                PollResult poll_res = poll_gcode_status(helio_api_url, helio_api_key, res.id, cancel_requested);
-                if (cancel_requested.load()) {
-                    res.success = false;
-                    return;
-                }
-
-                if (poll_res.success) {
-                    res.status_str = poll_res.status_str;
-                    res.progress = poll_res.progress;
-                    res.sizeKb = poll_res.sizeKb;
-
-                    if (!poll_res.errors.empty()) {
-                        std::string error_message;
-                        for (size_t i = 0; i < poll_res.errors.size(); ++i) {
-                            if (poll_res.errors.size() > 1) {
-                                error_message += std::to_string(i + 1) + ". " + poll_res.errors[i];
-                                if (i != poll_res.errors.size() - 1) error_message += "\n";
-                            } else {
-                                error_message = poll_res.errors[i];
-                            }
-                        }
-                        res.success = false;
-                        res.error = error_message;
-                        return;
-                    }
-
-                    if (res.status_str == "ERROR" || res.status_str == "RESTRICTED") {
-                        res.success = false;
-                        if (res.status_str == "RESTRICTED" && !poll_res.restrictions.empty()) {
-                            std::string restriction_message;
-                            for (size_t i = 0; i < poll_res.restrictions.size(); ++i) {
-                                if (poll_res.restrictions.size() > 1) {
-                                    restriction_message += std::to_string(i + 1) + ". " + poll_res.restrictions[i];
-                                    if (i != poll_res.restrictions.size() - 1) restriction_message += "\n";
-                                } else {
-                                    restriction_message = poll_res.restrictions[i];
-                                }
-                            }
-                            res.error = restriction_message;
-                        } else {
-                            res.error = (boost::format("GCode creation failed with status: %1%") % res.status_str).str();
-                        }
-                        return;
-                    }
-                }
-
-                poll_count++;
-            }
-        }
-        catch (...) {
-            res.success = false;
-            res.error = _u8L("Failed to parse response");
-        }
-        })
-        .on_error([&res](std::string body, std::string error, unsigned status) {
-            res.success = false;
-            res.error  = error;
-            res.status = status;
-        })
-        .perform_sync();
-
-    return res;
-}
-
 // V3: multi-material — createGcodeV3 mutation
 HelioQuery::CreateGCodeResult HelioQuery::create_gcode_v3(const std::string key,
                                                           const std::string helio_api_url,
@@ -2288,7 +2168,7 @@ void HelioBackgroundProcess::helio_threaded_process_start(std::mutex&           
 
         wxPostEvent(GUI::wxGetApp().plater(), GUI::SimpleEvent(GUI::EVT_HELIO_PROCESSING_STARTED));
 
-        Slic3r::PrintBase::SlicingStatus status = Slic3r::PrintBase::SlicingStatus(0.0, "Helio: Process Started");
+        Slic3r::PrintBase::SlicingStatus status = Slic3r::PrintBase::SlicingStatus(0.0, _u8L("Helio: Process Started"));
         status.is_helio = true;
         Slic3r::SlicingStatusEvent*      evt    = new Slic3r::SlicingStatusEvent(GUI::EVT_SLICING_UPDATE, 0, status);
         wxQueueEvent(GUI::wxGetApp().plater(), evt);
@@ -2363,13 +2243,8 @@ void HelioBackgroundProcess::helio_threaded_process_start(std::mutex&           
                 wait_for_cancel(std::chrono::seconds(2));
                 return m_cancel_requested->load();
             };
-            if (use_v3) {
-                create_gcode_res = HelioQuery::create_gcode_v3(create_presigned_url_res.key, helio_api_url, helio_api_key, printer_id,
-                                                               materials, is_multi_color, is_multi_material, *m_cancel_requested, wait_before_poll);
-            } else {
-                create_gcode_res = HelioQuery::create_gcode(create_presigned_url_res.key, helio_api_url, helio_api_key, printer_id,
-                                                            filament_id, *m_cancel_requested, wait_before_poll);
-            }
+            create_gcode_res = HelioQuery::create_gcode_v3(create_presigned_url_res.key, helio_api_url, helio_api_key, printer_id,
+                                                           materials, is_multi_color, is_multi_material, *m_cancel_requested, wait_before_poll);
 
             if (was_canceled())
                 return;
@@ -2563,8 +2438,12 @@ void HelioBackgroundProcess::create_simulation_step(HelioQuery::CreateGCodeResul
                             GUI::wxGetApp().plater()->CallAfter([cancel_requested = m_cancel_requested, sim_result, original_time_seconds, roles_times]() {
                                 if (cancel_requested->load())
                                     return;
-                                GUI::HelioSimulationResultsDialog results_dlg(nullptr, sim_result, original_time_seconds, roles_times);
-                                results_dlg.ShowModal();
+                                GUI::show_helio_results_when_no_modal([cancel_requested, sim_result, original_time_seconds, roles_times]() {
+                                    if (cancel_requested->load())
+                                        return;
+                                    GUI::HelioSimulationResultsDialog results_dlg(nullptr, sim_result, original_time_seconds, roles_times);
+                                    results_dlg.ShowModal();
+                                });
                             });
                             break;
                         }
@@ -2838,7 +2717,7 @@ void HelioBackgroundProcess::save_downloaded_gcodes_and_load_preview(
     std::string tmp_path, std::unique_ptr<GUI::NotificationManager>& notification_manager,
     HelioQuery::RatingData rating_data)
 {
-    auto download = [this](const std::string& url, const std::string& destination, const char* variant) {
+    auto download = [this](const std::string& url, const std::string& destination, const char* variant, std::string& staging) {
         unsigned response_status = 0;
         std::string downloaded_gcode;
         std::string response_error;
@@ -2887,18 +2766,42 @@ void HelioBackgroundProcess::save_downloaded_gcodes_and_load_preview(
         if (!response_error.empty() || was_canceled())
             return response_error.empty() ? std::string("Download canceled") : response_error;
 
-        wxFile file(wxString::FromUTF8(destination), wxFile::write);
-        if (!file.IsOpened() || file.Write(downloaded_gcode.data(), downloaded_gcode.size()) != downloaded_gcode.size())
-            return (boost::format("Could not save %1% GCode to %2%") % variant % destination).str();
-        file.Close();
+        // Write to a staging file only. The caller renames it into place once every file of the pair has
+        // downloaded, so a failed or canceled run never leaves a new printable beside an old preview.
+        staging = helio_write_staging_file(destination, downloaded_gcode);
+        if (staging.empty())
+            return format(_u8L("Could not save the G-code file to %1%"), destination);
         return std::string();
     };
 
+    // Simulation passes no printable URL: its printable is the input G-code itself, which must not be touched.
+    std::string printable_staging;
+    std::string preview_staging;
     std::string response_error;
     if (!printable_download_url.empty())
-        response_error = download(printable_download_url, printable_gcode_path, "printable");
+        response_error = download(printable_download_url, printable_gcode_path, "printable", printable_staging);
     if (response_error.empty())
-        response_error = download(preview_download_url, preview_gcode_path, "thermal preview");
+        response_error = download(preview_download_url, preview_gcode_path, "thermal preview", preview_staging);
+
+    if (response_error.empty() && !was_canceled()) {
+        // Known limit: the two renames are not atomic as a pair, so a failure between them still splits it.
+        // Each rename on its own keeps the previous file when it fails.
+        // A renamed staging file is cleared so the cleanup below never touches its old name again.
+        auto publish = [&response_error](std::string& staging, const std::string& destination) {
+            if (!response_error.empty() || staging.empty())
+                return;
+            if (helio_replace_file(staging, destination))
+                staging.clear();
+            else
+                response_error = format(_u8L("Could not save the G-code file to %1%"), destination);
+        };
+        publish(printable_staging, printable_gcode_path);
+        publish(preview_staging, preview_gcode_path);
+    }
+    // Only the staging files this run created and did not publish.
+    for (const std::string* staging : {&printable_staging, &preview_staging})
+        if (!staging->empty())
+            boost::nowide::remove(staging->c_str());
 
     if (response_error.empty() && !was_canceled()) {
         Slic3r::PrintBase::SlicingStatus status(100, _u8L("Helio: GCode downloaded successfully"));

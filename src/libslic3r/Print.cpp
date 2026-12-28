@@ -5884,6 +5884,9 @@ void Print::reload_gcode_moves(GCodeProcessorResult* result) const
     std::lock_guard<std::mutex> lock(result->result_mutex);
     result->moves      = std::move(reloaded.moves);
     result->lines_ends = std::move(reloaded.lines_ends);
+    // Helio: the preview lists its views from these flags, so they must match the new moves.
+    result->has_thermal_index = reloaded.has_thermal_index;
+    result->has_warpage       = reloaded.has_warpage;
 }
 
 std::tuple<float, float> Print::object_skirt_offset(double margin_height) const

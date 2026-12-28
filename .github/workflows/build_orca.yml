@@ -770,7 +770,13 @@ jobs:
         run: |
           test_repo_dir="${{ runner.temp }}/orca-test-repo"
           rm -rf "$test_repo_dir"
-          git clone --depth 1 https://github.com/OrcaSlicer/orca-test-repo.git "$test_repo_dir"
+          # Helio: pinned (#133). Upstream clones its suite's default branch, which
+          # tracks upstream main; on this release-pinned fork that let the suite
+          # change under an unchanged commit. 279fdb69 is main's tip at this
+          # fork's last green build (2 Dec 2026). Move it deliberately at a sync.
+          git init -q "$test_repo_dir"
+          git -C "$test_repo_dir" fetch -q --depth 1 https://github.com/OrcaSlicer/orca-test-repo.git 279fdb693626cd104ab3875b4710bb916fa29acd
+          git -C "$test_repo_dir" checkout -q FETCH_HEAD
           python3 "$test_repo_dir/run_test.py" "${{ github.workspace }}/build/package/bin/orca-slicer"
 
       - name: Build orca_custom_preset_tests

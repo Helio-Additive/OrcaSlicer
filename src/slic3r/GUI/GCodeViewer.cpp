@@ -183,15 +183,8 @@ static std::string get_view_type_string(libvgcode::EViewType view_type)
         return _u8L("Thermal Index (min)");
     else if (view_type == libvgcode::EViewType::ThermalIndexMax)
         return _u8L("Thermal Index (max)");
-    else if (view_type == libvgcode::EViewType::WarpageDisplacement) return _u8L("Warpage displacement");
-    else if (view_type == libvgcode::EViewType::WarpageDispX) return _u8L("Warpage displacement X");
-    else if (view_type == libvgcode::EViewType::WarpageDispY) return _u8L("Warpage displacement Y");
-    else if (view_type == libvgcode::EViewType::WarpageDispZ) return _u8L("Warpage displacement Z");
     else if (view_type == libvgcode::EViewType::WarpageRisk) return _u8L("Residual Stress Index");
-    else if (view_type == libvgcode::EViewType::WarpageTIGradient) return _u8L("Warpage TI gradient");
-    else if (view_type == libvgcode::EViewType::WarpageThermalStrain) return _u8L("Warpage thermal strain");
     else if (view_type == libvgcode::EViewType::WarpageHullShrinkage) return _u8L("Hull Shrinkage Index");
-    else if (view_type == libvgcode::EViewType::WarpageLayerShrinkage) return _u8L("Warpage layer shrinkage");
     return "";
 }
 
@@ -229,36 +222,12 @@ static bool is_thermal_view(libvgcode::EViewType view_type)
 
 static bool is_warpage_view(libvgcode::EViewType view_type)
 {
-    return view_type >= libvgcode::EViewType::WarpageDisplacement &&
-           view_type <= libvgcode::EViewType::WarpageLayerShrinkage;
+    return view_type == libvgcode::EViewType::WarpageRisk || view_type == libvgcode::EViewType::WarpageHullShrinkage;
 }
 
-static size_t warpage_view_index(libvgcode::EViewType view_type)
+static bool has_warpage_data(const std::array<bool, 2>& availability, libvgcode::EViewType view_type)
 {
-    assert(is_warpage_view(view_type));
-    return static_cast<size_t>(view_type) - static_cast<size_t>(libvgcode::EViewType::WarpageDisplacement);
-}
-
-static std::array<float, 9> warpage_values(const libvgcode::PathVertex& vertex)
-{
-    return { vertex.warpage_displacement, vertex.warpage_disp_x, vertex.warpage_disp_y,
-             vertex.warpage_disp_z, vertex.warpage_risk, vertex.warpage_ti_gradient,
-             vertex.warpage_thermal_strain, vertex.warpage_hull_shrinkage, vertex.warpage_layer_shrinkage };
-}
-
-static void update_warpage_availability(const libvgcode::PathVertex& vertex, std::array<bool, 9>& availability)
-{
-    if (!vertex.is_extrusion())
-        return;
-
-    const auto values = warpage_values(vertex);
-    for (size_t i = 0; i < values.size(); ++i)
-        availability[i] = availability[i] || libvgcode::is_valid_warpage_value(values[i]);
-}
-
-static bool has_warpage_data(const std::array<bool, 9>& availability, libvgcode::EViewType view_type)
-{
-    return is_warpage_view(view_type) && availability[warpage_view_index(view_type)];
+    return is_warpage_view(view_type) && availability[view_type == libvgcode::EViewType::WarpageRisk ? 0 : 1];
 }
 
 // Find an index of a value in a sorted vector, which is in <z-eps, z+eps>.
@@ -589,15 +558,8 @@ void GCodeViewer::SequentialView::Marker::render_position_window(const libvgcode
                 else
                     sprintf(detail_buf, "%s%s", _u8L("TI Max: ").c_str(), "null");
                 break;
-            case libvgcode::EViewType::WarpageDisplacement:
-            case libvgcode::EViewType::WarpageDispX:
-            case libvgcode::EViewType::WarpageDispY:
-            case libvgcode::EViewType::WarpageDispZ:
             case libvgcode::EViewType::WarpageRisk:
-            case libvgcode::EViewType::WarpageTIGradient:
-            case libvgcode::EViewType::WarpageThermalStrain:
-            case libvgcode::EViewType::WarpageHullShrinkage:
-            case libvgcode::EViewType::WarpageLayerShrinkage: {
+            case libvgcode::EViewType::WarpageHullShrinkage: {
                 const float value = libvgcode::get_warpage_value(vertex, view_type);
                 if (is_extrusion && libvgcode::is_valid_warpage_value(value))
                     sprintf(detail_buf, "%s: %.4f", get_view_type_string(view_type).c_str(), value);
@@ -1844,7 +1806,8 @@ void GCodeViewer::load_as_gcode(const GCodeProcessorResult& gcode_result, const 
             m_belt_layer_zs.clear();
     }
 
-    update_simulation_data_availability();
+    m_has_thermal_index_data = gcode_result.has_thermal_index;
+    m_has_warpage_data       = gcode_result.has_warpage;
     update_by_mode(wxGetApp().get_mode());
 
 // #if !VGCODE_ENABLE_COG_AND_TOOL_MARKERS
@@ -2088,23 +2051,6 @@ void GCodeViewer::load_as_gcode(const GCodeProcessorResult& gcode_result, const 
     wxGetApp().plater()->schedule_background_process();
 }
 
-void GCodeViewer::update_simulation_data_availability()
-{
-    m_has_thermal_index_data = false;
-    m_has_warpage_data.fill(false);
-    const size_t vertices_count = m_viewer.get_vertices_count();
-    for (size_t i = 0; i < vertices_count; ++i) {
-        const libvgcode::PathVertex& vertex = m_viewer.get_vertex_at(i);
-        m_has_thermal_index_data |= vertex.thermal_index_mean > -100.0f;
-        if (Slic3r::helio_experimental_features_enabled())
-            update_warpage_availability(vertex, m_has_warpage_data);
-        if (m_has_thermal_index_data &&
-            (!Slic3r::helio_experimental_features_enabled() ||
-             std::all_of(m_has_warpage_data.begin(), m_has_warpage_data.end(), [](bool available) { return available; })))
-            break;
-    }
-}
-
 void GCodeViewer::load_as_preview(libvgcode::GCodeInputData&& data)
 {
     m_loaded_as_preview = true;
@@ -2145,7 +2091,9 @@ void GCodeViewer::load_as_preview(libvgcode::GCodeInputData&& data)
     m_viewer.set_extrusion_role_color(libvgcode::EGCodeExtrusionRole::WipeTower,                { 127, 255, 127 });
     m_viewer.load(std::move(data));
 
-    update_simulation_data_availability();
+    // Helio: this preview has no simulation data.
+    m_has_thermal_index_data = false;
+    m_has_warpage_data.fill(false);
     update_by_mode(wxGetApp().get_mode());
 
     const auto current_view = get_view_type();
@@ -4911,15 +4859,8 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
         { imgui.title(_u8L("Thermal Index (min)")); break; }
     case libvgcode::EViewType::ThermalIndexMax:
         { imgui.title(_u8L("Thermal Index (max)")); break; }
-    case libvgcode::EViewType::WarpageDisplacement: { imgui.title(_u8L("Warpage displacement (mm)")); break; }
-    case libvgcode::EViewType::WarpageDispX: { imgui.title(_u8L("Warpage displacement X (mm)")); break; }
-    case libvgcode::EViewType::WarpageDispY: { imgui.title(_u8L("Warpage displacement Y (mm)")); break; }
-    case libvgcode::EViewType::WarpageDispZ: { imgui.title(_u8L("Warpage displacement Z (mm)")); break; }
     case libvgcode::EViewType::WarpageRisk: { imgui.title(_u8L("Residual Stress Index")); break; }
-    case libvgcode::EViewType::WarpageTIGradient: { imgui.title(_u8L("Warpage TI gradient")); break; }
-    case libvgcode::EViewType::WarpageThermalStrain: { imgui.title(_u8L("Warpage thermal strain")); break; }
     case libvgcode::EViewType::WarpageHullShrinkage: { imgui.title(_u8L("Hull Shrinkage Index")); break; }
-    case libvgcode::EViewType::WarpageLayerShrinkage: { imgui.title(_u8L("Warpage layer shrinkage")); break; }
 
     case libvgcode::EViewType::Tool:
     {
@@ -5249,15 +5190,6 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
 
         break;
     }
-    case libvgcode::EViewType::WarpageDisplacement:
-    case libvgcode::EViewType::WarpageDispX:
-    case libvgcode::EViewType::WarpageDispY:
-    case libvgcode::EViewType::WarpageDispZ:
-    case libvgcode::EViewType::WarpageTIGradient:
-    case libvgcode::EViewType::WarpageThermalStrain:
-    case libvgcode::EViewType::WarpageLayerShrinkage:
-        append_range(m_viewer.get_color_range(curr_view_type), 4);
-        break;
     case libvgcode::EViewType::WarpageRisk:
     case libvgcode::EViewType::WarpageHullShrinkage: {
         // These metrics use a fixed 0..1 range. Show every palette stop even
