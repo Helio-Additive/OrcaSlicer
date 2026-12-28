@@ -10414,6 +10414,7 @@ msgstr ""
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
+# AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "Prieš pradedant Helio modeliavimą ar optimizavimą, supjaustykite dabartinę plokštelę."
 
@@ -11943,6 +11944,7 @@ msgstr ""
 msgid "Enter your Helio personal access token"
 msgstr ""
 
+# AI Translated
 msgid "Experimental: Enable Residual stress analysis"
 msgstr "Eksperimentinė: įjungti likutinių įtempimų analizę"
 
@@ -15293,78 +15295,103 @@ msgstr "Nepavyko išsiųsti. Spustelėkite „Kartoti“, kad bandytumėte dar k
 msgid "reconnect"
 msgstr "prisijungti iš naujo"
 
+# AI Translated
 msgid "Legal & Activation Terms"
 msgstr "Teisinės ir aktyvinimo sąlygos"
 
+# AI Translated
 msgid "Got it"
 msgstr "Supratau"
 
+# AI Translated
 msgid "Failed to get Helio PAT, Click Refresh to obtain it again."
 msgstr "Nepavyko gauti Helio PAT. Spustelėkite Atnaujinti, kad gautumėte jį iš naujo."
 
+# AI Translated
 msgid "Failed to obtain PAT. The quantity limit has been reached, so it cannot be obtained. Click the refresh button to re-obtain PAT."
 msgstr "Nepavyko gauti PAT. Pasiektas kiekio limitas, todėl gauti nepavyko. Spustelėkite atnaujinimo mygtuką, kad gautumėte PAT iš naujo."
 
+# AI Translated
 msgid "You are activating Helio Additive's advanced simulation services."
 msgstr "Aktyvinate pažangias Helio Additive modeliavimo paslaugas."
 
+# AI Translated
 msgid "Software Service Terms && Conditions"
 msgstr "Programinės įrangos paslaugų sąlygos && nuostatos"
 
+# AI Translated
 msgid "^"
 msgstr "^"
 
+# AI Translated
 msgid "Helio Additive"
 msgstr "Helio Additive"
 
+# AI Translated
 msgid "Helio Additive Privacy Agreement"
 msgstr "Helio Additive privatumo sutartis"
 
+# AI Translated
 msgid "Helio Additive User Agreement"
 msgstr "Helio Additive naudotojo sutartis"
 
+# AI Translated
 msgid "Unless otherwise specified, Bambu Lab only provides support for the software features officially provided. The slicing evaluation and slicing optimization features based on "
 msgstr "Jei nenurodyta kitaip, Bambu Lab teikia palaikymą tik oficialiai pateiktoms programinės įrangos funkcijoms. Pjaustymo vertinimo ir pjaustymo optimizavimo funkcijos, pagrįstos Helio "
 
+# AI Translated
 msgid "'s cloud service in this software will be developed, operated, provided, and maintained by "
 msgstr "debesų paslauga šioje programinėje įrangoje bus kuriama, valdoma, teikiama ir prižiūrima "
 
+# AI Translated
 msgid ". Helio Additive is responsible for the effectiveness and availability of this service. The optimization feature of this service may modify the default print commands, posing a risk of printer damage. These features will collect necessary user information and data to achieve relevant service functions. Subscriptions and payments may be involved. Please visit "
 msgstr ". Helio Additive atsako už šios paslaugos veiksmingumą ir prieinamumą. Šios paslaugos optimizavimo funkcija gali pakeisti numatytąsias spausdinimo komandas, todėl kyla spausdintuvo pažeidimo rizika. Šios funkcijos rinks būtinus naudotojo duomenis, kad būtų užtikrintos atitinkamos paslaugų funkcijos. Gali būti taikomos prenumeratos ir mokėjimai. Apsilankykite "
 
+# AI Translated
 msgid " and refer to the "
 msgstr " ir susipažinkite su "
 
+# AI Translated
 msgid " and "
 msgstr " ir "
 
+# AI Translated
 msgid " for detailed information."
 msgstr " išsamesnei informacijai."
 
+# AI Translated
 msgid "Meanwhile, you understand that this product is provided to you \"as is\" based on "
 msgstr "Tuo pat metu suprantate, kad šis produktas jums teikiamas „kaip yra“ remiantis Helio "
 
+# AI Translated
 msgid "'s services, and Bambu Lab makes no express or implied warranties of any kind, nor can it control the service effects. To the fullest extent permitted by applicable law, Bambu Lab or its licensors/affiliates do not provide any express or implied representations or warranties, including but not limited to warranties regarding merchantability, satisfactory quality, fitness for a particular purpose, accuracy, confidentiality, and non-infringement of third-party rights. Due to the nature of network services, Bambu Lab cannot guarantee that the service will be available at all times, and Bambu Lab reserves the right to terminate the service based on relevant circumstances. You agree not to use this product and its related updates to engage in the following activities:"
 msgstr "paslaugomis, o Bambu Lab neteikia jokių aiškių ar numanomų garantijų ir negali kontroliuoti paslaugos poveikio. Kiek leidžia taikoma teisė, Bambu Lab ar jos licencijų išdavėjai ir susijusios bendrovės neteikia jokių aiškių ar numanomų pareiškimų ar garantijų, įskaitant, be kita ko, garantijas dėl tinkamumo prekiauti, patenkinamos kokybės, tinkamumo konkrečiam tikslui, tikslumo, konfidencialumo ir trečiųjų šalių teisių nepažeidimo. Dėl tinklo paslaugų pobūdžio Bambu Lab negali garantuoti, kad paslauga visada bus prieinama, ir pasilieka teisę nutraukti paslaugą atsižvelgdama į aplinkybes. Sutinkate nenaudoti šio produkto ir su juo susijusių atnaujinimų šiai veiklai:"
 
+# AI Translated
 msgid "1. Copy or use any part of this product outside the authorized scope of Helio Additive and Bambu Lab;"
 msgstr "1. Kopijuoti ar naudoti bet kurią šio produkto dalį už Helio Additive ir Bambu Lab įgaliotos apimties ribų;"
 
+# AI Translated
 msgid "2. Attempt to disrupt, bypass, alter, invalidate, or evade any Digital Rights Management system related to and/or an integral part of this product;"
 msgstr "2. Bandyti sutrikdyti, apeiti, pakeisti, panaikinti ar išvengti bet kurios su šiuo produktu susijusios ir/arba jo neatskiriama dalimi esančios skaitmeninių teisių valdymo sistemos;"
 
+# AI Translated
 msgid "3. Using this software and services for any improper or illegal activities."
 msgstr "3. Naudoti šią programinę įrangą ir paslaugas bet kokiai netinkamai ar neteisėtai veiklai."
 
+# AI Translated
 msgid "When you confirm to enable this feature, it means that you have confirmed and agreed to the above statements."
 msgstr "Patvirtindami šios funkcijos įjungimą, patvirtinate, kad sutinkate su aukščiau nurodytais teiginiais."
 
+# AI Translated
 msgid "Special Note && Privacy Policy"
 msgstr "Ypatingas pastaba && privatumo politika"
 
+# AI Translated
 msgid "This service is provided and hosted by a third party, Helio Additive. All data collection and processing activities are solely managed by Helio Additive, and Orca Slicer assumes no responsibility in this regard. By clicking \"Agree and Proceed\", you agree to Helio Additive's privacy policy."
 msgstr "Šią paslaugą teikia ir talpina trečioji šalis – Helio Additive. Visą duomenų rinkimo ir tvarkymo veiklą vykdo išimtinai Helio Additive, o Orca Slicer šiuo atžvilgiu neprisiima jokios atsakomybės. Spustelėdami „Sutinku ir tęsti“, sutinkate su Helio Additive privatumo politika."
 
+# AI Translated
 msgid ""
 "I have read and agree to the terms\n"
 "and policies."
@@ -15372,24 +15399,31 @@ msgstr ""
 "Perskaičiau sąlygas\n"
 "ir politiką ir jomis sutinku."
 
+# AI Translated
 msgid "Agree and Proceed"
 msgstr "Sutinku ir tęsti"
 
+# AI Translated
 msgid "Activation Successful!"
 msgstr "Aktyvinimas sėkmingas!"
 
+# AI Translated
 msgid "Helio Additive is now active. You have unlocked free optimizations!"
 msgstr "Helio Additive dabar aktyvus. Atrakinote nemokamus optimizavimus!"
 
+# AI Translated
 msgid "Applies only when first activated"
 msgstr "Taikoma tik pirmo aktyvinimo metu"
 
+# AI Translated
 msgid "Run Your First Optimization"
 msgstr "Paleiskite pirmąjį optimizavimą"
 
+# AI Translated
 msgid "You're nearly there! Now that Helio is activated, your first optimization run for faster, more reliable printing takes only minutes! (Now referred to as 'Enhance' or 'Enhancement')"
 msgstr "Beveik baigta! Dabar, kai Helio aktyvuotas, pirmasis optimizavimas, dėl kurio spausdinimas tampa greitesnis ir patikimesnis, užtrunka vos kelias minutes! (Dabar vadinama „Tobulinti“ arba „Tobulinimas“)"
 
+# AI Translated
 msgid ""
 "Add an object to the build plate, select a material and printer that Helio supports, then slice.\n"
 "\n"
@@ -15397,12 +15431,15 @@ msgstr ""
 "Įdėkite objektą į spausdinimo platformą, pasirinkite Helio palaikomą medžiagą ir spausdintuvą, tada supjaustykite.\n"
 "\n"
 
+# AI Translated
 msgid "Supported printers and materials"
 msgstr "Palaikomi spausdintuvai ir medžiagos"
 
+# AI Translated
 msgid "Copy PAT"
 msgstr "Kopijuoti PAT"
 
+# AI Translated
 msgid ""
 "Personal Access Token (PAT)\n"
 "\n"
@@ -15422,171 +15459,226 @@ msgstr ""
 "• tiesiogiai naudotumėte Helio API\n"
 "• pateiktumėte palaikymo tarnybai trikčių šalinimui"
 
+# AI Translated
 msgid "Copy successful!"
 msgstr "Kopijavimas sėkmingas!"
 
+# AI Translated
 msgid "History"
 msgstr "Istorija"
 
+# AI Translated
 msgid "View and download recent optimizations and simulations"
 msgstr "Peržiūrėkite ir atsisiųskite neseniai atliktus optimizavimus ir modeliavimus"
 
+# AI Translated
 msgid "Terms of Use"
 msgstr "Naudojimo sąlygos"
 
+# AI Translated
 msgid "When enabled, Helio performs residual stress analysis during simulations."
 msgstr "Įjungus, Helio modeliavimo metu atlieka likutinių įtempimų analizę."
 
+# AI Translated
 msgid "Activation Successful"
 msgstr "Aktyvinimas sėkmingas"
 
+# AI Translated
 msgid "Assess"
 msgstr "Įvertinti"
 
+# AI Translated
 msgid "Formerly referred to as 'Simulate' or 'Simulation'"
 msgstr "Anksčiau vadinta „Modeliuoti“ arba „Modeliavimas“"
 
+# AI Translated
 msgid "See where it will fail"
 msgstr "Sužinokite, kur nepavyks"
 
+# AI Translated
 msgid "Enhance"
 msgstr "Tobulinti"
 
+# AI Translated
 msgid "Formerly referred to as 'Optimize' or 'Optimization'"
 msgstr "Anksčiau vadinta „Optimizuoti“ arba „Optimizavimas“"
 
+# AI Translated
 msgid "Auto-fix with new speeds"
 msgstr "Automatinis taisymas naujais greičiais"
 
+# AI Translated
 msgid "Environment Temperature"
 msgstr "Aplinkos temperatūra"
 
+# AI Translated
 msgid "Chamber Temperature"
 msgstr "Kameros temperatūra"
 
+# AI Translated
 msgid "Refers to the environment temperature of the print (i.e. A-series - room temperature). Changing chamber temperature when running an assessment/simulation allows you to play around with different temperature scenarios."
 msgstr "Nurodo spausdinimo aplinkos temperatūrą (pvz., A serijos – kambario temperatūra). Keičiant kameros temperatūrą vykdant įvertinimą ar modeliavimą, galima išbandyti skirtingus temperatūros scenarijus."
 
+# AI Translated
 msgid "Optional. More accurate temperatures ensures better results."
 msgstr "Neprivaloma. Tikslesnės temperatūros užtikrina geresnius rezultatus."
 
+# AI Translated
 msgid "Helio's advanced feature for power users: available post purchase on its official website."
 msgstr "Pažangi Helio funkcija patyrusiems naudotojams: įsigyjama po pirkimo oficialioje svetainėje."
 
+# AI Translated
 msgid "Account Status"
 msgstr "Paskyros būsena"
 
+# AI Translated
 msgid "Subscription:"
 msgstr "Prenumerata:"
 
+# AI Translated
 msgid "Loading subscription status..."
 msgstr "Įkeliama prenumeratos būsena..."
 
+# AI Translated
 msgid "Monthly quota:"
 msgstr "Mėnesinė kvota:"
 
+# AI Translated
 msgid "Add-ons:"
 msgstr "Priedai:"
 
+# AI Translated
 msgid "Plans / Upgrades"
 msgstr "Planai / atnaujinimai"
 
+# AI Translated
 msgid "Manage Account"
 msgstr "Tvarkyti paskyrą"
 
+# AI Translated
 msgid "Environment Settings"
 msgstr "Aplinkos nustatymai"
 
+# AI Translated
 msgid "Uses the chamber temperature from Filament settings when available; otherwise estimates it from the build plate temperature."
 msgstr "Naudoja kameros temperatūrą iš filamento nustatymų, jei jie pateikti; kitu atveju ją apskaičiuoja pagal spausdinimo platformos temperatūrą."
 
+# AI Translated
 msgid "Optimization Settings"
 msgstr "Optimizavimo nustatymai"
 
+# AI Translated
 msgid "Now referred to as 'Enhance' or 'Enhancement'"
 msgstr "Dabar vadinama „Tobulinti“ arba „Tobulinimas“"
 
+# AI Translated
 msgid "Helio default (recommended)"
 msgstr "Helio numatytieji (rekomenduojama)"
 
+# AI Translated
 msgid "Slicer default"
 msgstr "Pjaustyklės numatytieji"
 
+# AI Translated
 msgid "Limits"
 msgstr "Ribos"
 
+# AI Translated
 msgid "Set your own speed and flow rate limits - or rely on Helio's custom limit settings. With unsupported materials you need to supply your own data or rely on the slicer's built in data."
 msgstr "Nustatykite savo greičio ir srauto ribas arba pasikliaukite Helio pasirinktiniais ribų nustatymais. Su nepalaikomomis medžiagomis turite pateikti savo duomenis arba pasikliauti pjaustyklės integruotais duomenimis."
 
+# AI Translated
 msgid "Min Velocity"
 msgstr "Mažiausias greitis"
 
+# AI Translated
 msgid "Max Velocity"
 msgstr "Didžiausias greitis"
 
+# AI Translated
 msgid "Min Volumetric Speed"
 msgstr "Mažiausias tūrinis srautas"
 
 msgid "Max Volumetric Speed"
 msgstr "Didžiausias tūrinis greitis"
 
+# AI Translated
 msgid "Last Trace ID: "
 msgstr "Paskutinis pėdsako ID: "
 
+# AI Translated
 msgid "Click for more details"
 msgstr "Spustelėkite daugiau informacijos"
 
+# AI Translated
 msgid "Enhancement will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Optimize' or 'Optimization')"
 msgstr "Tobulinimas užtruks vos kelias minutes, priklausomai nuo objekto dydžio. (Fone atliekama daug skaičiavimų) (Anksčiau vadinta „Optimizuoti“ arba „Optimizavimas“)"
 
+# AI Translated
 msgid "Assessment will only take a few minutes to complete, depending on the size of your object. (A lot of compute is happening in the background) (Formerly referred to as 'Simulate' or 'Simulation')"
 msgstr "Įvertinimas užtruks vos kelias minutes, priklausomai nuo objekto dydžio. (Fone atliekama daug skaičiavimų) (Anksčiau vadinta „Modeliuoti“ arba „Modeliavimas“)"
 
+# AI Translated
 msgid "Start Free Trial"
 msgstr "Pradėti nemokamą bandomąją versiją"
 
+# AI Translated
 msgid "Activate your free trial to unlock premium enhancements"
 msgstr "Aktyvinkite nemokamą bandomąją versiją ir atrakinkite premium tobulinimus"
 
+# AI Translated
 msgid "Go to our storefront to purchase more enhancements"
 msgstr "Daugiau tobulinimų įsigykite mūsų parduotuvėje"
 
+# AI Translated
 msgid "Free Trial"
 msgstr "Nemokama bandomoji versija"
 
+# AI Translated
 msgid "Free Trial Expired"
 msgstr "Nemokamos bandomosios versijos galiojimas baigėsi"
 
+# AI Translated
 msgid "Your free trial has ended. Explore our plans to continue using premium features."
 msgstr "Jūsų nemokama bandomoji versija baigėsi. Peržiūrėkite mūsų planus, kad galėtumėte toliau naudotis premium funkcijomis."
 
+# AI Translated
 msgid "Start your free trial to unlock premium enhancements and faster, warp-free prints!"
 msgstr "Pradėkite nemokamą bandomąją versiją ir atrakinkite premium tobulinimus bei greitesnius spausdinimus be deformacijų!"
 
+# AI Translated
 msgid "Unlimited*"
 msgstr "Neribotai*"
 
+# AI Translated
 msgid "*Fair usage terms apply - click to learn more"
 msgstr "*Taikomos sąžiningo naudojimo sąlygos – spustelėkite, kad sužinotumėte daugiau"
 
+# AI Translated
 msgid "Restrict Helio's fixes to only certain layers, or keep them for all layers - the choice is yours! (Layer 1 attached to the bed is typically skipped.)"
 msgstr "Apribokite Helio taisymus tik tam tikriems sluoksniams arba palikite juos visiems sluoksniams – pasirinkimas yra jūsų! (Pirmasis prie platformos prilipęs sluoksnis paprastai praleidžiamas.)"
 
+# AI Translated
 msgid "Print Priority"
 msgstr "Spausdinimo prioritetas"
 
+# AI Translated
 msgid "Loading print priority options..."
 msgstr "Įkeliamos spausdinimo prioriteto parinktys..."
 
+# AI Translated
 msgid "Fetching material-specific options from Helio API..."
 msgstr "Gaunamos medžiagai būdingos parinktys iš Helio API..."
 
+# AI Translated
 msgid "Preserve Surface Finish"
 msgstr "Išsaugoti paviršiaus apdailą"
 
+# AI Translated
 msgid "Speed & Strength"
 msgstr "Greitis ir stiprumas"
 
+# AI Translated
 msgid ""
 "Speed & Strength: Optimizes outer walls for improved performance.\n"
 "Preserve Surface Finish: Maintains original wall speeds to preserve visual finish.\n"
@@ -15598,24 +15690,31 @@ msgstr ""
 "\n"
 "Pastaba: naudojamos atsarginės parinktys, nes medžiagai būdingų nustatymų nepavyko gauti iš API."
 
+# AI Translated
 msgid "No print priority options available for this material"
 msgstr "Šiai medžiagai spausdinimo prioriteto parinkčių nėra"
 
+# AI Translated
 msgid "This material does not support print priority optimization."
 msgstr "Ši medžiaga nepalaiko spausdinimo prioriteto optimizavimo."
 
+# AI Translated
 msgid "Optimizes outer walls for improved performance."
 msgstr "Optimizuoja išorines sieneles geresniam našumui."
 
+# AI Translated
 msgid "Maintains original wall speeds to preserve visual finish."
 msgstr "Išlaiko originalius sienelių greičius vizualiai apdailai išsaugoti."
 
+# AI Translated
 msgid "Enhance Surface Gloss"
 msgstr "Tobulinti paviršiaus blizgesį"
 
+# AI Translated
 msgid "Optimizes for enhanced surface gloss."
 msgstr "Optimizuoja geresniam paviršiaus blizgesiui."
 
+# AI Translated
 msgid ""
 "Failed to load print priority options from Helio API.\n"
 "Using standard optimization method instead (same as before print priority feature)."
@@ -15623,256 +15722,339 @@ msgstr ""
 "Nepavyko įkelti spausdinimo prioriteto parinkčių iš Helio API.\n"
 "Vietoj to naudojamas standartinis optimizavimo metodas (kaip ir prieš spausdinimo prioriteto funkciją)."
 
+# AI Translated
 msgid "Failed to obtain Helio PAT. The number of issued PATs has reached the upper limit. Please pay attention to the information on the Helio official website. Click Refresh to get it again once it is available."
 msgstr "Nepavyko gauti Helio PAT. Išduotų PAT skaičius pasiekė viršutinę ribą. Sekite informaciją Helio oficialioje svetainėje. Kai tik ji bus prieinama, spustelėkite Atnaujinti, kad gautumėte iš naujo."
 
+# AI Translated
 msgid "HELIO ADDITIVE"
 msgstr "HELIO ADDITIVE"
 
+# AI Translated
 msgid "Print Time Improvement"
 msgstr "Spausdinimo laiko pagerėjimas"
 
+# AI Translated
 msgid "Average Improvement"
 msgstr "Vidutinis pagerėjimas"
 
+# AI Translated
 msgid "Consistency Improvement"
 msgstr "Nuoseklumo pagerėjimas"
 
+# AI Translated
 msgid "Estimate of improvement in print time before and after enhancement"
 msgstr "Spausdinimo laiko pagerėjimo prieš tobulinimą ir po jo įvertinimas"
 
+# AI Translated
 msgid "Level of Strength & Warping improvement for this part after enhancement - average for the part"
 msgstr "Stiprumo ir deformacijų pagerėjimo lygis šiai detalei po tobulinimo – vidurkis detalei"
 
+# AI Translated
 msgid "Level of Strength & Warping improvement for this part after enhancement - change in overall consistency"
 msgstr "Stiprumo ir deformacijų pagerėjimo lygis šiai detalei po tobulinimo – bendro nuoseklumo pokytis"
 
+# AI Translated
 msgid "Your gcode has been improved for the best possible print. To further improve your print please check out our wiki for tips & tricks on what to do next."
 msgstr "Jūsų G-kodas patobulintas, kad spausdinimas būtų kuo geresnis. Norėdami dar pagerinti spausdinimą, žiūrėkite mūsų vikį su patarimais ir gudrybėmis, ką daryti toliau."
 
+# AI Translated
 msgid "Rate the enhancement based on your expectations. 5 stars means awesome! 1 star means it didn't add much value for you."
 msgstr "Įvertinkite tobulinimą pagal savo lūkesčius. 5 žvaigždutės reiškia puikiai! 1 žvaigždutė reiškia, kad jums jis beveik nepridėjo vertės."
 
+# AI Translated
 msgid "Save the enhanced gcode locally"
 msgstr "Išsaugoti patobulintą G-kodą vietoje"
 
+# AI Translated
 msgid "Print Plate"
 msgstr "Spausdinimo platforma"
 
+# AI Translated
 msgid "Print the enhanced part immediately"
 msgstr "Iš karto spausdinti patobulintą detalę"
 
+# AI Translated
 msgid "View Details"
 msgstr "Peržiūrėti išsamiau"
 
+# AI Translated
 msgid "Verify Print Success Results"
 msgstr "Patikrinti spausdinimo sėkmės rezultatus"
 
+# AI Translated
 msgid "Simulates the thermal process to confirm your part will print without failure."
 msgstr "Imituoja šiluminį procesą, kad patvirtintų, jog detalė bus atspausdinta be gedimų."
 
+# AI Translated
 msgid "Now referred to as 'Assess' or 'Assessment'"
 msgstr "Dabar vadinama „Įvertinti“ arba „Įvertinimas“"
 
+# AI Translated
 msgid "Time saved: "
 msgstr "Sutaupytas laikas: "
 
+# AI Translated
 msgid "From "
 msgstr "Nuo "
 
+# AI Translated
 msgid "Expected Outcome:"
 msgstr "Numatomas rezultatas:"
 
+# AI Translated
 msgid "Analysis:"
 msgstr "Analizė:"
 
+# AI Translated
 msgid "Additional observations:"
 msgstr "Papildomos pastabos:"
 
+# AI Translated
 msgid "Fix suggestions"
 msgstr "Taisymo pasiūlymai"
 
+# AI Translated
 msgid "With Enhance Speed & Quality:"
 msgstr "Su tobulinimu greitis ir kokybė:"
 
+# AI Translated
 msgid "This is the time that can be saved if you run the Helio Additive Enhance feature. Click the Enhance Speed and Quality button to proceed."
 msgstr "Tiek laiko galima sutaupyti paleidus Helio Additive tobulinimo funkciją. Norėdami tęsti, spustelėkite mygtuką Tobulinti greitį ir kokybę."
 
+# AI Translated
 msgid "Enhance Speed & Quality"
 msgstr "Tobulinti greitį ir kokybę"
 
+# AI Translated
 msgid "Applies Helio's optimized speed/flow/fan strategy."
 msgstr "Taikoma optimizuota Helio greičio, srauto ir ventiliatoriaus strategija."
 
+# AI Translated
 msgid "✅ Will Print"
 msgstr "✅ Bus spausdinama"
 
+# AI Translated
 msgid "⚠️ May Print with Issues"
 msgstr "⚠️ Gali būti spausdinama su problemomis"
 
+# AI Translated
 msgid "❌ Likely to Fail"
 msgstr "❌ Greičiausiai nepavyks"
 
+# AI Translated
 msgid "Thermal conditions are balanced. The part is printing within safe temperature limits."
 msgstr "Šiluminės sąlygos subalansuotos. Detalė spausdinama saugiose temperatūros ribose."
 
+# AI Translated
 msgid "Material is cooling too rapidly before the next layer is applied. This can cause weak layer bonding, warping, or cracking."
 msgstr "Medžiaga prieš uždedant kitą sluoksnį atvėsta per greitai. Tai gali sukelti silpną sluoksnių sukibimą, deformacijas ar įtrūkimus."
 
+# AI Translated
 msgid "Heat is building up in small layers faster than it can dissipate. This may cause sagging or loss of detail in fine features."
 msgstr "Šiluma mažuose sluoksniuose kaupiasi greičiau, nei spėja išsisklaidyti. Tai gali sukelti nuleidimąsi arba smulkių detalių praradimą."
 
+# AI Translated
 msgid "Ready to print — see suggestions"
 msgstr "Paruošta spausdinti, žr. pasiūlymus"
 
+# AI Translated
 msgid "Ready to print"
 msgstr "Paruošta spausdinti"
 
+# AI Translated
 msgid "Too cold overall — see suggestions"
 msgstr "Apskritai per šalta, žr. pasiūlymus"
 
+# AI Translated
 msgid "Too hot overall — see suggestions"
 msgstr "Apskritai per karšta, žr. pasiūlymus"
 
+# AI Translated
 msgid "Your part is ready to print! Thermal conditions are within safe limits."
 msgstr "Jūsų detalė paruošta spausdinti! Šiluminės sąlygos yra saugiose ribose."
 
+# AI Translated
 msgid "Too cold (overall)"
 msgstr "Per šalta (apskritai)"
 
+# AI Translated
 msgid "The part cools too fast between layers on average. Some layers may behave differently—see observations."
 msgstr "Vidutiniškai detalė tarp sluoksnių atvėsta per greitai. Kai kurie sluoksniai gali elgtis kitaip, žr. pastabas."
 
+# AI Translated
 msgid "Too hot (overall)"
 msgstr "Per karšta (apskritai)"
 
+# AI Translated
 msgid "The part stays too warm between layers on average. Some layers may behave differently—see observations."
 msgstr "Vidutiniškai detalė tarp sluoksnių išlieka per šilta. Kai kurie sluoksniai gali elgtis kitaip, žr. pastabas."
 
+# AI Translated
 msgid "Suggestions"
 msgstr "Pasiūlymai"
 
+# AI Translated
 msgid "Quick fixes (beginner):"
 msgstr "Greiti pataisymai (pradedantiesiems):"
 
+# AI Translated
 msgid "Expert"
 msgstr "Ekspertas"
 
+# AI Translated
 msgid "Helio Flowchart"
 msgstr "Helio schema"
 
+# AI Translated
 msgid "Fixing cold prints"
 msgstr "Šaltų spausdinimų taisymas"
 
+# AI Translated
 msgid "Welcome to Helio Additive"
 msgstr "Sveiki atvykę į Helio Additive"
 
+# AI Translated
 msgid "Know Your Print Will Work — Before You Hit Print"
 msgstr "Žinokite, kad spausdinimas pavyks, dar prieš paspausdami spausdinimą"
 
+# AI Translated
 msgid "Physics-based analysis and optimization that makes prints faster, stronger, and far more reliable."
 msgstr "Fizika grįsta analizė ir optimizavimas, dėl kurių spausdinimai tampa greitesni, stipresni ir daug patikimesni."
 
+# AI Translated
 msgid "Unlock a world of faster, more reliable printing with Helio's state of the art physics based 3d printing simulation technology."
 msgstr "Atraskite greitesnio ir patikimesnio spausdinimo pasaulį pasitelkdami Helio pažangiausią fizika grįstą 3D spausdinimo modeliavimo technologiją."
 
+# AI Translated
 msgid "Fewer Failed Prints"
 msgstr "Mažiau nepavykusių spausdinimų"
 
+# AI Translated
 msgid "Catch issues before printing and improve first-try success."
 msgstr "Aptikite problemas prieš spausdinant ir pagerinkite sėkmę iš pirmo bandymo."
 
+# AI Translated
 msgid "Faster Prints, Better Quality"
 msgstr "Greitesni spausdinimai, geresnė kokybė"
 
+# AI Translated
 msgid "Automatically tune speed and extrusion without manual tweaking."
 msgstr "Automatiškai sureguliuoja greitį ir ekstruziją be rankinio koregavimo."
 
+# AI Translated
 msgid "Enable Helio Additive"
 msgstr "Įjungti Helio Additive"
 
+# AI Translated
 msgid "Uninstall"
 msgstr "Pašalinti"
 
+# AI Translated
 msgid "After slicing, click the Helio button to analyze your print."
 msgstr "Po pjaustymo spustelėkite Helio mygtuką, kad išanalizuotumėte spausdinimą."
 
+# AI Translated
 msgid "Helio Additive does not change your printer's firmware."
 msgstr "Helio Additive nekeičia jūsų spausdintuvo programinės įrangos (firmware)."
 
+# AI Translated
 msgid "Designed to help prints succeed — even if you're new to 3D printing."
 msgstr "Sukurta padėti spausdinimams pavykti, net jei esate naujokas 3D spausdinime."
 
+# AI Translated
 msgid "Are you sure you want to uninstall Helio Additive? This will disable all Helio features."
 msgstr "Ar tikrai norite pašalinti Helio Additive? Tai išjungs visas Helio funkcijas."
 
+# AI Translated
 msgid "Uninstall Helio Additive"
 msgstr "Pašalinti Helio Additive"
 
+# AI Translated
 msgid "Recent Helio Runs"
 msgstr "Naujausi Helio paleidimai"
 
+# AI Translated
 msgid "Showing recent completed optimizations and simulations"
 msgstr "Rodomi neseniai baigti optimizavimai ir modeliavimai"
 
+# AI Translated
 msgid "Loading recent runs..."
 msgstr "Įkeliami naujausi paleidimai..."
 
+# AI Translated
 msgid "No Recent Runs Found"
 msgstr "Naujausių paleidimų nerasta"
 
+# AI Translated
 msgid "No completed simulations or optimizations found"
 msgstr "Baigtų modeliavimų ar optimizavimų nerasta"
 
+# AI Translated
 msgid "Failed to Load History"
 msgstr "Nepavyko įkelti istorijos"
 
+# AI Translated
 #, c-format, boost-format
 msgid "OPTIMIZATIONS (%d)"
 msgstr "OPTIMIZAVIMAI (%d)"
 
+# AI Translated
 #, c-format, boost-format
 msgid "SIMULATIONS (%d)"
 msgstr "MODELIAVIMAI (%d)"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d layers"
 msgstr "%d sluoksnių"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Quality: %s | Consistency: %s"
 msgstr "Kokybė: %s | Nuoseklumas: %s"
 
+# AI Translated
 msgid "Download Print G-code"
 msgstr "Atsisiųsti spausdinimo G-kodą"
 
+# AI Translated
 msgid "Download the optimized G-code for printing."
 msgstr "Atsisiųskite optimizuotą G-kodą spausdinimui."
 
+# AI Translated
 msgid "Download Preview G-code"
 msgstr "Atsisiųsti peržiūros G-kodą"
 
+# AI Translated
 msgid "Download G-code with analysis data for preview only. Do not use it for printing."
 msgstr "Atsisiųskite G-kodą su analizės duomenimis tik peržiūrai. Nenaudokite jo spausdinimui."
 
+# AI Translated
 msgid "Download the original G-code for printing. Simulation does not modify the print file."
 msgstr "Atsisiųskite originalų G-kodą spausdinimui. Modeliavimas nekeičia spausdinimo failo."
 
+# AI Translated
 msgid "View Results"
 msgstr "Peržiūrėti rezultatus"
 
+# AI Translated
 msgid "GCode URL is not available"
 msgstr "GCode URL nepasiekiamas"
 
+# AI Translated
 msgid "Download Error"
 msgstr "Atsisiuntimo klaida"
 
+# AI Translated
 msgid "Save Preview G-code"
 msgstr "Išsaugoti peržiūros G-kodą"
 
+# AI Translated
 msgid "Save Print G-code"
 msgstr "Išsaugoti spausdinimo G-kodą"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "GCode file downloaded successfully!\n"
@@ -15883,9 +16065,11 @@ msgstr ""
 "\n"
 "Išsaugota: %s"
 
+# AI Translated
 msgid "Download Complete"
 msgstr "Atsisiuntimas baigtas"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Failed to save the GCode file.\n"
@@ -15900,10 +16084,12 @@ msgstr ""
 "\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Error saving file: %s"
 msgstr "Klaida išsaugant failą: %s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Failed to download GCode file.\n"
@@ -15914,55 +16100,71 @@ msgstr ""
 "\n"
 "Klaida: %s"
 
+# AI Translated
 msgid "Optimization Details"
 msgstr "Optimizavimo informacija"
 
+# AI Translated
 msgid "Simulation Details"
 msgstr "Modeliavimo informacija"
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d seconds ago"
 msgstr "prieš %d s."
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d minutes ago"
 msgstr "prieš %d min."
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d hours ago"
 msgstr "prieš %d val."
 
+# AI Translated
 #, c-format, boost-format
 msgid "%d days ago"
 msgstr "prieš %d d."
 
+# AI Translated
 msgid "Print Outcome: WILL_PRINT"
 msgstr "Spausdinimo rezultatas: WILL_PRINT"
 
+# AI Translated
 msgid "Print Outcome: MAY_PRINT"
 msgstr "Spausdinimo rezultatas: MAY_PRINT"
 
+# AI Translated
 msgid "Print Outcome: LIKELY_FAIL"
 msgstr "Spausdinimo rezultatas: LIKELY_FAIL"
 
+# AI Translated
 msgid "Print Outcome: "
 msgstr "Spausdinimo rezultatas: "
 
+# AI Translated
 msgid "Helio returned an invalid upload signing response."
 msgstr "Helio grąžino neteisingą failo įkėlimo parašo atsakymą."
 
+# AI Translated
 msgid "Helio could not sign the file upload."
 msgstr "Helio nepavyko pasirašyti failo įkėlimo."
 
+# AI Translated
 msgid "Failed to create GCodeV3"
 msgstr "Nepavyko sukurti GCodeV3"
 
+# AI Translated
 msgid "Failed to parse response"
 msgstr "Nepavyko išanalizuoti atsakymo"
 
+# AI Translated
 msgid "Helio simulation task failed"
 msgstr "Helio modeliavimo užduotis nepavyko"
 
+# AI Translated
 msgid "Helio optimization task failed"
 msgstr "Helio optimizavimo užduotis nepavyko"
 
@@ -15970,78 +16172,102 @@ msgstr "Helio optimizavimo užduotis nepavyko"
 msgid "Helio: Process Started"
 msgstr "Helio: procesas pradėtas"
 
+# AI Translated
 msgid "Helio API endpoint is empty, please check the configuration."
 msgstr "Helio API galutinis taškas tuščias, patikrinkite konfigūraciją."
 
+# AI Translated
 msgid "Personal assecc token is empty, please fill in the correct token."
 msgstr "Asmeninis prieigos raktas tuščias, įveskite teisingą raktą."
 
+# AI Translated
 msgid "Helio: Presigned URL Created"
 msgstr "Helio: sukurtas iš anksto pasirašytas URL"
 
+# AI Translated
 #, boost-format
 msgid "Helio: Retrying upload... (attempt %1%/%2%)"
 msgstr "Helio: bandoma įkelti iš naujo... (bandymas %1%/%2%)"
 
+# AI Translated
 msgid "Helio: file succesfully uploaded"
 msgstr "Helio: failas sėkmingai įkeltas"
 
+# AI Translated
 msgid "Please make sure you have the correct API key set in preferences."
 msgstr "Įsitikinkite, kad nuostatose nurodytas teisingas API raktas."
 
+# AI Translated
 msgid "Helio: file upload failed"
 msgstr "Helio: failo įkelti nepavyko"
 
+# AI Translated
 msgid "Helio: GCode created successfully"
 msgstr "Helio: GCode sėkmingai sukurtas"
 
+# AI Translated
 #, boost-format
 msgid "Helio: Retrying... (attempt %1%/%2%)"
 msgstr "Helio: bandoma dar kartą... (bandymas %1%/%2%)"
 
+# AI Translated
 msgid "Helio: simulation successfully created"
 msgstr "Helio: modeliavimas sėkmingai sukurtas"
 
+# AI Translated
 msgid "Helio: simulation failed"
 msgstr "Helio: modeliavimas nepavyko"
 
+# AI Translated
 msgid "Helio: connection issue, retrying..."
 msgstr "Helio: ryšio problema, bandoma dar kartą..."
 
+# AI Translated
 msgid "Helio: simulation working"
 msgstr "Helio: modeliavimas vykdomas"
 
+# AI Translated
 msgid "Helio: Simulation check failed"
 msgstr "Helio: modeliavimo patikra nepavyko"
 
+# AI Translated
 msgid "Helio: Failed to create Simulation"
 msgstr "Helio: nepavyko sukurti modeliavimo"
 
+# AI Translated
 msgid "Helio: Failed to create GCode"
 msgstr "Helio: nepavyko sukurti GCode"
 
+# AI Translated
 msgid "Helio: optimization successfully created"
 msgstr "Helio: optimizavimas sėkmingai sukurtas"
 
+# AI Translated
 msgid "Helio: optimization failed"
 msgstr "Helio: optimizavimas nepavyko"
 
+# AI Translated
 msgid "Helio: optimization working"
 msgstr "Helio: optimizavimas vykdomas"
 
+# AI Translated
 msgid "Helio: Optimzaion check failed"
 msgstr "Helio: optimizavimo patikra nepavyko"
 
+# AI Translated
 msgid "Helio: Failed to create Optimization"
 msgstr "Helio: nepavyko sukurti optimizavimo"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the G-code file to %1%"
 msgstr "Nepavyko išsaugoti G-kodo failo į %1%"
 
+# AI Translated
 msgid "Helio: GCode downloaded successfully"
 msgstr "Helio: GCode sėkmingai atsisiųstas"
 
+# AI Translated
 msgid "Helio: GCode download failed"
 msgstr "Helio: GCode atsisiuntimas nepavyko"
 
