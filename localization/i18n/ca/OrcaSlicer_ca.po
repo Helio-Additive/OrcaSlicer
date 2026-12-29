@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:26+0800\n"
+"POT-Creation-Date: 2026-12-29 10:08+0000\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -10470,18 +10470,15 @@ msgstr ""
 msgid "Click the Optimize/Enhance button to start your first optimization."
 msgstr ""
 
-msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
-msgstr ""
-
-msgid "Execution Blocked"
-msgstr ""
-
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
 # AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "Si us plau, talleu la placa actual abans d'iniciar la simulació o l'optimització de Helio."
+
+msgid "Execution Blocked"
+msgstr ""
 
 msgid ""
 "No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
@@ -12051,8 +12048,8 @@ msgid "Enter your Helio personal access token"
 msgstr ""
 
 # AI Translated
-msgid "Experimental: Enable Residual stress analysis"
-msgstr "Experimental: activa l'anàlisi de tensió residual"
+msgid "Enable Residual stress analysis"
+msgstr "Activa l'anàlisi de tensió residual"
 
 msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
 msgstr ""
@@ -40458,6 +40455,10 @@ msgid ""
 msgstr ""
 "Fiabilitat encertada a la primera\n"
 "Menys supervisió, sortida més previsible. Per exemple: una petita granja d'impressió que imprimeix peces de PETG evita sorpreses del tipus «falla a la hora 6» i manté els lots en horari."
+
+# AI Translated
+#~ msgid "Experimental: Enable Residual stress analysis"
+#~ msgstr "Experimental: activa l'anàlisi de tensió residual"
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "L'Orca Slicer necessita una actualització"

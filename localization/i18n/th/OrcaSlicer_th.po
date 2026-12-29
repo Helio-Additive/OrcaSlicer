@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:26+0800\n"
+"POT-Creation-Date: 2026-12-29 10:08+0000\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -10331,18 +10331,15 @@ msgstr ""
 msgid "Click the Optimize/Enhance button to start your first optimization."
 msgstr ""
 
-msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
-msgstr ""
-
-msgid "Execution Blocked"
-msgstr ""
-
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
 # AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "กรุณาสไลซ์แผ่นพิมพ์ปัจจุบันก่อนเริ่มการจำลองหรือการปรับให้เหมาะสมของ Helio"
+
+msgid "Execution Blocked"
+msgstr ""
 
 msgid ""
 "No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
@@ -11876,8 +11873,8 @@ msgid "Enter your Helio personal access token"
 msgstr ""
 
 # AI Translated
-msgid "Experimental: Enable Residual stress analysis"
-msgstr "ทดลอง: เปิดใช้งานการวิเคราะห์ความเค้นตกค้าง"
+msgid "Enable Residual stress analysis"
+msgstr "เปิดใช้งานการวิเคราะห์ความเค้นตกค้าง"
 
 msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
 msgstr ""
@@ -40125,6 +40122,10 @@ msgid ""
 msgstr ""
 "เชื่อถือได้ตั้งแต่ครั้งแรก\n"
 "ดูแลน้อยลง ผลลัพธ์คาดการณ์ได้มากขึ้น ตัวอย่าง: ฟาร์มเครื่องพิมพ์ 3 มิติขนาดเล็กที่พิมพ์ชิ้นงาน PETG หลีกเลี่ยงความประหลาดใจแบบ “ล้มเหลวที่ชั่วโมงที่ 6” และรักษากำหนดการของชุดงานได้"
+
+# AI Translated
+#~ msgid "Experimental: Enable Residual stress analysis"
+#~ msgstr "ทดลอง: เปิดใช้งานการวิเคราะห์ความเค้นตกค้าง"
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "OrcaSlicer ต้องการการอัปเดต"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:26+0800\n"
+"POT-Creation-Date: 2026-12-29 10:08+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -10692,18 +10692,15 @@ msgstr ""
 msgid "Click the Optimize/Enhance button to start your first optimization."
 msgstr ""
 
-msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
-msgstr ""
-
-msgid "Execution Blocked"
-msgstr ""
-
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
 # AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "Helio のシミュレーションまたは最適化を開始する前に、現在のプレートをスライスしてください。"
+
+msgid "Execution Blocked"
+msgstr ""
 
 msgid ""
 "No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
@@ -12289,8 +12286,8 @@ msgid "Enter your Helio personal access token"
 msgstr ""
 
 # AI Translated
-msgid "Experimental: Enable Residual stress analysis"
-msgstr "実験的機能: 残留応力解析を有効にする"
+msgid "Enable Residual stress analysis"
+msgstr "残留応力解析を有効にする"
 
 msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
 msgstr ""
@@ -41540,6 +41537,10 @@ msgid ""
 msgstr ""
 "初回から確実な信頼性\n"
 "付きっきりの監視が減り、出力がより予測可能になります。例：PETG部品を印刷する小規模なプリントファームが、「6時間目で失敗」という想定外の事態を避け、バッチを予定どおりに保てます。"
+
+# AI Translated
+#~ msgid "Experimental: Enable Residual stress analysis"
+#~ msgstr "実験的機能: 残留応力解析を有効にする"
 
 #~ msgid "OrcaSlicer needs an update"
 #~ msgstr "Orca Slicer をアップデートする必要があります"

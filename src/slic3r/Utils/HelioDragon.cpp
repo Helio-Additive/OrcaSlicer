@@ -1,4 +1,3 @@
-#include "libslic3r/HelioChannel.hpp"
 #include "HelioDragon.hpp"
 
 // Helio: this file uses the bare `json` alias in several places and has been
@@ -1373,8 +1372,8 @@ std::string HelioQuery::generate_simulation_graphql_query(const std::string& gco
     std::vector<std::string> settings_fields;
 
     // Keep the disabled path compatible with regional API schemas that predate
-    // the experimental setting. An omitted field retains the server default.
-    if (Slic3r::helio_experimental_features_enabled() && enableWarpingAnalysis)
+    // the setting. An omitted field retains the server default.
+    if (enableWarpingAnalysis)
         settings_fields.emplace_back(R"(                    "enableWarpingAnalysis": true)");
 
     if (temperatureStabilizationHeight != -1) {
@@ -1437,9 +1436,9 @@ std::string HelioQuery::generate_optimization_graphql_query(const std::string& g
 
     // Step 1.SimulationSettingsInput
     std::vector<std::string> simulation_fields;
-    // As with standalone simulations, omit the experimental field while disabled
+    // As with standalone simulations, omit the field while disabled
     // so optimization remains compatible with regional schemas that predate it.
-    if (Slic3r::helio_experimental_features_enabled() && enableWarpingAnalysis)
+    if (enableWarpingAnalysis)
         simulation_fields.emplace_back(R"("enableWarpingAnalysis": true)");
 
     if (temperatureStabilizationHeight != -1) {

@@ -284,10 +284,12 @@ negative or out-of-range entry stops the run with a "slice again" message rather
 guessing 0. The original port hard-coded 0 because OrcaSlicer had no
 `filament_nozzle_map` until the v2.5.0 sync.
 
-**Mixed colour sublayer is blocked on stable only.** `check_helio_mixed_color_sublayer()`
-returns early when `helio_experimental_features_enabled()`, so experimental builds can
-run Helio on those plates for testing while stable builds keep the block (and the
-known-limitation note in the release notes) until support is confirmed.
+**Residual stress analysis and Mixed colour sublayer are on in every build.** Both were
+experimental-only through `v2.5.4-exp02`. The residual stress setting
+(`helio_residual_stress_enabled`, default `true`) controls `enableWarpingAnalysis` on
+both channels, and `check_helio_mixed_color_sublayer()`, which blocked Helio on those
+plates in stable builds, is gone. Nothing but the experimental-build notice in
+`GUI_App.cpp` calls `helio_experimental_features_enabled()` now.
 
 **Project filaments sidebar uses a `wxGridSizer(2)` — intentional, keep it** (#186).
 Upstream lays the sidebar's filament combos out as two `wxBoxSizer` columns

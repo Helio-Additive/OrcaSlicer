@@ -1,4 +1,3 @@
-#include "libslic3r/HelioChannel.hpp"
 #include "libslic3r/libslic3r.h"
 #include "GCodeViewer.hpp"
 
@@ -1401,8 +1400,6 @@ std::vector<std::pair<std::string, std::string>> GCodeViewer::default_view_type_
 
 void GCodeViewer::set_view_type(libvgcode::EViewType type)
 {
-    if (!Slic3r::helio_experimental_features_enabled() && is_warpage_view(type))
-        type = libvgcode::EViewType::FeatureType;
     m_viewer.set_view_type(type);
     const auto item = std::find(view_type_items.begin(), view_type_items.end(), type);
     if (item != view_type_items.end())
@@ -1475,11 +1472,9 @@ void GCodeViewer::update_by_mode(ConfigOptionMode mode)
         view_type_items.push_back(libvgcode::EViewType::ThermalIndexMax);
     }
     // Helio: expose only the user-facing warping metrics in the preview selector.
-    if (Slic3r::helio_experimental_features_enabled()) {
-        for (const auto view_type : { libvgcode::EViewType::WarpageRisk, libvgcode::EViewType::WarpageHullShrinkage })
-            if (has_warpage_data(m_has_warpage_data, view_type))
-                view_type_items.push_back(view_type);
-    }
+    for (const auto view_type : { libvgcode::EViewType::WarpageRisk, libvgcode::EViewType::WarpageHullShrinkage })
+        if (has_warpage_data(m_has_warpage_data, view_type))
+            view_type_items.push_back(view_type);
     //if (mode == ConfigOptionMode::comDevelop) {
     //    view_type_items.push_back(EViewType::Tool);
     //}
