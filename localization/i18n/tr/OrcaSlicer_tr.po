@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:26+0800\n"
+"POT-Creation-Date: 2026-12-29 10:08+0000\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -10268,18 +10268,15 @@ msgstr ""
 msgid "Click the Optimize/Enhance button to start your first optimization."
 msgstr ""
 
-msgid "Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio."
-msgstr ""
-
-msgid "Execution Blocked"
-msgstr ""
-
 msgid "Open the original model or project and slice it before starting Helio simulation or optimization."
 msgstr ""
 
 # AI Translated
 msgid "Please slice the current plate before starting Helio simulation or optimization."
 msgstr "Helio simülasyonu veya optimizasyonunu başlatmadan önce mevcut yazdırma tablasını dilimleyin."
+
+msgid "Execution Blocked"
+msgstr ""
 
 msgid ""
 "No valid Helio-PAT detected. Helio simulation & optimization cannot proceed.\n"
@@ -11846,8 +11843,8 @@ msgid "Enter your Helio personal access token"
 msgstr ""
 
 # AI Translated
-msgid "Experimental: Enable Residual stress analysis"
-msgstr "Deneysel: Kalıntı gerilme analizini etkinleştir"
+msgid "Enable Residual stress analysis"
+msgstr "Kalıntı gerilme analizini etkinleştir"
 
 msgid "When enabled, Helio performs residual stress analysis during simulations and optimizations"
 msgstr ""
@@ -40226,6 +40223,10 @@ msgid ""
 msgstr ""
 "İlk seferde doğru güvenilirlik\n"
 "Daha az gözetim, daha öngörülebilir çıktı. Örnek: PETG parçaları yazdıran küçük bir baskı çiftliği, “6. saatte arıza” gibi sürprizlerden kaçınır ve partileri programda tutar."
+
+# AI Translated
+#~ msgid "Experimental: Enable Residual stress analysis"
+#~ msgstr "Deneysel: Kalıntı gerilme analizini etkinleştir"
 
 # AI Translated
 #~ msgid "OrcaSlicer needs an update"

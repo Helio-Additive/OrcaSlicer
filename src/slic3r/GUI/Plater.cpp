@@ -236,7 +236,6 @@
 #include "Jobs/BoostThreadWorker.hpp"
 #include "BackgroundSlicingProcess.hpp"
 #include "PostProcessor.hpp"
-#include "libslic3r/HelioChannel.hpp"
 #include "../Utils/HelioDragon.hpp"
 #include "HelioReleaseNote.hpp"
 #include "SelectMachine.hpp"
@@ -7602,7 +7601,6 @@ struct Plater::priv
     // Helio cloud processing handlers
     void on_helio_processing_complete(HelioCompletionEvent &evt);
     void on_helio_processing_start(SimpleEvent &evt);
-    bool check_helio_mixed_color_sublayer();
     bool check_helio_plate_switch();
     bool check_helio_gcode_ready();
     void on_helio_input_dlg(wxCommandEvent &evt);
@@ -14562,30 +14560,6 @@ void Plater::priv::on_helio_process()
     }
 }
 
-bool Plater::priv::check_helio_mixed_color_sublayer()
-{
-    // Experimental builds let Helio run on mixed-colour-sublayer plates so the
-    // feature can be tested; stable builds keep the block until support is confirmed.
-    if (Slic3r::helio_experimental_features_enabled())
-        return true;
-
-    const auto* plate_config = partplate_list.get_curr_plate()->config();
-    const auto& print_config = wxGetApp().preset_bundle->prints.get_edited_preset().config;
-    const auto* enabled = plate_config->option<ConfigOptionBool>("enable_mixed_color_sublayer");
-    if (enabled == nullptr)
-        enabled = print_config.option<ConfigOptionBool>("enable_mixed_color_sublayer");
-    if (enabled == nullptr || !enabled->value)
-        return true;
-
-    MessageDialog(q, _L("Helio does not support Mixed color sublayer. Disable it and slice the plate again before using Helio.") + "\n\n",
-                  _L("Execution Blocked"), wxOK | wxICON_WARNING | wxCENTRE, wxEmptyString, _L("Learn more"),
-                  [](const wxString&) {
-                      wxLaunchDefaultBrowser("https://wiki.helioadditive.com/en/known-issues-null-values");
-                  })
-        .ShowModal();
-    return false;
-}
-
 bool Plater::priv::check_helio_gcode_ready()
 {
     auto* plate = partplate_list.get_curr_plate();
@@ -14601,7 +14575,7 @@ bool Plater::priv::check_helio_gcode_ready()
 
 void Plater::priv::on_helio_input_dlg(wxCommandEvent &a)
 {
-    if (!check_helio_mixed_color_sublayer() || !check_helio_gcode_ready())
+    if (!check_helio_gcode_ready())
         return;
 
     std::string helio_api_key = Slic3r::HelioQuery::get_helio_pat();
